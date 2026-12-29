@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 38 38" color="#0071e3">
+  <style>
+    @media (prefers-color-scheme: dark) { svg { color: #0a84ff; } }
+  </style>
+  <g id="logo" fill="currentColor">
+    <path d="M1 29 15 4q4-7 8 0L15 20 10 29Z" />
+    <path opacity=".62" d="M24 7 37 29H26L19 16Z" />
+    <path opacity=".32" d="m20 21 5 8H15Z" />
+  </g>
+</svg>

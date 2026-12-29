@@ -13,10 +13,11 @@ export interface DialogProps {
     initialFocus?: string;
     hideCloseButton?: boolean;
     closeOnBackdrop?: boolean;
+    keepMounted?: boolean;
     className?: string;
     children: ReactNode;
 }
-export declare function Dialog({ open, onClose, title, description, footer, size, header, width, ariaLabel, initialFocus, dismissible, hideCloseButton, closeOnBackdrop, className, children, }: DialogProps): import("react").JSX.Element;
+export declare function Dialog({ open, onClose, title, description, footer, size, header, width, ariaLabel, initialFocus, dismissible, hideCloseButton, closeOnBackdrop, keepMounted, className, children, }: DialogProps): import("react").JSX.Element;
 export interface ConfirmDialogProps {
     open: boolean;
     title: ReactNode;

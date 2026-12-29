@@ -9,7 +9,7 @@ import {
 import { Search } from 'lucide-react';
 import { Input, type InputProps } from './Input';
 import { DropdownPopup } from './DropdownPopup';
-import { matches, type SelectOption } from './Select';
+import { filterOptions, useOptionCursor, type SelectOption } from './Select';
 import { cn } from '../utils/cn';
 
 export const SearchInput = ({ shortcut, ...props }: InputProps & { shortcut?: string }) => {
@@ -76,15 +76,13 @@ export const AutoComplete = ({
   const id = useId();
   const anchor = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState<string | null>(null);
-  const [active, setActive] = useState(-1);
   const open = query !== null && !disabled && !readOnly;
+  useEffect(() => {
+    if (disabled || readOnly) close();
+  }, [disabled, readOnly]);
   const selected = options.find((o) => o.value === value);
-  const words = (query ?? '').normalize('NFKC').trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const results = open
-    ? options
-        .filter((o) => !query || (filterOption ? filterOption(o, query) : matches(o, words)))
-        .slice(0, maxVisible)
-    : [];
+  const results = open ? filterOptions(options, query, filterOption).slice(0, maxVisible) : [];
+  const { active, setActive, move } = useOptionCursor(results, (option) => !!option.disabled);
   const activeId = results[active] ? id + '-' + active : undefined;
   function show() {
     if (open || disabled || readOnly) return;
@@ -146,17 +144,13 @@ export const AutoComplete = ({
           }
           if (e.key === 'Enter' && open) {
             e.preventDefault();
-            choose(results[Math.max(0, active)]);
+            choose(active < 0 ? results.find((option) => !option.disabled) : results[active]);
           }
           if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
             e.preventDefault();
             show();
-            const step = e.key === 'ArrowDown' ? 1 : -1;
-            let i = active === -1 && step < 0 ? results.length : active;
-            do {
-              i += step;
-            } while (results[i]?.disabled);
-            if (results[i] || !open) setActive(open ? i : 0);
+            if (open) move(e.key);
+            else setActive(0);
           }
         }}
       />
@@ -180,7 +174,7 @@ export const AutoComplete = ({
               disabled={o.disabled}
               tabIndex={-1}
               data-active={i === active}
-              onMouseEnter={() => setActive(i)}
+              onMouseEnter={() => !o.disabled && setActive(i)}
               onClick={() => choose(o)}
             >
               {o.label}
@@ -216,6 +210,7 @@ export const InputNumber = ({
   precision,
   allowEmpty = false,
   controls = true,
+  onClear,
   disabled,
   readOnly,
   ...props
@@ -248,6 +243,13 @@ export const InputNumber = ({
       {...props}
       type="number"
       value={draft ?? value ?? ''}
+      onClear={
+        onClear &&
+        (() => {
+          setDraft(null);
+          onClear();
+        })
+      }
       min={min}
       max={max}
       step={step}

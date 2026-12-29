@@ -1,7 +1,12 @@
-import { useState, useLayoutEffect, useMemo, type ReactNode } from 'react';
+import {
+  useState,
+  useLayoutEffect,
+  lazy,
+  Suspense,
+  type ComponentType,
+  type ReactNode,
+} from 'react';
 import { Check, Copy as CopyIcon, Code2, RotateCcw, ArrowUpRight, Link2 } from 'lucide-react';
-import hljs from 'highlight.js/lib/core';
-import typescript from 'highlight.js/lib/languages/typescript';
 import {
   Button,
   Badge,
@@ -14,12 +19,24 @@ import {
   useClipboard,
   useToast,
 } from '../src';
-import { components, categories, type Doc } from './catalog';
-import { Api } from './Api';
-import { Examples } from './Examples';
-import patternSource from './Examples?raw';
+import { components, categories } from './catalog';
 
-hljs.registerLanguage('typescript', typescript);
+export const lazyPage = (load: () => Promise<{ default: ComponentType }>) =>
+  lazy(() =>
+    load().catch((error) => {
+      console.error(error);
+      return {
+        default: () => (
+          <p role="alert">
+            页面加载失败。<Button onClick={() => location.reload()}>重新加载</Button>
+          </p>
+        ),
+      };
+    }),
+  );
+
+const TextCode = ({ text }: { text: string }) => <code>{text}</code>;
+const Highlight = lazy(() => import('./Highlight').catch(() => ({ default: TextCode })));
 export const Copy = ({ text, label = '复制代码' }: { text: string; label?: string }) => {
   const { copy, copied } = useClipboard();
   const toast = useToast();
@@ -37,6 +54,32 @@ export const Copy = ({ text, label = '复制代码' }: { text: string; label?: s
     </button>
   );
 };
+// The two import templates don't need the full TypeScript highlighter.
+export const ImportCode = ({ names }: { names?: string[] }) => {
+  const bindings = names?.join(', ');
+  const source = bindings ? "'@chrislincp/air-ui'" : "'@chrislincp/air-ui/styles.css'";
+  const text = bindings ? `import { ${bindings} } from ${source};` : `import ${source};`;
+  return (
+    <div className="source">
+      <pre>
+        <code>
+          <span className="hljs-keyword">import</span>{' '}
+          {bindings && (
+            <>
+              {'{ '}
+              <span className="hljs-title">{bindings}</span>
+              {' } '}
+              <span className="hljs-keyword">from</span>{' '}
+            </>
+          )}
+          <span className="hljs-string">{source}</span>;
+        </code>
+      </pre>
+      <Copy text={text} />
+    </div>
+  );
+};
+
 export const Code = ({
   text,
   plain = false,
@@ -46,24 +89,30 @@ export const Code = ({
   plain?: boolean;
   copy?: boolean;
 }) => {
-  const html = useMemo(
-    () => (plain ? '' : hljs.highlight(text, { language: 'typescript' }).value),
-    [text, plain],
-  );
+  const fallback = <TextCode text={text} />;
   return (
     <div className="source">
-      <pre>{plain ? <code>{text}</code> : <code dangerouslySetInnerHTML={{ __html: html }} />}</pre>
+      <pre>
+        {plain ? (
+          fallback
+        ) : (
+          <Suspense fallback={fallback}>
+            <Highlight text={text} />
+          </Suspense>
+        )}
+      </pre>
       {copy && <Copy text={text} />}
     </div>
   );
 };
-export const Playground = ({
-  example,
-  path,
-}: {
-  example: Doc['examples'][number];
-  path: string;
-}) => {
+export interface Example {
+  id: string;
+  title: string;
+  source: string;
+  Preview: ComponentType;
+}
+
+export const Playground = ({ example, path }: { example: Example; path: string }) => {
   const [code, setCode] = useState(false);
   const [seed, setSeed] = useState(0);
   const { Preview, id, title, source } = example;
@@ -99,62 +148,6 @@ export const Playground = ({
         {code && <Code text={source} copy={false} />}
       </div>
     </section>
-  );
-};
-const keyboard: Record<string, string> = {
-  Select:
-    '触发器聚焦后用 Home / End 定位首尾项。↑ ↓ 移动候选，Enter 选择，Esc 关闭。搜索框中的 Home / End 用于移动光标。',
-  MultiSelect:
-    '↑ ↓ 定位，Enter 切换选中状态。搜索内容为空时，Backspace 移除最后一个标签。Esc 关闭。',
-  Dialog: '打开时焦点进入弹窗。可关闭时按 Esc 退出，关闭后焦点返回触发元素。',
-  CommandPalette: '输入关键词过滤，↑ ↓ 切换命令，Enter 执行，Esc 关闭。',
-  DropdownMenu: '用 ↑ ↓ 切换菜单项，Home / End 跳到首尾，Esc 关闭。',
-  AutoComplete: '输入文字过滤候选，↑ ↓ 移动，Enter 确认，Esc 退出。',
-  Image: '预览时用 ← → 切换图片，Esc 退出预览。',
-};
-const related: Record<string, string[]> = {
-  Select: ['MultiSelect', 'AutoComplete', 'DropdownMenu'],
-  MultiSelect: ['Select', 'AutoComplete'],
-  Dialog: ['ConfirmDialog', 'Drawer', 'useConfirm'],
-  Button: ['IconButton', 'ButtonGroup', 'LinkButton'],
-  VirtualList: ['InfiniteScroll', 'Table'],
-  useConfirm: ['ConfirmDialog', 'Dialog'],
-};
-export const DocPage = ({ doc }: { doc: Doc }) => {
-  const names = [doc.name, ...doc.parts];
-  const others = components
-    .filter((c) => related[doc.name]?.includes(c.name) ?? (c.group === doc.group && c !== doc))
-    .slice(0, 3);
-  return (
-    <>
-      <div className="crumb">
-        <a href="#/components">组件</a>　/　{doc.group}
-      </div>
-      <h1>
-        {doc.name} <span>{doc.label}</span>
-      </h1>
-      <p className="intro">{doc.desc}</p>
-      <Code text={'import { ' + names.join(', ') + " } from '@chrislincp/air-ui';"} />
-      {doc.examples.map((ex) => (
-        <Playground path={doc.path} example={ex} key={ex.id} />
-      ))}
-      {keyboard[doc.name] && (
-        <>
-          <h2 id="keyboard">键盘交互</h2>
-          <p>{keyboard[doc.name]}</p>
-        </>
-      )}
-      <Api names={names} />
-      <h2 id="related">相关组件</h2>
-      <div className="related">
-        {others.map((o) => (
-          <a key={o.path} href={'#/' + o.path}>
-            {o.name} · {o.label}
-            <ArrowUpRight size={14} />
-          </a>
-        ))}
-      </div>
-    </>
   );
 };
 const mini: Record<string, ReactNode> = {
@@ -202,19 +195,13 @@ export const Gallery = () => (
     ))}
   </>
 );
-export const Patterns = () => {
-  const [expanded, setExpanded] = useState(false);
-  return (
-    <div className="pattern">
-      <Examples />
-      <details onToggle={(e) => setExpanded(e.currentTarget.open)}>
-        <summary>查看完整组合源码</summary>
-        {expanded && <Code text={patternSource} />}
-      </details>
-    </div>
-  );
-};
-export const Contents = ({ path }: { path: string }) => {
+export const Contents = ({ path, anchor }: { path: string; anchor?: string }) => {
+  // The article and its headings mount together after the route chunk resolves.
+  useLayoutEffect(() => {
+    const el = anchor && document.getElementById(anchor);
+    if (el) el.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [path, anchor]);
   const [headings, setHeadings] = useState<HTMLElement[]>([]);
   const [active, setActive] = useState('');
   useLayoutEffect(() => {

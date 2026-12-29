@@ -1,18 +1,10 @@
-import type { ReactNode } from 'react';
-export interface SwitchProps {
-    checked: boolean;
-    onChange: (checked: boolean) => void;
+import { type ComponentPropsWithRef, type ReactNode } from 'react';
+export interface SwitchProps extends Omit<ComponentPropsWithRef<'input'>, 'type' | 'onChange' | 'size' | 'children'> {
+    onChange?: (checked: boolean) => void;
     label?: ReactNode;
-    disabled?: boolean;
-    className?: string;
 }
-export declare function Switch({ checked, onChange, label, disabled, className }: SwitchProps): import("react").JSX.Element;
-export interface CheckboxProps {
+export interface CheckboxProps extends SwitchProps {
     indeterminate?: boolean;
-    checked: boolean;
-    onChange: (checked: boolean) => void;
-    label?: ReactNode;
-    disabled?: boolean;
-    className?: string;
 }
-export declare function Checkbox({ indeterminate, checked, onChange, label, disabled, className, }: CheckboxProps): import("react").JSX.Element;
+export declare function Switch(props: SwitchProps): import("react").JSX.Element;
+export declare function Checkbox({ indeterminate, ...props }: CheckboxProps): import("react").JSX.Element;

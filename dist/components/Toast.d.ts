@@ -6,9 +6,11 @@ export interface ToastInput {
     description?: string;
     tone?: ToastTone;
     durationMs?: number;
+    loading?: boolean;
 }
 interface ToastContextValue {
-    push: (input: ToastInput) => void;
+    push: (input: ToastInput) => number;
+    update: (id: number, patch: Partial<ToastInput>) => void;
     dismiss: (id: number) => void;
 }
 export declare function ToastProvider({ children, position, }: {

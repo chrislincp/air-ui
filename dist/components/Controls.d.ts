@@ -24,7 +24,7 @@ export interface InputNumberProps extends Omit<InputProps, 'type' | 'value' | 'd
     allowEmpty?: boolean;
     controls?: boolean;
 }
-export declare const InputNumber: ({ value, onChange, min, max, step, precision, allowEmpty, controls, disabled, readOnly, ...props }: InputNumberProps) => import("react").JSX.Element;
+export declare const InputNumber: ({ value, onChange, min, max, step, precision, allowEmpty, controls, onClear, disabled, readOnly, ...props }: InputNumberProps) => import("react").JSX.Element;
 export declare const Slider: ({ className, ...props }: Omit<InputHTMLAttributes<HTMLInputElement>, "type">) => import("react").JSX.Element;
 export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
     label: ReactNode;

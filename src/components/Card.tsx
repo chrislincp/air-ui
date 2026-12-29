@@ -21,6 +21,7 @@ export function Card({
   children,
   ...props
 }: CardProps) {
+  const interactive = variant === 'interactive' && !!props.onClick;
   const hasHeader = title !== undefined || description !== undefined || extra !== undefined;
   return (
     <div
@@ -31,6 +32,16 @@ export function Card({
         className,
       )}
       {...props}
+      role={props.role ?? (interactive ? 'button' : undefined)}
+      tabIndex={props.tabIndex ?? (interactive ? 0 : undefined)}
+      onKeyDown={(event) => {
+        props.onKeyDown?.(event);
+        if (!interactive || event.defaultPrevented || event.target !== event.currentTarget) return;
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          if (!event.repeat) event.currentTarget.click();
+        }
+      }}
     >
       {hasHeader && (
         <div className="air-card__header">

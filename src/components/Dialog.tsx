@@ -1,3 +1,4 @@
+import { usePresence } from '../utils/motion';
 import {
   createContext,
   useContext,
@@ -36,6 +37,7 @@ export interface DialogProps {
   initialFocus?: string;
   hideCloseButton?: boolean;
   closeOnBackdrop?: boolean;
+  keepMounted?: boolean;
   className?: string;
   children: ReactNode;
 }
@@ -54,57 +56,17 @@ export function Dialog({
   dismissible = true,
   hideCloseButton = false,
   closeOnBackdrop = true,
+  keepMounted = true,
   className,
   children,
 }: DialogProps) {
   const titleId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const startedOutside = useRef(false);
-
-  useLayoutEffect(() => {
-    const dialog = dialogRef.current;
-    return () => {
-      if (dialog?.open) dialog.close();
-    };
-  }, []);
-  useEffect(() => {
-    const el = dialogRef.current;
-    if (!el) return;
-    if (open) {
-      if (!el.open) {
-        el.showModal();
-        if (initialFocus) el.querySelector<HTMLElement>(initialFocus)?.focus();
-      }
-    } else if (el.open) {
-      el.close();
-    }
-  }, [open, initialFocus]);
-
-  return (
-    <dialog
-      ref={dialogRef}
-      aria-label={ariaLabel}
-      style={{ width }}
-      aria-labelledby={title && header === undefined ? titleId : undefined}
-      className={cn(
-        'air-dialog',
-        size === 'sm' && 'air-dialog--sm',
-        size === 'lg' && 'air-dialog--lg',
-        className,
-      )}
-      onCancel={(e) => {
-        e.preventDefault();
-        if (dismissible) onClose();
-      }}
-      onPointerDownCapture={(e) => {
-        startedOutside.current = closeOnBackdrop && e.button === 0 && isBackdropClick(e);
-      }}
-      onClick={(e) => {
-        if (closeOnBackdrop && startedOutside.current && isBackdropClick(e)) {
-          if (dismissible) onClose();
-        }
-      }}
-    >
+  const { present, leaving, content } = usePresence(
+    open,
+    dialogRef,
+    <>
       {(header !== undefined || title !== undefined || !hideCloseButton) && (
         <div className="air-dialog__header">
           {header ?? (
@@ -132,6 +94,57 @@ export function Dialog({
       )}
       <div className="air-dialog__body">{children}</div>
       {footer !== undefined && <div className="air-dialog__footer">{footer}</div>}
+    </>,
+  );
+
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    return () => {
+      if (dialog?.open) dialog.close();
+    };
+  }, []);
+  useLayoutEffect(() => {
+    const el = dialogRef.current;
+    if (!el) return;
+    if (open) {
+      if (!el.open) {
+        el.showModal();
+        if (initialFocus) el.querySelector<HTMLElement>(initialFocus)?.focus();
+      }
+    } else if (el.open) {
+      el.close();
+    }
+  }, [open, initialFocus]);
+
+  return (
+    <dialog
+      ref={dialogRef}
+      aria-hidden={leaving || undefined}
+      data-air-leaving={leaving || undefined}
+      inert={leaving || undefined}
+      aria-label={ariaLabel}
+      style={{ width }}
+      aria-labelledby={title && header === undefined ? titleId : undefined}
+      className={cn(
+        'air-dialog',
+        size === 'sm' && 'air-dialog--sm',
+        size === 'lg' && 'air-dialog--lg',
+        className,
+      )}
+      onCancel={(e) => {
+        e.preventDefault();
+        if (open && dismissible) onClose();
+      }}
+      onPointerDownCapture={(e) => {
+        startedOutside.current = closeOnBackdrop && e.button === 0 && isBackdropClick(e);
+      }}
+      onClick={(e) => {
+        if (closeOnBackdrop && startedOutside.current && isBackdropClick(e)) {
+          if (open && dismissible) onClose();
+        }
+      }}
+    >
+      {(present || keepMounted) && content}
     </dialog>
   );
 }
@@ -229,14 +242,12 @@ export const ConfirmProvider = ({ children }: { children: ReactNode }) => {
   return (
     <ConfirmContext.Provider value={ask}>
       {children}
-      {options && (
-        <ConfirmDialog
-          {...options}
-          open
-          onCancel={() => finish(false)}
-          onConfirm={() => finish(true)}
-        />
-      )}
+      <ConfirmDialog
+        {...(options ?? { title: null, message: null })}
+        open={!!options}
+        onCancel={() => finish(false)}
+        onConfirm={() => finish(true)}
+      />
     </ConfirmContext.Provider>
   );
 };

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { type ReactNode } from 'react';
 export interface SegmentOption<T extends string | number> {
     value: T;
     label: ReactNode;
@@ -19,12 +19,16 @@ export interface TabItem<T extends string> {
     label: ReactNode;
     badge?: ReactNode;
     icon?: ReactNode;
+    disabled?: boolean;
+    closable?: boolean;
+    content?: ReactNode;
 }
 export interface TabsProps<T extends string> {
     value: T;
     items: readonly TabItem<T>[];
     ariaLabel?: string;
     onChange: (value: T) => void;
+    onClose?: (value: T) => void;
     className?: string;
 }
-export declare function Tabs<T extends string>({ value, items, onChange, className, ariaLabel, }: TabsProps<T>): import("react").JSX.Element;
+export declare function Tabs<T extends string>({ value, items, onChange, onClose, className, ariaLabel, }: TabsProps<T>): import("react").JSX.Element;

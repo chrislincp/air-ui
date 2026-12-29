@@ -9,7 +9,11 @@ const notes: Record<string, string> = {
   ref: '元素引用',
   variant: '外观样式',
   size: '尺寸',
-  loading: '等待操作完成',
+  loading: '显示加载状态并禁用操作',
+  iconOnly: '仅显示图标，需提供 aria-label',
+  'aria-label': '辅助技术读取的名称',
+  target: '链接打开位置',
+  rel: '链接与当前页面的关系',
   leftIcon: '左侧图标',
   rightIcon: '右侧图标',
   disabled: '禁用交互',
@@ -37,7 +41,7 @@ const notes: Record<string, string> = {
   required: '显示必填标记',
   htmlFor: '关联控件 ID',
   invalid: '标记错误状态',
-  onClear: '请求清空输入',
+  onClear: '受控输入有值且可编辑时显示清空按钮',
   showPasswordToggle: '显示密码切换按钮',
   leftSlot: '前缀内容',
   rightSlot: '后缀内容',
@@ -52,6 +56,25 @@ const notes: Record<string, string> = {
   step: '步长',
   rows: '可见行数',
   indeterminate: '半选状态',
+  form: '关联的表单 ID',
+  defaultChecked: '非受控模式的初始选中状态',
+  closable: '显示关闭按钮并支持 Delete 键',
+  maxTagCount: '最多展示的已选标签数，其余显示为 +N',
+  clearable: '显示清空全部按钮',
+  rowKey: '返回每行的稳定标识',
+  key: '列标识',
+  render: '渲染当前行的单元格',
+  compare: '提供比较函数后允许点击表头排序',
+  selectedKeys: '受控选中行的标识',
+  onSelectionChange: '提供后显示勾选框，回传当前数据内选中的行标识',
+  sort: '受控排序，null 表示原始顺序',
+  onSortChange: '排序状态变化时调用',
+  direction: '升序或降序',
+  maxSize: '单个文件大小上限，单位为字节',
+  maxFiles: '单次选择数量上限，需开启 multiple',
+  file: '拒收的文件',
+  reason: '类型、大小或数量超限',
+
   options: '候选项',
   ariaLabel: '读屏名称',
   items: '列表数据',
@@ -112,7 +135,7 @@ const notes: Record<string, string> = {
   compact: '紧凑行距',
   sticky: '固定表头',
   selected: '是否选中',
-  onRemove: '请求移除',
+  onRemove: '传入后显示移除按钮，点击时调用',
   removeLabel: '移除按钮名称',
   columns: '列数',
   defaultOpen: '首次展开',
@@ -122,7 +145,7 @@ const notes: Record<string, string> = {
   onFiles: '接收文件',
   accept: '允许的文件类型',
   drop: '支持拖放',
-  onReject: '接收被拒绝的文件',
+  onReject: '接收被拒绝的文件与逐项原因',
   fallback: '失败时的替代内容',
   images: '图片地址列表',
   index: '当前图片索引',
@@ -154,6 +177,26 @@ const types: Record<string, string> = {
   Accordion: 'AccordionItem',
   useConfirm: 'ConfirmOptions',
   useToast: 'ToastInput',
+  Table: 'TableColumn',
+  FilePicker: 'FileRejection',
+};
+const specificNotes: Record<string, Record<string, string>> = {
+  Spinner: {
+    label: '读屏提示，默认“加载中”。已有状态说明时传空字符串避免重复播报',
+    size: '直径，单位 px，默认 16',
+  },
+  Skeleton: { loading: '默认显示骨架，设为 false 后淡入子内容', children: '加载完成后展示的内容' },
+  Table: {
+    loading: '显示加载指示器，数据模式下暂停排序和选择',
+    columns: '列定义',
+    rows: '数据行',
+    emptyText: '没有数据时的内容',
+  },
+  Select: { onClear: '显示清空按钮，在回调中将 value 设为 undefined' },
+  MultiSelect: { removable: '允许移除标签，关闭后仍可在列表中取消勾选', max: '可选数量上限' },
+  ToastInput: { loading: '显示进度动画，默认常驻' },
+  TabItem: { content: '对应内容面板，可放入自定义组件' },
+  Tabs: { onClose: '请求关闭，回传对应标签的 value' },
 };
 export const Api = ({ names }: { names: string[] }) => (
   <>
@@ -161,54 +204,81 @@ export const Api = ({ names }: { names: string[] }) => (
     <p>
       从 TypeScript 定义生成，<b className="required">*</b> 表示必填。原生属性只列出常用项。
     </p>
-    {[...names, types[names[0]]].filter(Boolean).map((name) => {
-      const { props, signature } = api[name];
-      return (
-        <section key={name}>
-          <h3>{name}</h3>
-          {signature && (
-            <pre className="signature">
-              {name}
-              {signature}
-            </pre>
-          )}
-          {name === 'useToast' && (
-            <p>返回 push(input) 与 dismiss(id)，通过 push 传入 ToastInput。</p>
-          )}
-          {name === 'useConfirm' && <p>返回接收 ConfirmOptions 的函数，确认后解析为 true。</p>}
-          {props.length > 0 && (
-            <div className="api">
-              <table>
-                <thead>
-                  <tr>
-                    <th>属性</th>
-                    <th>说明</th>
-                    <th>类型</th>
-                    <th>默认值</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {props.map((p) => (
-                    <tr key={p.name}>
-                      <td>
-                        <code>{p.name}</code>
-                        {p.required && <b className="required"> *</b>}
-                      </td>
-                      <td>{notes[p.name]}</td>
-                      <td>
-                        <code>{p.type}</code>
-                      </td>
-                      <td>
-                        <code>{p.initial ?? '—'}</code>
-                      </td>
+    {[...names, types[names[0]], ...(names[0] === 'Table' ? ['TableSort'] : [])]
+      .filter(Boolean)
+      .map((name) => {
+        const { props, signature } = api[name];
+        return (
+          <section key={name}>
+            <h3>{name}</h3>
+            {name === 'Button' && (
+              <p>
+                默认渲染 type="button" 的按钮。设置 href 后，ref
+                和事件指向链接元素。禁用或加载时链接不可跳转。
+              </p>
+            )}
+            {name === 'IconButton' && (
+              <p>兼容写法。等同于使用 iconOnly、aria-label 和默认的 ghost 样式。</p>
+            )}
+            {name === 'LinkButton' && <p>兼容写法。新代码可直接使用 Button 并传入 href。</p>}
+            {signature && (
+              <pre className="signature">
+                {name}
+                {signature}
+              </pre>
+            )}
+            {name === 'Table' && (
+              <p>
+                可以直接传入原生表格内容。数据模式需要同时传入 rows、columns 和
+                rowKey。排序依次切换升序、降序和原始顺序。
+              </p>
+            )}
+            {name === 'FilePicker' && (
+              <p>
+                一次选择中有文件不符合要求时，整批停止接收。onReject
+                的第二个参数列出不合格文件及原因。
+              </p>
+            )}
+            {name === 'useToast' && (
+              <p>
+                push(input) 返回消息 ID。用 update(id, patch) 更新，用 dismiss(id) 关闭。loading
+                默认常驻，设为 false 后恢复自动关闭。传入 durationMs 会重置计时，0 表示常驻。
+              </p>
+            )}
+            {name === 'useConfirm' && <p>返回接收 ConfirmOptions 的函数，确认后解析为 true。</p>}
+            {props.length > 0 && (
+              <div className="api">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>属性</th>
+                      <th>说明</th>
+                      <th>类型</th>
+                      <th>默认值</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </section>
-      );
-    })}
+                  </thead>
+                  <tbody>
+                    {props.map((p) => (
+                      <tr key={p.name}>
+                        <td>
+                          <code>{p.name}</code>
+                          {p.required && <b className="required"> *</b>}
+                        </td>
+                        <td>{specificNotes[name]?.[p.name] ?? notes[p.name]}</td>
+                        <td>
+                          <code>{p.type}</code>
+                        </td>
+                        <td>
+                          <code>{p.initial ?? '—'}</code>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+        );
+      })}
   </>
 );

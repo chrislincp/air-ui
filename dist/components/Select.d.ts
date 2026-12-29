@@ -7,11 +7,10 @@ export interface SelectOption<Value extends string | number = string> {
     disabled?: boolean;
 }
 export declare function matches<V extends string | number>(option: SelectOption<V>, words: string[]): boolean;
-export interface SelectProps<Value extends string | number = string> {
+interface ChoiceProps<Value extends string | number> {
+    id?: string;
     label?: string;
-    value: Value | undefined;
     options: readonly SelectOption<Value>[];
-    onChange: (value: Value) => void;
     placeholder?: string;
     searchable?: boolean;
     'aria-describedby'?: string;
@@ -19,22 +18,33 @@ export interface SelectProps<Value extends string | number = string> {
     searchPlaceholder?: string;
     emptyText?: string;
     disabled?: boolean;
+    loading?: boolean;
+    invalid?: boolean;
+    size?: 'sm' | 'md';
     className?: string;
 }
-export declare function Select<Value extends string | number = string>({ label, value, options, onChange, placeholder, 'aria-describedby': describedBy, filterOption, searchable, searchPlaceholder, emptyText, disabled, className, }: SelectProps<Value>): import("react").JSX.Element;
-export interface MultiSelectProps<Value extends string | number = string> {
-    label?: string;
+export interface SelectProps<Value extends string | number = string> extends ChoiceProps<Value> {
+    value: Value | undefined;
+    onChange: (value: Value) => void;
+    onClear?: () => void;
+}
+export declare function useOptionCursor<V extends string | number>(options: readonly SelectOption<V>[], blocked: (option: SelectOption<V>) => boolean): {
+    active: number;
+    setActive: import("react").Dispatch<import("react").SetStateAction<number>>;
+    move: (key: string) => void;
+};
+export declare function filterOptions<V extends string | number>(options: readonly SelectOption<V>[], query: string, filter?: ChoiceProps<V>['filterOption']): readonly SelectOption<V>[];
+export declare function Select<Value extends string | number = string>({ label, id: triggerId, onClear, loading, invalid, size, value, options, onChange, placeholder, 'aria-describedby': describedBy, filterOption, searchable, searchPlaceholder, emptyText, disabled, className, }: SelectProps<Value>): import("react").JSX.Element;
+export interface MultiSelectProps<Value extends string | number = string> extends ChoiceProps<Value> {
     values: readonly Value[];
-    options: readonly SelectOption<Value>[];
     onChange: (values: Value[]) => void;
-    placeholder?: string;
-    searchPlaceholder?: string;
-    emptyText?: string;
     max?: number;
     maxVisible?: number;
+    maxTagCount?: number;
+    removable?: boolean;
+    clearable?: boolean;
     selectedFirst?: boolean;
     renderTag?: (value: Value, option?: SelectOption<Value>) => ReactNode;
-    disabled?: boolean;
-    className?: string;
 }
-export declare function MultiSelect<Value extends string | number = string>({ label, values, options, onChange, placeholder, searchPlaceholder, emptyText, max, maxVisible, selectedFirst, renderTag, disabled, className, }: MultiSelectProps<Value>): import("react").JSX.Element;
+export declare function MultiSelect<Value extends string | number = string>({ label, id: triggerId, 'aria-describedby': describedBy, searchable, filterOption, loading, invalid, size, maxTagCount, removable, clearable, values, options, onChange, placeholder, searchPlaceholder, emptyText, max, maxVisible, selectedFirst, renderTag, disabled, className, }: MultiSelectProps<Value>): import("react").JSX.Element;
+export {};

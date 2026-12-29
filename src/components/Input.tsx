@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useImperativeHandle, useRef, useState } from 'react';
 import { Eye, EyeOff, X } from 'lucide-react';
 import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from 'react';
 import { cn } from '../utils/cn';
@@ -46,6 +46,7 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 }
 
 export function Input({
+  ref,
   size = 'md',
   invalid = false,
   onClear,
@@ -58,6 +59,8 @@ export function Input({
   containerClassName,
   ...props
 }: InputProps) {
+  const input = useRef<HTMLInputElement>(null);
+  useImperativeHandle(ref, () => input.current!, []);
   const [visible, setVisible] = useState(false);
   const toggle = type === 'password' && showPasswordToggle;
   const clear =
@@ -73,10 +76,16 @@ export function Input({
     >
       {leftSlot && <span className="air-input__addon">{leftSlot}</span>}
       <input
+        ref={input}
         type={toggle && visible ? 'text' : type}
         disabled={disabled}
         aria-invalid={invalid || undefined}
-        className={cn('air-input', size === 'sm' && 'air-input--sm', className)}
+        className={cn(
+          'air-input',
+          size === 'sm' && 'air-input--sm',
+          clear && 'air-input--clearable',
+          className,
+        )}
         {...props}
       />
       {clear && (
@@ -85,7 +94,10 @@ export function Input({
           type="button"
           aria-label="清空"
           onMouseDown={(e) => e.preventDefault()}
-          onClick={onClear}
+          onClick={() => {
+            input.current?.focus();
+            onClear();
+          }}
         >
           <X size={14} />
         </button>

@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from 'react';
+import { usePresence } from '../utils/motion';
+import { useRef, useState, type ReactNode } from 'react';
 import {
   AlertCircle,
   AlertTriangle,
@@ -80,6 +81,27 @@ export interface AccordionProps {
   className?: string;
 }
 
+function AccordionPanel({
+  open,
+  keepMounted,
+  children,
+}: {
+  open: boolean;
+  keepMounted?: boolean;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { present, content } = usePresence(open, ref, children);
+  if (!keepMounted && !present) return null;
+  return (
+    <div ref={ref} className="air-fold" data-open={open} hidden={!present} inert={!open}>
+      <div>
+        <div className="air-accordion__content">{content}</div>
+      </div>
+    </div>
+  );
+}
+
 export function Accordion({
   items,
   openIds: controlled,
@@ -119,11 +141,9 @@ export function Accordion({
               <span>{item.title}</span>
               <ChevronDown size={16} className="air-accordion__chevron" />
             </button>
-            {(keepMounted || isOpen) && (
-              <div hidden={!isOpen} className="air-accordion__content">
-                {item.content}
-              </div>
-            )}
+            <AccordionPanel open={isOpen} keepMounted={keepMounted}>
+              {item.content}
+            </AccordionPanel>
           </div>
         );
       })}

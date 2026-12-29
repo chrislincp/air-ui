@@ -4,9 +4,13 @@ import type * as Air from '../src';
 type Entry = [keyof typeof Air, string, string, string?, (keyof typeof Air)[]?];
 const groups: Record<string, Entry[]> = {
   通用: [
-    ['Button', '按钮', '触发一项操作。同一区域用一个主按钮突出最重要的动作。', '操作 提交 按钮组'],
-    ['IconButton', '图标按钮', '在紧凑的工具区使用单个图标。用 label 说明动作。'],
-    ['LinkButton', '链接按钮', '保留链接的导航和在新窗口打开能力。', '跳转 href'],
+    [
+      'Button',
+      '按钮',
+      '用 Button 触发操作。仅显示图标时加 iconOnly 和 aria-label，传入 href 时渲染为原生链接。',
+      '操作 提交 图标按钮 链接按钮 跳转 href',
+      ['IconButton', 'LinkButton'],
+    ],
     ['ButtonGroup', '按钮组', '把同一对象的关联操作并排放置。'],
     ['CopyButton', '复制按钮', '点击后写入剪贴板，并反馈操作结果。需要 HTTPS 或 localhost。'],
     ['Kbd', '快捷键', '标注按键组合。实际快捷键由应用注册。', '键盘'],
@@ -34,7 +38,7 @@ const groups: Record<string, Entry[]> = {
     ['Divider', '分割线', '区分相邻内容，可插入一段短文字。'],
   ],
   导航: [
-    ['Tabs', '标签页', '在同一位置切换不同的内容面板。', '选项卡 页签'],
+    ['Tabs', '标签页', '在同一位置切换内容，支持禁用、关闭和自定义面板。', '选项卡 页签'],
     ['SegmentedControl', '分段控制器', '在少量互斥的视图或模式之间切换。', '切换'],
     ['DropdownMenu', '下拉菜单', '收起低频操作。使用方向键移动，回车执行。', '更多'],
     [
@@ -79,14 +83,23 @@ const groups: Record<string, Entry[]> = {
     ['Switch', '开关', '即时切换一个设置。', '切换'],
     ['Slider', '滑动输入条', '在连续的数值区间内快速调整。使用原生 range 事件。', '滑块 拖动'],
     ['ToggleGroup', '切换按钮组', '使用按钮展示一组可单选或多选的状态。'],
-    ['FilePicker', '文件选择', '点击或拖入本地文件。应用自行决定如何读取和上传。', '上传 拖放'],
+    [
+      'FilePicker',
+      '文件选择',
+      '点击或拖入本地文件，可限制类型、大小和数量。应用负责读取和上传。',
+      '上传 拖放',
+    ],
   ],
   数据展示: [
     ['Badge', '徽章', '用简短文字和颜色标记状态。', '标记'],
-    ['Tag', '标签', '表示分类或筛选条件，支持选中和移除。'],
+    [
+      'Tag',
+      '标签',
+      '默认只展示内容。传入 onSelect 可切换选中状态，传入 onRemove 才会显示移除按钮。',
+    ],
     ['Card', '卡片', '组织独立内容，可附加标题、操作和页脚。'],
     ['StatCard', '统计卡片', '突出一个数值及其背景信息。'],
-    ['Table', '表格', '为原生表格提供紧凑行距和固定表头。排序、筛选由应用处理。'],
+    ['Table', '表格', '支持原生表格和数据行两种用法，可按列排序、勾选行并展示加载与空状态。'],
     ['Descriptions', '描述列表', '按列展示一组名称和值。', '详情'],
     [
       'Image',
@@ -164,32 +177,32 @@ const groups: Record<string, Entry[]> = {
 };
 export const guides = [
   ['start', '快速开始', '安装 接入 介绍'],
-  ['theme', '主题定制', '颜色 设计规范 tokens 字体 间距 动效'],
+  ['theme', '主题定制', '颜色 设计规范 tokens 字体 间距'],
+  ['motion', '动效规范', '动效 动画 motion 过渡 时长 缓动 减少动态效果'],
   ['changes', '更新日志', '版本 changelog'],
   ['faq', '常见问题', 'FAQ'],
 ].map(([id, label, keywords]) => ({ path: 'guide/' + id, label, keywords }));
-const previews = import.meta.glob<{ default: ComponentType }>('./examples/*/*.tsx', {
+// The search index only needs the first line of each example.
+const titles = import.meta.glob<string>('./examples/*/*.tsx', {
   eager: true,
-});
-const files = import.meta.glob<string>('./examples/*/*.tsx', {
-  eager: true,
-  query: '?raw',
+  query: '?air-title',
   import: 'default',
+});
+const loaders = import.meta.glob<{ default: ComponentType; source: string }>('./examples/*/*.tsx', {
+  query: '?air-example',
 });
 export const categories = Object.keys(groups);
 export const components = Object.entries(groups).flatMap(([group, entries]) =>
   entries.map(([name, label, desc, keywords = '', parts = []]) => {
     const slug = name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
-    const examples = Object.keys(previews)
+    const examples = Object.keys(titles)
       .filter((p) => p.startsWith('./examples/' + slug + '/'))
       .map((file) => {
-        const source = files[file];
         const id = file.split('/').pop()!.slice(0, -4);
         return {
           id,
-          title: source.split('\n')[0].replace(/^\/\/ /, ''),
-          source,
-          Preview: previews[file].default,
+          title: titles[file],
+          load: loaders[file],
         };
       })
       .sort((a, b) => order(a.id) - order(b.id));

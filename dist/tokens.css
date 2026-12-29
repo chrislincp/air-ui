@@ -31,6 +31,10 @@
   --air-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --air-duration-fast: 120ms;
   --air-duration-base: 180ms;
+  --air-duration-slow: 220ms;
+  --air-duration-exit: 140ms;
+  --air-duration-drawer-exit: 160ms;
+  --air-ease-out: cubic-bezier(0.4, 0, 1, 1);
 
   /* Z-index layers */
   --air-z-sticky: 30;
@@ -250,4 +254,21 @@ html[data-theme='dark'][data-accent='rose'] {
   --air-accent-soft: rgb(255 77 121 / 16%);
   --air-accent-border: rgb(255 77 121 / 42%);
   --air-selected: rgb(255 77 121 / 18%);
+}
+
+:root[data-air-motion='off'] {
+  --air-duration-fast: 0ms;
+  --air-duration-base: 0ms;
+  --air-duration-slow: 0ms;
+  --air-duration-exit: 0ms;
+  --air-duration-drawer-exit: 0ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --air-duration-fast: 0ms;
+    --air-duration-base: 0ms;
+    --air-duration-slow: 0ms;
+    --air-duration-exit: 0ms;
+    --air-duration-drawer-exit: 0ms;
+  }
 }

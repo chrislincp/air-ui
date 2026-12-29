@@ -1,15 +1,6 @@
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
-import type { ButtonSize, ButtonVariant } from './Button';
+import { useIndicator } from '../utils/motion';
+import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
 import { cn } from '../utils/cn';
-
-export const LinkButton = ({
-  variant = 'secondary',
-  size = 'md',
-  className,
-  ...props
-}: AnchorHTMLAttributes<HTMLAnchorElement> & { variant?: ButtonVariant; size?: ButtonSize }) => (
-  <a {...props} className={cn('air-btn', 'air-btn--' + size, 'air-btn--' + variant, className)} />
-);
 
 type BoxProps = HTMLAttributes<HTMLDivElement>;
 export const ButtonGroup = ({ className, ...props }: BoxProps) => (
@@ -75,12 +66,16 @@ export const NavGroup = ({
   label,
   children,
   ...props
-}: RegionProps & { label: string }) => (
-  <nav {...props} className={cn('air-nav', className)} aria-label={label}>
-    <small>{label}</small>
-    {children}
-  </nav>
-);
+}: RegionProps & { label: string }) => {
+  const marker = useIndicator('.air-nav-item[aria-current]');
+  return (
+    <nav {...props} className={cn('air-nav', className)} aria-label={label}>
+      <span className="air-indicator" ref={marker} aria-hidden="true" />
+      <small>{label}</small>
+      {children}
+    </nav>
+  );
+};
 export const NavItem = ({
   active,
   icon,

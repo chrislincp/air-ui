@@ -1,0 +1,177 @@
+/* Dialog, drawer and backdrop share one exit lifecycle. */
+.air-dialog {
+  --air-start: translateY(6px) scale(.96);
+  --air-enter: var(--air-duration-base);
+  --air-exit: var(--air-duration-exit);
+  transition: opacity var(--air-enter) var(--air-ease), transform var(--air-enter) var(--air-ease);
+  transition-property: opacity, transform, overlay;
+  transition-behavior: allow-discrete;
+}
+.air-dialog.air-drawer {
+  --air-enter: var(--air-duration-slow);
+  --air-exit: var(--air-duration-drawer-exit);
+  --air-start: translateX(100%);
+}
+.air-dialog.air-drawer--left { --air-start: translateX(-100%); }
+.air-dialog::backdrop {
+  transition: opacity var(--air-enter) var(--air-ease);
+  transition-property: opacity, overlay, display;
+  transition-behavior: allow-discrete;
+}
+.air-dialog[data-air-leaving],
+.air-dialog[data-air-leaving]::backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition-duration: var(--air-exit);
+  transition-timing-function: var(--air-ease-out);
+}
+.air-dialog[data-air-leaving] {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  inset: 0;
+  z-index: var(--air-z-modal);
+  transform: var(--air-start);
+}
+@starting-style {
+  .air-dialog[open], .air-dialog[open]::backdrop { opacity: 0; }
+  .air-dialog[open] { transform: var(--air-start); }
+}
+
+/* A single marker moves between controls. The ordinary selected styles remain the fallback. */
+.air-tabs, .air-segmented, .air-nav { position: relative; isolation: isolate; }
+.air-indicator {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+  transition-duration: var(--air-duration-base);
+  transition-timing-function: var(--air-ease);
+}
+:not([data-air-indicator]) > .air-indicator { display: none; }
+.air-tabs > .air-indicator { background: var(--air-accent); border-radius: 2px; }
+.air-tabs[data-air-indicator] .air-tabs__item--active::after { display: none; }
+.air-segmented > .air-indicator {
+  background: var(--air-seg-active);
+  border-radius: 7px;
+  box-shadow: var(--air-seg-shadow);
+}
+.air-segmented[data-air-indicator] .air-segmented__item--active {
+  background: transparent;
+  box-shadow: none;
+}
+.air-nav > .air-indicator {
+  background: var(--air-accent-soft);
+  border-radius: var(--air-radius-sm);
+}
+.air-nav[data-air-indicator] > .air-nav-item[aria-current] { background: transparent; }
+.air-nav-item { transition: background-color var(--air-duration-fast), color var(--air-duration-fast); }
+
+/* Crossfade decoded images, keeping the last frame while a replacement loads. */
+.air-image-ready, .air-reveal { animation: air-fade-in var(--air-duration-base) var(--air-ease); }
+@keyframes air-fade-in { from { opacity: 0; } }
+.air-preview-frame {
+  display: grid;
+  min-width: 0;
+  place-items: center;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+.air-preview-frame > * { grid-area: 1 / 1; }
+.air-preview-frame > img:not([aria-hidden]):not(.air-image-ready) { visibility: hidden; }
+.air-preview-frame > .air-image-ready {
+  animation-name: air-image-enter;
+}
+.air-preview-frame .air-image-old {
+  position: absolute;
+  opacity: 0;
+  animation: air-image-leave var(--air-duration-base) var(--air-ease) both;
+}
+@keyframes air-image-enter {
+  from { opacity: 0; transform: translateX(var(--air-shift)); }
+}
+@keyframes air-image-leave {
+  from { opacity: 1; }
+  to { opacity: 0; transform: translateX(calc(-1 * var(--air-shift))); }
+}
+
+.air-dropdown {
+  --air-offset: -4px;
+  transition: opacity var(--air-duration-fast) var(--air-ease), transform var(--air-duration-fast) var(--air-ease);
+}
+.air-dropdown[data-side='top'] { --air-offset: 4px; }
+.air-dropdown[data-air-leaving] {
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(var(--air-offset));
+  transition-timing-function: var(--air-ease-out);
+}
+@starting-style {
+  .air-dropdown { opacity: 0; transform: translateY(var(--air-offset)); }
+}
+
+.air-fold:not([hidden]) {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--air-duration-base) var(--air-ease), opacity var(--air-duration-base);
+}
+.air-fold > div { min-height: 0; overflow: clip; overflow-clip-margin: 3px; }
+.air-fold:not([hidden])[data-open='false'] { grid-template-rows: 0fr; opacity: 0; }
+@starting-style {
+  .air-fold:not([hidden]) { grid-template-rows: 0fr; opacity: 0; }
+}
+
+.air-reorder { position: relative; }
+.air-tag, .air-multi-tag {
+  animation: air-tag-in var(--air-duration-fast) var(--air-ease);
+  transition: background-color var(--air-duration-fast), color var(--air-duration-fast);
+}
+@keyframes air-tag-in { from { opacity: 0; transform: scale(.88); } }
+.air-checkbox input:checked + svg, .air-radio input:checked {
+  animation: air-check-in var(--air-duration-fast) var(--air-ease);
+}
+@keyframes air-check-in { from { transform: scale(.72); } }
+.air-radio--card, .air-checkbox {
+  transition: background-color var(--air-duration-fast), border-color var(--air-duration-fast);
+}
+
+/* Recycled rows should never replay mounting effects on scroll or sort. */
+:is(.air-table, .air-virtual-list) :is(.air-tag, .air-checkbox input:checked + svg, .air-radio input:checked) {
+  animation: none;
+}
+
+@property --air-progress-value {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+.air-progress[value] {
+  appearance: none;
+  background: linear-gradient(to right, var(--air-accent) var(--air-progress-value), var(--air-inset-strong) var(--air-progress-value));
+  transition: --air-progress-value var(--air-duration-base) var(--air-ease);
+}
+.air-progress[value]::-webkit-progress-bar,
+.air-progress[value]::-webkit-progress-value { background: transparent; }
+.air-progress[value]::-moz-progress-bar { background: transparent; }
+@media (forced-colors: active) {
+  .air-progress[value] { appearance: auto; background: revert; }
+  .air-progress[value]::-webkit-progress-bar,
+  .air-progress[value]::-webkit-progress-value { background: revert; }
+  .air-progress[value]::-moz-progress-bar { background: revert; }
+}
+
+:where(html[data-theme] body, .air-sidebar, .air-panel, .air-card) {
+  transition: background-color var(--air-duration-base), color var(--air-duration-base), border-color var(--air-duration-base);
+}
+
+:root[data-air-motion='off'] :is([class^='air-'], [class*=' air-']) {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root :is([class^='air-'], [class*=' air-']) {
+    animation: none !important;
+    transition: none !important;
+  }
+}

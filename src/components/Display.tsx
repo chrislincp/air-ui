@@ -1,29 +1,31 @@
+import { exitItem } from '../utils/motion';
 import {
+  type CSSProperties,
   useState,
   type ReactNode,
   type HTMLAttributes,
-  type TableHTMLAttributes,
   type ProgressHTMLAttributes,
 } from 'react';
 import { X } from 'lucide-react';
 import { cn } from '../utils/cn';
 import { Accordion } from './Feedback';
 
-export const Spinner = ({ label = '加载中', size = 16 }: { label?: string; size?: number }) => (
-  <span
-    role="status"
-    aria-label={label}
-    className="air-spinner"
-    style={{ width: size, height: size }}
-  />
-);
+export { Spinner } from './Spinner';
 
 export const Progress = ({
   className,
   label,
   ...props
 }: ProgressHTMLAttributes<HTMLProgressElement> & { label?: ReactNode }) => {
-  const bar = <progress {...props} className={cn('air-progress', className)} />;
+  const max = Number(props.max) > 0 ? Number(props.max) : 1;
+  const ratio = Math.min(1, Math.max(0, Number(props.value) / max || 0));
+  const bar = (
+    <progress
+      {...props}
+      className={cn('air-progress', className)}
+      style={{ '--air-progress-value': ratio * 100 + '%', ...props.style } as CSSProperties}
+    />
+  );
   return label ? (
     <label className="air-progress-label">
       {label}
@@ -33,25 +35,6 @@ export const Progress = ({
     bar
   );
 };
-export const Table = ({
-  compact,
-  sticky,
-  className,
-  ...props
-}: TableHTMLAttributes<HTMLTableElement> & { compact?: boolean; sticky?: boolean }) => (
-  <div className="air-table-wrap">
-    <table
-      {...props}
-      className={cn(
-        'air-table',
-        compact && 'air-table--compact',
-        sticky && 'air-table--sticky',
-        className,
-      )}
-    />
-  </div>
-);
-
 export interface TagProps {
   children: ReactNode;
   selected?: boolean;
@@ -68,7 +51,15 @@ export const Tag = ({
   disabled,
   removeLabel,
 }: TagProps) => (
-  <span className={cn('air-tag', selected && 'air-tag--selected')}>
+  <span
+    ref={onRemove ? exitItem : undefined}
+    className={cn(
+      'air-tag',
+      selected && 'air-tag--selected',
+      onSelect && 'air-tag--selectable',
+      disabled && 'air-tag--disabled',
+    )}
+  >
     {onSelect ? (
       <button type="button" disabled={disabled} aria-pressed={!!selected} onClick={onSelect}>
         {children}
@@ -142,9 +133,17 @@ export const Kbd = ({ children, className, ...props }: HTMLAttributes<HTMLElemen
     {children}
   </kbd>
 );
-export const Skeleton = ({ className, ...props }: HTMLAttributes<HTMLDivElement>) => (
-  <div aria-hidden="true" {...props} className={cn('air-skeleton', className)} />
-);
+export const Skeleton = ({
+  className,
+  loading = true,
+  children,
+  ...props
+}: HTMLAttributes<HTMLDivElement> & { loading?: boolean }) =>
+  loading ? (
+    <div aria-hidden="true" {...props} className={cn('air-skeleton', className)} />
+  ) : (
+    <div className="air-reveal">{children}</div>
+  );
 export const Steps = ({ items, current }: { items: readonly ReactNode[]; current: number }) => (
   <ol className="air-steps">
     {items.map((item, i) => (

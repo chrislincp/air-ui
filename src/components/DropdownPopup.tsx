@@ -1,3 +1,4 @@
+import { usePresence } from '../utils/motion';
 import { useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '../utils/cn';
@@ -7,6 +8,7 @@ export interface DropdownPopupProps {
   anchor: RefObject<HTMLElement | null>;
   id: string;
   activeId?: string;
+  multiple?: boolean;
   label: string;
   role?: 'listbox' | 'group' | 'dialog' | 'tooltip' | 'menu';
   width?: number;
@@ -21,6 +23,7 @@ export function DropdownPopup({
   anchor,
   id,
   activeId,
+  multiple,
   label,
   role = 'listbox',
   width: popupWidth,
@@ -30,6 +33,7 @@ export function DropdownPopup({
   children,
 }: DropdownPopupProps) {
   const list = useRef<HTMLDivElement>(null);
+  const { present, leaving, content } = usePresence(open, list, children);
   const dismiss = useRef(onDismiss);
   const reposition = useRef<(() => void) | null>(null);
 
@@ -42,6 +46,12 @@ export function DropdownPopup({
     const trigger = anchor.current;
     const menu = list.current;
     if (!open || !trigger || !menu) return;
+    // A moving dialog temporarily becomes the containing block for fixed descendants.
+    // Finish the entrance before positioning a popup opened immediately by keyboard.
+    for (const animation of menu.closest('dialog[open]')?.getAnimations() ?? []) {
+      if ('transitionProperty' in animation && animation.transitionProperty === 'transform')
+        animation.finish();
+    }
     const viewport = window.visualViewport;
     const margin = 8;
     const gap = 5;
@@ -72,6 +82,7 @@ export function DropdownPopup({
       const cappedHeight = maxHeight;
       const upwards = below < Math.min(menu.scrollHeight + 4, cappedHeight) && above > below;
       menu.style.maxHeight = `${Math.min(cappedHeight, upwards ? above : below)}px`;
+      menu.dataset.side = upwards ? 'top' : 'bottom';
       menu.style.top = `${upwards ? rect.top - gap - menu.offsetHeight : rect.bottom + gap}px`;
     }
 
@@ -96,7 +107,11 @@ export function DropdownPopup({
       dismiss.current();
       if (role !== 'tooltip') trigger?.focus({ preventScroll: true });
     }
-    if (role === 'dialog' || role === 'menu') {
+    if (role === 'listbox') {
+      menu
+        .querySelector<HTMLInputElement>('.air-dropdown__search input')
+        ?.focus({ preventScroll: true });
+    } else if (role === 'dialog' || role === 'menu') {
       (
         menu.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), a[href]') ??
         menu
@@ -133,12 +148,16 @@ export function DropdownPopup({
     option.scrollIntoView({ block: 'nearest' });
   }, [open, activeId]);
 
-  if (!open) return null;
+  if (!present) return null;
   return createPortal(
     <div
       ref={list}
+      aria-hidden={leaving || undefined}
+      data-air-leaving={leaving || undefined}
+      inert={leaving}
       className={cn('air-dropdown', className)}
       role={role}
+      aria-multiselectable={role === 'listbox' ? multiple : undefined}
       tabIndex={role === 'dialog' || role === 'menu' ? -1 : undefined}
       id={id}
       aria-label={label}
@@ -146,7 +165,7 @@ export function DropdownPopup({
         if (role === 'listbox' && !(e.target instanceof HTMLInputElement)) e.preventDefault();
       }}
     >
-      {children}
+      {content}
     </div>,
     anchor.current?.closest('dialog[open]') ?? document.body,
   );

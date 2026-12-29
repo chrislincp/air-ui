@@ -1,9 +1,4 @@
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
-import type { ButtonSize, ButtonVariant } from './Button';
-export declare const LinkButton: ({ variant, size, className, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & {
-    variant?: ButtonVariant;
-    size?: ButtonSize;
-}) => import("react").JSX.Element;
+import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
 type BoxProps = HTMLAttributes<HTMLDivElement>;
 export declare const ButtonGroup: ({ className, ...props }: BoxProps) => import("react").JSX.Element;
 export interface ToggleGroupProps<T extends string | number> {

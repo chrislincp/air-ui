@@ -1,14 +1,7 @@
-import { type ReactNode, type HTMLAttributes, type TableHTMLAttributes, type ProgressHTMLAttributes } from 'react';
-export declare const Spinner: ({ label, size }: {
-    label?: string;
-    size?: number;
-}) => import("react").JSX.Element;
+import { type ReactNode, type HTMLAttributes, type ProgressHTMLAttributes } from 'react';
+export { Spinner } from './Spinner';
 export declare const Progress: ({ className, label, ...props }: ProgressHTMLAttributes<HTMLProgressElement> & {
     label?: ReactNode;
-}) => import("react").JSX.Element;
-export declare const Table: ({ compact, sticky, className, ...props }: TableHTMLAttributes<HTMLTableElement> & {
-    compact?: boolean;
-    sticky?: boolean;
 }) => import("react").JSX.Element;
 export interface TagProps {
     children: ReactNode;
@@ -35,7 +28,9 @@ export declare const Collapse: ({ title, children, open, defaultOpen, onOpenChan
     keepMounted?: boolean;
 }) => import("react").JSX.Element;
 export declare const Kbd: ({ children, className, ...props }: HTMLAttributes<HTMLElement>) => import("react").JSX.Element;
-export declare const Skeleton: ({ className, ...props }: HTMLAttributes<HTMLDivElement>) => import("react").JSX.Element;
+export declare const Skeleton: ({ className, loading, children, ...props }: HTMLAttributes<HTMLDivElement> & {
+    loading?: boolean;
+}) => import("react").JSX.Element;
 export declare const Steps: ({ items, current }: {
     items: readonly ReactNode[];
     current: number;

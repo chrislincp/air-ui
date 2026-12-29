@@ -1,5 +1,13 @@
-import { useId, useRef, useState, type ReactNode } from 'react';
-import { Button, type ButtonProps } from './Button';
+import {
+  useEffect,
+  useId,
+  useImperativeHandle,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
+import { Button, type NativeButtonProps } from './Button';
 import { Dialog, type DialogProps } from './Dialog';
 import { DropdownPopup, type DropdownPopupProps } from './DropdownPopup';
 import { cn } from '../utils/cn';
@@ -23,16 +31,31 @@ export const Popover = ({ id, className, width = 320, ...props }: PopoverProps) 
 export const Tooltip = ({ content, children }: { content: ReactNode; children: ReactNode }) => {
   const id = useId();
   const ref = useRef<HTMLSpanElement>(null);
-  const [open, setOpen] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState<HTMLElement | null>(null);
+  const open = hovered || !!focused;
+  useLayoutEffect(() => {
+    if (!focused) return;
+    const existing = focused.getAttribute('aria-describedby');
+    focused.setAttribute('aria-describedby', [existing, id].filter(Boolean).join(' '));
+    return () => {
+      const remaining = focused
+        .getAttribute('aria-describedby')
+        ?.split(/\s+/)
+        .filter((token) => token !== id)
+        .join(' ');
+      if (remaining) focused.setAttribute('aria-describedby', remaining);
+      else focused.removeAttribute('aria-describedby');
+    };
+  }, [id, focused]);
   return (
     <span
       ref={ref}
       className="air-tooltip-trigger"
-      aria-describedby={open ? id : undefined}
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-      onFocus={() => setOpen(true)}
-      onBlur={() => setOpen(false)}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={(event) => setFocused(event.target)}
+      onBlur={() => setFocused(null)}
     >
       {children}
       <DropdownPopup
@@ -43,7 +66,10 @@ export const Tooltip = ({ content, children }: { content: ReactNode; children: R
         width={200}
         className="air-tooltip"
         label={typeof content === 'string' ? content : '说明'}
-        onDismiss={() => setOpen(false)}
+        onDismiss={() => {
+          setHovered(false);
+          setFocused(null);
+        }}
       >
         {content}
       </DropdownPopup>
@@ -64,20 +90,31 @@ export const DropdownMenu = ({
   children,
   label,
   ...props
-}: ButtonProps & { items: readonly MenuItem[]; label: string }) => {
+}: NativeButtonProps & { items: readonly MenuItem[]; label: string }) => {
   const id = useId();
   const anchor = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
+  const unavailable = props.disabled || props.loading;
+  const expanded = open && !unavailable;
+  useImperativeHandle(props.ref, () => anchor.current!, []);
+  useEffect(() => {
+    if (unavailable) setOpen(false);
+  }, [unavailable]);
   return (
     <>
       <Button
         {...props}
         ref={anchor}
         aria-haspopup="menu"
-        aria-expanded={open}
-        aria-controls={open ? id : undefined}
-        onClick={() => setOpen(!open)}
+        aria-expanded={expanded}
+        aria-controls={expanded ? id : undefined}
+        onClick={(e) => {
+          props.onClick?.(e);
+          if (!e.defaultPrevented) setOpen(!open);
+        }}
         onKeyDown={(e) => {
+          props.onKeyDown?.(e);
+          if (e.defaultPrevented) return;
           if (e.key === 'ArrowDown') {
             e.preventDefault();
             setOpen(true);
@@ -87,7 +124,7 @@ export const DropdownMenu = ({
         {children}
       </Button>
       <DropdownPopup
-        open={open && !props.disabled}
+        open={expanded}
         anchor={anchor}
         id={id}
         role="menu"

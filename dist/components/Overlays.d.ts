@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react';
-import { type ButtonProps } from './Button';
+import { type NativeButtonProps } from './Button';
 import { type DialogProps } from './Dialog';
 import { type DropdownPopupProps } from './DropdownPopup';
 export interface PopoverProps extends Omit<DropdownPopupProps, 'role' | 'id'> {
@@ -18,7 +18,7 @@ export interface MenuItem {
     disabled?: boolean;
     onSelect: () => void;
 }
-export declare const DropdownMenu: ({ items, children, label, ...props }: ButtonProps & {
+export declare const DropdownMenu: ({ items, children, label, ...props }: NativeButtonProps & {
     items: readonly MenuItem[];
     label: string;
 }) => import("react").JSX.Element;

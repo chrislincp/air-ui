@@ -1,70 +1,88 @@
+import {
+  useImperativeHandle,
+  useLayoutEffect,
+  useRef,
+  type ComponentPropsWithRef,
+  type ReactNode,
+} from 'react';
 import { Check } from 'lucide-react';
-import type { ReactNode } from 'react';
 import { cn } from '../utils/cn';
 
-export interface SwitchProps {
-  checked: boolean;
-  onChange: (checked: boolean) => void;
+export interface SwitchProps extends Omit<
+  ComponentPropsWithRef<'input'>,
+  'type' | 'onChange' | 'size' | 'children'
+> {
+  onChange?: (checked: boolean) => void;
   label?: ReactNode;
-  disabled?: boolean;
-  className?: string;
 }
 
-export function Switch({ checked, onChange, label, disabled = false, className }: SwitchProps) {
-  const control = (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      disabled={disabled}
-      onClick={() => !disabled && onChange(!checked)}
-      className={cn('air-switch', checked && 'air-switch--checked', !label && className)}
-    >
-      <span className="air-switch__thumb" />
-    </button>
-  );
-
-  if (!label) return control;
-  return (
-    <label className={cn('air-toggle-label', disabled && 'air-toggle-label--disabled', className)}>
-      {control}
-      <span>{label}</span>
-    </label>
-  );
-}
-
-export interface CheckboxProps {
+export interface CheckboxProps extends SwitchProps {
   indeterminate?: boolean;
-  checked: boolean;
-  onChange: (checked: boolean) => void;
-  label?: ReactNode;
-  disabled?: boolean;
-  className?: string;
 }
 
-export function Checkbox({
-  indeterminate = false,
-  checked,
-  onChange,
+function CheckControl({
+  kind,
   label,
-  disabled = false,
+  ref,
+  onChange,
   className,
-}: CheckboxProps) {
+  disabled,
+  indeterminate = false,
+  ...props
+}: CheckboxProps & { kind: 'checkbox' | 'switch' }) {
+  const input = useRef<HTMLInputElement>(null);
+  useImperativeHandle(ref, () => input.current!, []);
+  useLayoutEffect(() => {
+    if (input.current) input.current.indeterminate = indeterminate;
+  });
+  const isSwitch = kind === 'switch';
   return (
-    <label className={cn('air-toggle-label', disabled && 'air-toggle-label--disabled', className)}>
-      <span className={cn('air-checkbox', (checked || indeterminate) && 'air-checkbox--checked')}>
+    <label
+      className={cn(
+        'air-toggle-label',
+        disabled && 'air-toggle-label--disabled',
+        (!isSwitch || label !== undefined) && className,
+      )}
+    >
+      <span
+        className={cn(
+          isSwitch ? 'air-switch' : 'air-checkbox',
+          isSwitch && label === undefined && className,
+        )}
+      >
         <input
+          {...props}
           type="checkbox"
-          ref={(node) => {
-            if (node) node.indeterminate = indeterminate;
+          aria-readonly={props.readOnly || props['aria-readonly']}
+          role={isSwitch ? 'switch' : props.role}
+          onClick={(event) => {
+            if (props.readOnly) event.preventDefault();
+            else props.onClick?.(event);
           }}
-          checked={checked}
+          ref={input}
           disabled={disabled}
-          onChange={(e) => onChange(e.target.checked)}
+          onChange={(e) => {
+            if (!props.readOnly) onChange?.(e.currentTarget.checked);
+            if (indeterminate) e.currentTarget.indeterminate = true;
+          }}
         />
-        {indeterminate ? '−' : checked && <Check size={12} strokeWidth={3} />}
+        {isSwitch ? (
+          <span className="air-switch__thumb" />
+        ) : indeterminate ? (
+          <span aria-hidden="true">−</span>
+        ) : (
+          <Check size={12} strokeWidth={3} aria-hidden="true" />
+        )}
       </span>
       {label !== undefined && <span>{label}</span>}
     </label>
   );
+}
+
+export function Switch(props: SwitchProps) {
+  return <CheckControl {...props} kind="switch" />;
+}
+
+export function Checkbox({ indeterminate = false, ...props }: CheckboxProps) {
+  return <CheckControl {...props} indeterminate={indeterminate} kind="checkbox" />;
 }

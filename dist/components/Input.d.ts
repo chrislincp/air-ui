@@ -19,7 +19,7 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
     rightSlot?: ReactNode;
     containerClassName?: string;
 }
-export declare function Input({ size, invalid, onClear, showPasswordToggle, type, leftSlot, rightSlot, disabled, className, containerClassName, ...props }: InputProps): import("react").JSX.Element;
+export declare function Input({ ref, size, invalid, onClear, showPasswordToggle, type, leftSlot, rightSlot, disabled, className, containerClassName, ...props }: InputProps): import("react").JSX.Element;
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
     invalid?: boolean;
 }

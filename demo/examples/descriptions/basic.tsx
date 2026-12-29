@@ -8,7 +8,7 @@ export default function Example() {
       items={[
         { label: '地区', value: '杭州' },
         { label: '语言', value: '简体中文' },
-        { label: '版本', value: '0.2.0' },
+        { label: '版本', value: '1.0.0' },
         { label: '状态', value: '在线' },
       ]}
     />

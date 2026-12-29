@@ -1,5 +1,5 @@
 import { Appearance } from './examples/use-theme/basic';
-import { use, useEffect, useLayoutEffect, useState, useRef } from 'react';
+import { Suspense, useTransition, use, useEffect, useLayoutEffect, useState, useRef } from 'react';
 import {
   ChevronDown,
   ChevronLeft,
@@ -10,6 +10,7 @@ import {
   Sun,
   Moon,
   Monitor,
+  Palette,
   ArrowUpRight,
   X,
   Check,
@@ -18,20 +19,41 @@ import {
   CommandPalette,
   Kbd,
   Popover,
+  Spinner,
   ThemeToggle,
   type AccentPreset,
   type CommandItem,
 } from '../src';
 import { version } from '../package.json';
 import { categories, components, guides, type Doc } from './catalog';
-import { DocPage, Gallery, Patterns, Contents } from './Docs';
+import { Gallery, Contents, lazyPage } from './Docs';
 import { Guide } from './Guide';
+
+const Patterns = lazyPage(() => import('./Patterns'));
+// Load the API renderer and the current page's examples in parallel, once per route.
+const details = new Map(
+  components.map((doc) => [
+    doc.path,
+    lazyPage(async () => {
+      const [{ default: DocPage }, examples] = await Promise.all([
+        import('./DocPage'),
+        Promise.all(
+          doc.examples.map(async ({ id, title, load }) => {
+            const { default: Preview, source } = await load();
+            return { id, title, Preview, source };
+          }),
+        ),
+      ]);
+      return { default: () => <DocPage doc={doc} examples={examples} /> };
+    }),
+  ]),
+);
 
 const accents: [AccentPreset, string, string][] = [
   ['blue', '蓝', '#0071e3'],
   ['indigo', '靛', '#5856d6'],
-  ['emerald', '绿', '#198754'],
-  ['amber', '橙', '#d86a10'],
+  ['emerald', '绿', '#1d8348'],
+  ['amber', '橙', '#c95d0a'],
   ['rose', '莓', '#d92d57'],
 ];
 const sections = [
@@ -71,10 +93,18 @@ function search(query: string, list: readonly CommandItem[]) {
     .filter((c) => [c.label, c.hint, ...(c.keywords ?? [])].join(' ').toLowerCase().includes(q))
     .sort((a, b) => rank(a) - rank(b));
 }
-const getRoute = () => location.hash.slice(2) || 'guide/start';
+function getRoute() {
+  const route = location.hash.slice(2) || 'guide/start';
+  // Keep existing bookmarks to the separate button examples working.
+  return route
+    .replace(/^components\/icon-button(?:\/basic)?$/, 'components/button/icon')
+    .replace(/^components\/link-button(?:\/basic)?$/, 'components/button/link')
+    .replace(/^components\/(?:icon|link)-button\//, 'components/button/');
+}
 
 export default function App() {
   const [route, setRoute] = useState(getRoute);
+  const [pending, startTransition] = useTransition();
   const [root, part, section] = route.split('/');
   const slug =
     (root === 'components' && part?.startsWith('group-')) || root === 'patterns' ? undefined : part;
@@ -82,24 +112,29 @@ export default function App() {
   const path = [root, slug].filter(Boolean).join('/');
   const page = pages.find((p) => p.path === path);
   const doc = components.find((d) => d.path === path);
+  const Detail = details.get(path);
   const [mobile, setMobile] = useState(false);
   const [query, setQuery] = useState(false);
-  const [settings, setSettings] = useState(false);
+  const [settings, setSettings] = useState<'mode' | 'accent' | null>(null);
   const [folded, setFolded] = useState<string[]>([]);
-  const appearance = useRef<HTMLButtonElement>(null);
+  const modeButton = useRef<HTMLButtonElement>(null);
+  const accentButton = useRef<HTMLButtonElement>(null);
   const rail = useRef<HTMLElement>(null);
   const { mode, setMode, accent, setAccent } = use(Appearance)!;
   const index = page ? pages.indexOf(page) : -1;
   const active = doc?.group;
   const Mode = mode === 'light' ? Sun : mode === 'dark' ? Moon : Monitor;
   useEffect(() => {
-    const update = () => setRoute(getRoute());
+    const update = () => {
+      const next = getRoute();
+      startTransition(() => setRoute(next));
+    };
     function key(e: KeyboardEvent) {
       if (e.key === 'Escape') setMobile(false);
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && !e.isComposing) {
         e.preventDefault();
         if (!document.querySelector('dialog[open]')) {
-          setSettings(false);
+          setSettings(null);
           setMobile(false);
           setQuery(true);
         }
@@ -114,13 +149,10 @@ export default function App() {
   }, []);
   useLayoutEffect(() => {
     setMobile(false);
-    setSettings(false);
+    setSettings(null);
     if (active) setFolded((v) => v.filter((g) => g !== active));
     document.title = (doc ? doc.name + ' ' : '') + (page?.label ?? '未找到页面') + ' · Air UI';
-    const el = anchor && document.getElementById(anchor);
-    if (el) el.scrollIntoView();
-    else window.scrollTo(0, 0);
-  }, [route, active, anchor, doc, page]);
+  }, [route, active, doc, page]);
   useEffect(() => {
     const node = rail.current?.querySelector('a[aria-current]') as HTMLElement | undefined;
     if (node && rail.current) {
@@ -144,6 +176,11 @@ export default function App() {
   return (
     <>
       <header className="top">
+        {pending && (
+          <span className="route-loading" role="status">
+            <Spinner label="" size={14} /> 正在加载文档…
+          </span>
+        )}
         <div className="bar">
           <button
             className="square nav-toggle"
@@ -155,9 +192,7 @@ export default function App() {
           </button>
           <a href="#/guide/start" className="wordmark">
             <svg width="34" height="32" viewBox="0 0 38 34" fill="none" aria-hidden="true">
-              <path fill="currentColor" d="M1 29 15 4q4-7 8 0L15 20 10 29Z" />
-              <path fill="currentColor" opacity=".62" d="M24 7 37 29H26L19 16Z" />
-              <path fill="currentColor" opacity=".32" d="m20 21 5 8H15Z" />
+              <use href={import.meta.env.BASE_URL + 'air-ui.svg#logo'} />
             </svg>
             Air UI
           </a>
@@ -184,36 +219,59 @@ export default function App() {
             <Kbd>{/Mac/.test(navigator.platform) ? '⌘' : 'Ctrl'} K</Kbd>
           </button>
           <button
-            ref={appearance}
+            ref={modeButton}
             className="square"
-            aria-label="主题与强调色"
-            aria-expanded={settings}
-            onClick={() => setSettings(!settings)}
+            aria-label="切换外观模式"
+            title="切换外观模式"
+            aria-haspopup="dialog"
+            aria-expanded={settings === 'mode'}
+            onClick={() => setSettings(settings === 'mode' ? null : 'mode')}
           >
             <Mode size={18} />
           </button>
           <Popover
-            label="外观设置"
-            open={settings}
-            width={252}
-            anchor={appearance}
-            onDismiss={() => setSettings(false)}
+            label="外观模式"
+            open={settings === 'mode'}
+            width={274}
+            anchor={modeButton}
+            onDismiss={() => setSettings(null)}
           >
-            <div className="settings">
-              <ThemeToggle mode={mode} onChange={setMode} />
-              <div>
-                {accents.map(([id, title, color]) => (
-                  <button
-                    key={id}
-                    style={{ background: color }}
-                    aria-label={title + '色'}
-                    aria-pressed={accent === id}
-                    onClick={() => setAccent(id)}
-                  >
-                    {accent === id && <Check size={15} />}
-                  </button>
-                ))}
-              </div>
+            <div className="mode-picker">
+              <ThemeToggle mode={mode} onChange={setMode} size="md" />
+            </div>
+          </Popover>
+          <button
+            ref={accentButton}
+            className="square accent-trigger"
+            aria-label="切换主题色"
+            title="切换主题色"
+            aria-haspopup="dialog"
+            aria-expanded={settings === 'accent'}
+            onClick={() => setSettings(settings === 'accent' ? null : 'accent')}
+          >
+            <Palette size={19} />
+          </button>
+          <Popover
+            label="主题色"
+            open={settings === 'accent'}
+            width={222}
+            anchor={accentButton}
+            onDismiss={() => setSettings(null)}
+          >
+            <div className="accent-picker">
+              {accents.map(([id, title, color]) => (
+                <button
+                  key={id}
+                  className="accent-swatch"
+                  style={{ background: color }}
+                  aria-label={title + '色'}
+                  title={title + '色'}
+                  aria-pressed={accent === id}
+                  onClick={() => setAccent(id)}
+                >
+                  {accent === id && <Check size={16} />}
+                </button>
+              ))}
             </div>
           </Popover>
           <a
@@ -257,43 +315,51 @@ export default function App() {
           <h3>最佳实践</h3>
           {link('patterns', '组合交互与应用布局')}
         </aside>
-        <main className="article" key={path}>
-          {doc ? (
-            <DocPage doc={doc} />
-          ) : path === 'components' ? (
-            <Gallery />
-          ) : path === 'patterns' ? (
-            <Patterns />
-          ) : page ? (
-            <Guide slug={slug ?? 'start'} />
-          ) : (
-            <h1>
-              页面已移动{' '}
-              <a href="#/components">
-                查看组件 <ArrowUpRight />
-              </a>
-            </h1>
-          )}
-          {page && (
-            <nav className="page-nav">
-              {[index - 1, index + 1].map((i, k) =>
-                pages[i] ? (
-                  <a key={i} href={'#/' + pages[i].path}>
-                    {!k && <ChevronLeft />}
-                    <span>
-                      <small>{k ? '下一页' : '上一页'}</small>
-                      {pages[i].label}
-                    </span>
-                    {!!k && <ChevronRight />}
-                  </a>
-                ) : (
-                  <span key={i} />
-                ),
-              )}
-            </nav>
-          )}
-        </main>
-        <Contents key={'toc-' + path} path={path} />
+        <Suspense
+          fallback={
+            <main className="article" aria-busy="true">
+              <Spinner label="正在加载文档" size={20} />
+            </main>
+          }
+        >
+          <main className="article" key={path} aria-busy={pending} inert={pending}>
+            {Detail ? (
+              <Detail />
+            ) : path === 'components' ? (
+              <Gallery />
+            ) : path === 'patterns' ? (
+              <Patterns />
+            ) : page ? (
+              <Guide slug={slug ?? 'start'} />
+            ) : (
+              <h1>
+                页面已移动{' '}
+                <a href="#/components">
+                  查看组件 <ArrowUpRight />
+                </a>
+              </h1>
+            )}
+            {page && (
+              <nav className="page-nav">
+                {[index - 1, index + 1].map((i, k) =>
+                  pages[i] ? (
+                    <a key={i} href={'#/' + pages[i].path}>
+                      {!k && <ChevronLeft />}
+                      <span>
+                        <small>{k ? '下一页' : '上一页'}</small>
+                        {pages[i].label}
+                      </span>
+                      {!!k && <ChevronRight />}
+                    </a>
+                  ) : (
+                    <span key={i} />
+                  ),
+                )}
+              </nav>
+            )}
+          </main>
+          <Contents key={'toc-' + path} path={path} anchor={anchor} />
+        </Suspense>
       </div>
       <CommandPalette
         placeholder="搜索组件、示例或指南…"

@@ -16,7 +16,6 @@ import {
   Toolbar,
   Button,
   ButtonGroup,
-  LinkButton,
   Card,
   Field,
   AutoComplete,
@@ -198,9 +197,9 @@ export function Examples() {
             </DropdownMenu>
             <CopyButton text={city}>复制城市</CopyButton>
             <Button onClick={() => setBusy(true)}>锁定确认框</Button>
-            <LinkButton href="https://react.dev/" target="_blank" rel="noreferrer">
+            <Button href="https://react.dev/" target="_blank" rel="noreferrer">
               React
-            </LinkButton>
+            </Button>
           </Toolbar>
           <Steps current={1} items={['选择', '处理', '完成']} />
           <Progress label={'已完成 ' + amount + ' / 200'} max={200} value={amount} />

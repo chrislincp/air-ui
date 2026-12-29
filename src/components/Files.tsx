@@ -1,8 +1,17 @@
-import { useEffect, useRef, useState, type ReactNode, type ImgHTMLAttributes } from 'react';
+import { motionTime } from '../utils/motion';
+import {
+  type CSSProperties,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type ImgHTMLAttributes,
+} from 'react';
 import { Check, Copy, ChevronLeft, ChevronRight } from 'lucide-react';
-import { Button, type ButtonProps, IconButton } from './Button';
+import { Button, type NativeButtonProps, IconButton } from './Button';
 import { Dialog } from './Dialog';
 import { cn } from '../utils/cn';
+import { Spinner } from './Spinner';
 
 export const useClipboard = () => {
   const [copied, setCopied] = useState(false);
@@ -27,15 +36,19 @@ export const CopyButton = ({
   text,
   onResult,
   children = '复制',
+  onClick,
+  leftIcon = <Copy size={14} />,
   ...props
-}: ButtonProps & { text: string; onResult?: (ok: boolean) => void }) => {
+}: NativeButtonProps & { text: string; onResult?: (ok: boolean) => void }) => {
   const { copied, copy } = useClipboard();
   const [failed, setFailed] = useState(false);
   return (
     <Button
       {...props}
-      leftIcon={copied ? <Check size={14} /> : <Copy size={14} />}
-      onClick={async () => {
+      leftIcon={copied ? <Check size={14} /> : leftIcon}
+      onClick={async (event) => {
+        onClick?.(event);
+        if (event.defaultPrevented) return;
         const ok = await copy(text);
         setFailed(!ok);
         onResult?.(ok);
@@ -46,17 +59,26 @@ export const CopyButton = ({
   );
 };
 
+export interface FileRejection {
+  file: File;
+  reason: 'type' | 'size' | 'count';
+}
+
 export interface FilePickerProps {
+  maxSize?: number;
+  maxFiles?: number;
   accept?: string;
   multiple?: boolean;
   disabled?: boolean;
   drop?: boolean;
   children: ReactNode;
   onFiles: (files: File[]) => void;
-  onReject?: (files: File[]) => void;
+  onReject?: (files: File[], reasons: FileRejection[]) => void;
 }
 export const FilePicker = ({
   accept,
+  maxFiles,
+  maxSize,
   multiple,
   disabled,
   children,
@@ -66,7 +88,12 @@ export const FilePicker = ({
 }: FilePickerProps) => {
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
-  const [invalid, setInvalid] = useState(false);
+  const [error, setError] = useState('');
+  const messages = {
+    type: '文件类型不符合要求',
+    size: '文件超过大小限制',
+    count: '文件数量超过限制',
+  };
   function pick(list: FileList | null) {
     if (!list?.length || disabled) return;
     const files = Array.from(list);
@@ -75,24 +102,35 @@ export const FilePicker = ({
       .split(',')
       .map((s) => s.trim())
       .filter(Boolean);
-    const rejects = rules?.length
-      ? files.filter(
-          (f) =>
-            !rules.some((rule) =>
-              rule.startsWith('.')
-                ? f.name.toLowerCase().endsWith(rule)
-                : rule.endsWith('/*')
-                  ? f.type.startsWith(rule.slice(0, -1))
-                  : f.type === rule,
-            ),
+    const limit = multiple ? maxFiles : 1;
+    const reasons: FileRejection[] = [];
+    for (const file of files) {
+      if (limit !== undefined && files.length > limit) {
+        reasons.push({ file, reason: 'count' });
+      } else if (maxSize !== undefined && file.size > maxSize) {
+        reasons.push({ file, reason: 'size' });
+      } else if (
+        rules?.length &&
+        !rules.some((rule) =>
+          rule.startsWith('.')
+            ? file.name.toLowerCase().endsWith(rule)
+            : rule.endsWith('/*')
+              ? file.type.toLowerCase().startsWith(rule.slice(0, -1))
+              : file.type.toLowerCase() === rule,
         )
-      : [];
-    const invalidCount = !multiple && files.length > 1;
-    setInvalid(!!rejects.length || invalidCount);
-    if (rejects.length || invalidCount) {
-      onReject?.(invalidCount ? files : rejects);
+      ) {
+        reasons.push({ file, reason: 'type' });
+      }
+    }
+    if (reasons.length) {
+      setError(messages[reasons[0].reason]);
+      onReject?.(
+        reasons.map(({ file }) => file),
+        reasons,
+      );
       return;
     }
+    setError('');
     onFiles(files);
   }
   return (
@@ -129,7 +167,7 @@ export const FilePicker = ({
       <Button size="sm" disabled={disabled} onClick={() => input.current?.click()}>
         {children}
       </Button>
-      {invalid && !onReject && <small role="alert">请检查文件类型和数量</small>}
+      {error && !onReject && <small role="alert">{error}</small>}
     </span>
   );
 };
@@ -141,6 +179,7 @@ export interface ImageProps extends ImgHTMLAttributes<HTMLImageElement> {
 export const Image = ({
   fallback = '图片加载失败',
   placeholder,
+  className,
   src,
   onLoad,
   onError,
@@ -154,6 +193,7 @@ export const Image = ({
       <img
         {...props}
         src={src}
+        className={cn(result && result.src === src && 'air-image-ready', className)}
         onLoad={(e) => {
           setResult({ src, failed: false });
           onLoad?.(e);
@@ -166,6 +206,51 @@ export const Image = ({
     </>
   );
 };
+
+function PreviewFrame({ src, alt, direction }: { src: string; alt: string; direction: number }) {
+  const [frame, setFrame] = useState<{ current?: string; previous?: string }>({});
+  const pending = frame.current !== src;
+  const previous = pending ? frame.current : frame.previous;
+  return (
+    <div
+      className="air-preview-frame"
+      style={{ '--air-shift': direction * 16 + 'px' } as CSSProperties}
+    >
+      {previous && (
+        <img
+          key={'previous-' + previous}
+          src={previous}
+          alt=""
+          aria-hidden="true"
+          className={pending ? undefined : 'air-image-old'}
+          onAnimationEnd={() =>
+            setFrame((current) =>
+              current.previous === previous ? { current: current.current } : current,
+            )
+          }
+        />
+      )}
+      <Image
+        key={src}
+        src={src}
+        alt={alt}
+        placeholder={
+          <span className="air-preview-loading">
+            <Spinner label="图片加载中" size={20} />
+          </span>
+        }
+        onLoad={(event) => {
+          const animate = motionTime(event.currentTarget) > 0;
+          setFrame((old) => ({
+            current: src,
+            previous: animate && old.current !== src ? old.current : undefined,
+          }));
+        }}
+        onError={() => setFrame({})}
+      />
+    </div>
+  );
+}
 
 export interface ImagePreviewProps {
   images: readonly string[];
@@ -181,11 +266,15 @@ export const ImagePreview = ({
   onClose,
   alt = '图片预览',
 }: ImagePreviewProps) => {
-  const move = (step: number) => onChange((index + step + images.length) % images.length);
-  if (!images[index]) return null;
+  const [direction, setDirection] = useState(1);
+  function move(step: number) {
+    setDirection(step);
+    onChange((index + step + images.length) % images.length);
+  }
   return (
     <Dialog
-      open
+      open={!!images[index]}
+      keepMounted={false}
       onClose={onClose}
       title={alt}
       width="min(92vw, 1100px)"
@@ -205,7 +294,7 @@ export const ImagePreview = ({
             <ChevronLeft />
           </IconButton>
         )}
-        <Image key={images[index]} src={images[index]} alt={alt + ' ' + (index + 1)} />
+        <PreviewFrame src={images[index]} direction={direction} alt={alt + ' ' + (index + 1)} />
         {images.length > 1 && (
           <IconButton label="下一张" onClick={() => move(1)}>
             <ChevronRight />

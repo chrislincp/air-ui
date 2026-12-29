@@ -6,18 +6,32 @@ import path from 'node:path';
 const native = new Set(['children', 'className', 'style', 'id']);
 const fields = ['value', 'onChange', 'placeholder', 'readOnly', 'disabled', 'name'];
 const button = ['onClick', 'disabled', 'type'];
+const checks = [
+  'checked',
+  'defaultChecked',
+  'value',
+  'name',
+  'disabled',
+  'readOnly',
+  'required',
+  'form',
+  'ref',
+  'aria-label',
+];
 const nativeByComponent = {
-  Button: button,
+  Button: [...button, 'aria-label'],
   IconButton: button,
   NavItem: button,
   DropdownMenu: button,
-  CopyButton: ['disabled'],
-  LinkButton: ['href', 'onClick'],
+  CopyButton: button,
+  LinkButton: ['href', 'onClick', 'target', 'rel'],
   Input: [...fields, 'type'],
   Textarea: [...fields, 'rows'],
   AutoComplete: fields,
   SearchInput: fields,
   InputNumber: fields,
+  Checkbox: checks,
+  Switch: checks,
   Radio: ['checked', 'onChange', 'name', 'disabled', 'value'],
   Slider: ['value', 'onChange', 'min', 'max', 'step', 'disabled'],
   Progress: ['value', 'max'],
@@ -47,6 +61,9 @@ export function readApi() {
           'CommandItem',
           'ToastInput',
           'TabItem',
+          'TableColumn',
+          'TableSort',
+          'FileRejection',
           'SegmentOption',
           'AccordionItem',
           'MenuItem',
@@ -60,7 +77,7 @@ export function readApi() {
     const fn = checker.getTypeOfSymbolAtLocation(sym, node).getCallSignatures()[0];
     if (!fn) continue;
     const param = fn.parameters[0];
-    const declaration = fn.getDeclaration();
+    const declaration = sym.declarations.find((decl) => decl.body) ?? fn.getDeclaration();
     // useTheme unpacks its optional options object inside the function.
     const binding =
       name === 'useTheme'
@@ -84,6 +101,16 @@ export function readApi() {
           ? checker.signatureToString(fn, node, ts.TypeFormatFlags.NoTruncation)
           : undefined,
     };
+  }
+  // The first Button overload is a native button. Include the link-specific fields as optional.
+  const link = api.LinkButton.props;
+  api.Button.props = api.Button.props.filter(({ name }) => name !== 'href');
+  api.Button.props.push(...link.filter(({ name }) => ['href', 'target', 'rel'].includes(name)));
+  for (const prop of api.Button.props) {
+    if (prop.name === 'ref' || prop.name === 'onClick') {
+      prop.type += ' | ' + link.find(({ name }) => name === prop.name).type;
+    }
+    if (prop.name === 'type') prop.initial = "'button'";
   }
   return api;
   function rows(type, at, defaults = {}, component) {

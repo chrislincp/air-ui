@@ -1,7 +1,10 @@
 {
   "name": "@chrislincp/air-ui",
-  "version": "0.2.0",
-  "private": true,
+  "version": "1.0.0",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "description": "React 19 与 TypeScript 组件库，适用于网站、管理后台与桌面工具",
   "type": "module",
   "sideEffects": [

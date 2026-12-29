@@ -1,3 +1,4 @@
+import { useListMotion } from '../utils/motion';
 import {
   useEffect,
   useLayoutEffect,
@@ -29,6 +30,7 @@ export function ReorderList<T>({
   disabled,
   removable,
 }: ReorderListProps<T>) {
+  const list = useListMotion<HTMLOListElement>();
   const [drag, setDrag] = useState<number>();
   function move(from: number, to: number) {
     if (disabled || from === to || to < 0 || to >= items.length) return;
@@ -37,7 +39,7 @@ export function ReorderList<T>({
     onChange(next);
   }
   return (
-    <ol className="air-reorder" aria-label={label}>
+    <ol ref={list} className="air-reorder" aria-label={label}>
       {items.map((item, i) => (
         <li
           key={itemKey(item)}
@@ -193,13 +195,25 @@ export function VirtualList<T>({
   }, [keys, sizes, estimate]);
   const start = Math.max(0, rowAt(offsets, scroll) - overscan);
   const end = Math.min(items.length, rowAt(offsets, scroll + height) + 1 + overscan);
-  const target = scrollToIndex === undefined ? undefined : offsets[scrollToIndex];
+  const previous = useRef({ offsets, keys, index: undefined as number | undefined });
   useLayoutEffect(() => {
     const el = viewport.current;
     if (!el) return;
-    if (target !== undefined) el.scrollTop = target;
+    const last = previous.current;
+    const index =
+      scrollToIndex !== undefined && keys[scrollToIndex] !== undefined ? scrollToIndex : undefined;
+    if (index !== undefined && index !== last.index) {
+      el.scrollTop = offsets[index];
+    } else if (last.offsets !== offsets) {
+      // Preserve the visible row when measuring preceding rows, even after a jump.
+      const anchor = rowAt(last.offsets, el.scrollTop);
+      if (keys[anchor] !== undefined && keys[anchor] === last.keys[anchor]) {
+        el.scrollTop += offsets[anchor] - last.offsets[anchor];
+      }
+    }
+    previous.current = { offsets, keys, index };
     setScroll(el.scrollTop);
-  }, [target, items.length]);
+  }, [scrollToIndex, offsets, keys]);
   useLayoutEffect(() => {
     const el = viewport.current;
     if (!el) return;
@@ -223,9 +237,10 @@ export function VirtualList<T>({
   return (
     <div
       role="list"
+      className="air-virtual-list"
       aria-label={label}
       ref={viewport}
-      style={{ height, overflow: 'auto' }}
+      style={{ height, overflow: 'auto', overflowAnchor: 'none' }}
       onScroll={(e) => setScroll(e.currentTarget.scrollTop)}
     >
       <div style={{ height: offsets[items.length], position: 'relative' }}>

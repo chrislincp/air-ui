@@ -1,8 +1,11 @@
 import { ArrowRight } from 'lucide-react';
-import { Code, Copy, Playground } from './Docs';
-import { components } from './catalog';
+import { Code, Copy, ImportCode, Playground, lazyPage } from './Docs';
+import ButtonExample from './examples/button/basic';
+import buttonSource from './examples/button/basic?raw';
 import { Accordion } from '../src';
 import tokens from '../src/styles/tokens.css?raw';
+
+const MotionGuide = lazyPage(() => import('./MotionGuide'));
 
 const colors: Record<string, string> = {
   bg: '画布',
@@ -21,7 +24,9 @@ const colors: Record<string, string> = {
 const theme = (
   <>
     <h1>主题定制</h1>
-    <p className="intro">打开右上角的外观菜单，切换明暗模式和强调色。所有示例会跟随页面更新。</p>
+    <p className="intro">
+      在右上角切换浅色、深色或跟随系统。用旁边的调色板单独更换主题色，所有示例会同步更新。
+    </p>
     <h2 id="mode">外观与强调色</h2>
     <p>
       在根组件中调用 <a href="#/components/use-theme">useTheme</a>。已有主题管理时，可直接在 html
@@ -69,18 +74,47 @@ const theme = (
         </div>
       ))}
     </div>
-    <p>基础状态过渡使用 --air-duration-fast 或 --air-duration-base，搭配 --air-ease。</p>
+    <p>
+      基础状态过渡使用 --air-duration-fast 或 --air-duration-base，搭配 --air-ease。查看
+      <a href="#/guide/motion">动效规范</a>并调整预览速度。
+    </p>
     <Code plain text={tokens.slice(0, tokens.indexOf('/* Z-index')).trim() + '\n}'} />
   </>
 );
 export const Guide = ({ slug }: { slug: string }) => {
+  if (slug === 'motion') return <MotionGuide />;
   if (slug === 'theme') return theme;
   if (slug === 'changes')
     return (
       <>
         <h1>更新日志</h1>
-        <p>这里记录源码版本。版本号与 npm 发布状态分别维护。</p>
-        <h2 id="current">0.2.0</h2>
+        <h2 id="current">1.0.0</h2>
+        <p>
+          组件库支持通过 npm 安装。文档按需加载示例和源码，表格、选择器和通知统一使用 Spinner
+          提示加载状态。
+        </p>
+        <p>
+          新增<a href="#/guide/motion">动效规范</a>
+          ，统一弹层进出、选中标记、图片切换和列表排序等动效，支持全局关闭。Skeleton 新增 loading
+          属性。
+        </p>
+        <p>
+          Button 支持纯图标和链接，保留 IconButton 和
+          LinkButton。改进了输入框的聚焦、清空和错误提示。
+        </p>
+        <p>
+          ButtonProps 现在涵盖按钮与链接两种类型。原来用 interface 继承 ButtonProps
+          的封装组件可改为继承 NativeButtonProps。
+        </p>
+        <p>
+          选择器支持加载和错误状态，多选可以折叠标签。表格支持排序和选中行，标签页支持独立内容和关闭。弹窗及抽屉可按需销毁内容。消息可按
+          ID 更新，文件选择可限制大小与数量。
+        </p>
+        <p>
+          Checkbox 与 Switch 支持原生表单与 ref。Switch 现在使用带 switch
+          角色的复选框，按元素类型查找开关的代码需要调整。
+        </p>
+        <h2 id="v0-2-0">0.2.0</h2>
         <p>
           新增自动补全、数字输入、浮层、文件选择、应用布局和动态高度列表。样式重置改为单独引入，组件与
           Hooks 提供独立文档。
@@ -117,7 +151,8 @@ export const Guide = ({ slug }: { slug: string }) => {
             {
               id: 'install',
               title: '如何锁定版本？',
-              content: '在 Git 安装地址后追加 # 和完整的提交 SHA，并提交项目的锁文件。',
+              content:
+                '使用 npm install --save-exact @chrislincp/air-ui@1.0.0 并提交项目的锁文件。',
             },
           ]}
         />
@@ -160,17 +195,19 @@ export const Guide = ({ slug }: { slug: string }) => {
         </a>
       </div>
       <h2 id="install">快速开始</h2>
-      <p>准备 React 19、React DOM 19 和 lucide-react。当前版本从 GitHub 安装，需要本机支持 Git。</p>
-      <Code plain text="npm install github:chrislincp/air-ui lucide-react" />
+      <p>在已安装 React 19 和 React DOM 19 的项目中安装组件库和图标库。</p>
+      <Code plain text="npm install @chrislincp/air-ui lucide-react" />
       <h2 id="styles">引入样式</h2>
       <p>
         在应用入口加载一次组件样式。需要全局重置时先引入 <code>reset.css</code>。
       </p>
-      <Code text={"import '@chrislincp/air-ui/styles.css';"} />
+      <ImportCode />
       <Playground
         path="guide/start"
         example={{
-          ...components.find((c) => c.name === 'Button')!.examples[0],
+          id: 'basic',
+          Preview: ButtonExample,
+          source: buttonSource,
           title: '第一个示例',
         }}
       />

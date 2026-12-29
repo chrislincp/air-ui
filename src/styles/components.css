@@ -33,11 +33,12 @@
   box-shadow: var(--air-focus-ring);
 }
 
-.air-btn:active:not(:disabled) {
+.air-btn:active:not(:disabled, [aria-disabled='true']) {
   transform: scale(0.985);
 }
 
-.air-btn:disabled {
+.air-btn:disabled,
+.air-btn[aria-disabled='true'] {
   opacity: 0.48;
   cursor: not-allowed;
 }
@@ -71,8 +72,8 @@
   color: var(--air-on-accent);
   box-shadow: var(--air-shadow-sm);
 }
-.air-btn--primary:hover:not(:disabled) { background: var(--air-accent-hover); }
-.air-btn--primary:active:not(:disabled) { background: var(--air-accent-active); }
+.air-btn--primary:hover:not(:disabled, [aria-disabled='true']) { background: var(--air-accent-hover); }
+.air-btn--primary:active:not(:disabled, [aria-disabled='true']) { background: var(--air-accent-active); }
 
 .air-btn--secondary {
   background: var(--air-control);
@@ -80,7 +81,7 @@
   border-color: var(--air-line-strong);
   box-shadow: var(--air-shadow-sm);
 }
-.air-btn--secondary:hover:not(:disabled) {
+.air-btn--secondary:hover:not(:disabled, [aria-disabled='true']) {
   background: var(--air-surface-recessed);
   border-color: var(--air-line-strong);
 }
@@ -89,13 +90,13 @@
   background: var(--air-inset);
   color: var(--air-text);
 }
-.air-btn--subtle:hover:not(:disabled) { background: var(--air-inset-strong); }
+.air-btn--subtle:hover:not(:disabled, [aria-disabled='true']) { background: var(--air-inset-strong); }
 
 .air-btn--ghost {
   background: transparent;
   color: var(--air-muted);
 }
-.air-btn--ghost:hover:not(:disabled) {
+.air-btn--ghost:hover:not(:disabled, [aria-disabled='true']) {
   background: var(--air-inset);
   color: var(--air-text);
 }
@@ -105,22 +106,24 @@
   color: var(--air-on-danger);
   box-shadow: var(--air-shadow-sm);
 }
-.air-btn--danger:hover:not(:disabled) { background: var(--air-danger-hover); }
+.air-btn--danger:hover:not(:disabled, [aria-disabled='true']) { background: var(--air-danger-hover); }
 
 .air-btn--danger-soft {
   background: var(--air-danger-soft);
   color: var(--air-danger-ink);
   border-color: var(--air-danger-border);
 }
-.air-btn--danger-soft:hover:not(:disabled) {
+.air-btn--danger-soft:hover:not(:disabled, [aria-disabled='true']) {
   background: var(--air-danger);
   color: var(--air-on-danger);
   border-color: var(--air-danger);
 }
 
 .air-spinner {
-  width: 14px;
-  height: 14px;
+  display: inline-block;
+  box-sizing: border-box;
+  flex: none;
+  vertical-align: middle;
   border-radius: 50%;
   border: 2px solid currentColor;
   border-top-color: transparent;
@@ -335,13 +338,6 @@
   box-shadow: var(--air-focus-ring);
 }
 
-.air-input-wrap--invalid {
-  border-color: var(--air-danger);
-}
-.air-input-wrap--invalid:focus-within {
-  box-shadow: 0 0 0 3px var(--air-danger-soft);
-}
-
 .air-input-wrap--disabled {
   opacity: 0.56;
   background: var(--air-surface-recessed);
@@ -368,6 +364,11 @@
   background: transparent;
   color: var(--air-text);
   font-size: var(--air-text-base);
+}
+
+.air-input:focus-visible,
+.air-textarea:focus-visible {
+  outline: none;
 }
 
 .air-input--sm {
@@ -402,8 +403,14 @@
   box-shadow: var(--air-focus-ring);
 }
 
-.air-textarea--invalid {
+.air-input-wrap.air-input-wrap--invalid,
+.air-textarea.air-textarea--invalid {
   border-color: var(--air-danger);
+}
+
+.air-input-wrap--invalid:focus-within,
+.air-textarea--invalid:focus {
+  box-shadow: 0 0 0 3px var(--air-danger-soft);
 }
 
 .air-toggle-label {
@@ -434,12 +441,12 @@
   transition: background var(--air-duration-base) var(--air-ease);
 }
 
-.air-switch:focus-visible {
+.air-switch:has(input:focus-visible) {
   outline: none;
   box-shadow: var(--air-focus-ring);
 }
 
-.air-switch--checked {
+.air-switch:has(input:checked) {
   background: var(--air-accent);
 }
 
@@ -454,7 +461,7 @@
   transition: transform var(--air-duration-base) var(--air-ease);
 }
 
-.air-switch--checked .air-switch__thumb {
+.air-switch:has(input:checked) .air-switch__thumb {
   transform: translateX(16px);
 }
 
@@ -475,7 +482,11 @@
     border-color var(--air-duration-fast) var(--air-ease);
 }
 
+.air-switch input,
 .air-checkbox input {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
   position: absolute;
   inset: 0;
   margin: 0;
@@ -483,7 +494,11 @@
   cursor: pointer;
 }
 
-.air-checkbox--checked {
+.air-toggle-label:has(input[readonly]),
+.air-toggle-label input[readonly] { cursor: default; }
+.air-toggle-label input:disabled { cursor: not-allowed; }
+.air-checkbox input:not(:checked) + svg { display: none; }
+.air-checkbox:has(input:checked, input:indeterminate) {
   background: var(--air-accent);
   border-color: var(--air-accent);
 }
@@ -546,6 +561,9 @@
   border-bottom: 1px solid var(--air-line);
 }
 
+.air-tabs__entry { display: inline-flex; align-items: center; }
+.air-tabs__item:disabled { opacity: .5; cursor: not-allowed; }
+.air-tabs__panel { padding-block: 14px; }
 .air-tabs__item {
   position: relative;
   display: inline-flex;
@@ -562,7 +580,7 @@
   transition: color var(--air-duration-fast) var(--air-ease);
 }
 
-.air-tabs__item:hover {
+.air-tabs__item:enabled:hover {
   color: var(--air-text);
 }
 
@@ -798,6 +816,34 @@
   box-shadow: var(--air-focus-ring);
 }
 
+.air-select-trigger--sm {
+  min-height: 30px;
+  padding-block: 2px;
+  font-size: var(--air-text-sm);
+}
+.air-select-trigger[aria-invalid='true'] {
+  border-color: var(--air-danger);
+}
+.air-select-trigger[aria-invalid='true']:is(:focus-visible,[aria-expanded='true']) {
+  box-shadow: 0 0 0 3px var(--air-danger-soft);
+}
+.air-select-clearable {
+  position: relative;
+  width: 100%;
+}
+.air-select-clearable:has(.air-inline-action) .air-select-trigger > span:first-child {
+  padding-right: 30px;
+}
+.air-select-clearable > .air-inline-action {
+  position: absolute;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.air-card--interactive:focus-visible {
+  outline: 2px solid var(--air-accent);
+  outline-offset: 2px;
+}
 .air-select-trigger:disabled {
   opacity: 0.52;
   cursor: not-allowed;
@@ -1110,7 +1156,7 @@
   backdrop-filter: blur(18px) saturate(160%);
   color: var(--air-text);
   font-size: var(--air-text-sm);
-  animation: air-toast-in-top 180ms var(--air-ease);
+  animation: air-toast-in-top var(--air-duration-base) var(--air-ease);
 }
 
 .air-toast-viewport--bottom-right .air-toast {

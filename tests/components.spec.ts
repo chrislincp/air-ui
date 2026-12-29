@@ -1,0 +1,189 @@
+import { expect, test } from '@playwright/test';
+
+test('数字草稿清空后失焦不会回填旧值', async ({ page }) => {
+  await page.goto('/#/components/input-number/clear');
+  const input = page.getByRole('spinbutton', { name: '库存上限' });
+  await input.fill('84');
+  await page.getByRole('button', { name: '清空', exact: true }).click();
+  await input.blur();
+  await expect(input).toHaveValue('');
+  await expect(page.getByText('当前上限 · 不限')).toBeVisible();
+});
+
+test('虚拟列表跳转后允许向上滚动', async ({ page }) => {
+  await page.goto('/#/components/virtual-list');
+  const list = page.getByRole('list', { name: '记录' });
+  await page.getByRole('button', { name: '跳到第 500 条' }).click();
+  await expect(list.getByText('记录 500', { exact: true })).toBeInViewport();
+  await list.hover();
+  await page.mouse.wheel(0, -450);
+  await expect(list.getByText('记录 492', { exact: true })).toBeInViewport();
+  await expect(list.getByText('记录 500', { exact: true })).not.toBeInViewport();
+});
+
+test('单选清空和重选，回车跳过禁用首项', async ({ page }) => {
+  await page.goto('/#/components/select/states');
+  const field = page.getByRole('combobox', { name: '项目状态' });
+  await page.getByRole('button', { name: '清空项目状态' }).click();
+  await expect(field).toBeFocused();
+  await expect(field).toHaveAttribute('aria-invalid', 'true');
+  await field.press('Enter');
+  await expect(page.getByRole('option', { name: '已归档' })).toBeDisabled();
+  await page.keyboard.press('Enter');
+  await expect(field).toHaveText('进行中');
+  await page.getByRole('switch', { name: '加载中' }).click();
+  await expect(field).toBeDisabled();
+  await expect(field).toHaveAttribute('aria-busy', 'true');
+  await expect(field.locator('.air-spinner')).toHaveAttribute('aria-hidden', 'true');
+});
+
+test('多选折叠标签，无搜索也可键盘切换，按开头匹配', async ({ page }) => {
+  await page.goto('/#/components/multi-select/tags');
+  const field = page.getByRole('combobox', { name: '文件类型' });
+  await expect(field).toContainText('+2');
+  await expect(field.getByRole('button')).toHaveCount(0);
+  await field.press('Enter');
+  await expect(page.getByRole('listbox')).toBeVisible();
+  await expect(page.getByLabel('筛选文件类型')).toHaveCount(0);
+  await field.press('End');
+  await field.press('Enter');
+  await expect(field).toContainText('+3');
+  await field.press('Escape');
+  await page.getByRole('switch', { name: '按开头搜索' }).click();
+  await field.click();
+  const input = page.getByLabel('筛选文件类型');
+  await input.fill('缩');
+  await expect(page.getByRole('option')).toHaveCount(0);
+  await input.fill('压');
+  await expect(page.getByRole('option')).toHaveCount(1);
+  await input.fill('');
+  await input.press('Backspace');
+  await expect(field).toContainText('+3');
+});
+
+test('开关和复选框支持原生表单、重置、只读和引用', async ({ page }) => {
+  await page.goto('/#/components/checkbox/form');
+  const pdf = page.getByRole('checkbox', { name: 'PDF' });
+  await expect(pdf).toBeChecked();
+  await pdf.uncheck();
+  await page.locator('form').getByRole('checkbox', { name: '图片' }).check();
+  await page.getByRole('button', { name: '读取格式' }).click();
+  await expect(page.locator('form output')).toHaveText('图片');
+  await page.getByRole('button', { name: '重置', exact: true }).click();
+  await expect(pdf).toBeChecked();
+  await page.goto('/#/components/switch/form');
+  const locked = page.getByRole('switch', { name: '只读' });
+  await locked.click();
+  await expect(locked).toBeChecked();
+  await page.getByRole('button', { name: '聚焦通知开关' }).click();
+  await expect(page.getByRole('switch', { name: '接收通知' })).toBeFocused();
+});
+
+test('标签页跳过禁用项，关闭后选中相邻面板', async ({ page }) => {
+  await page.goto('/#/components/tabs/panel');
+  const tabs = page.getByRole('tablist', { name: '工作区' });
+  await tabs.getByRole('tab', { name: '概览' }).press('ArrowRight');
+  await expect(tabs.getByRole('tab', { name: '笔记' })).toBeFocused();
+  await expect(page.getByRole('tabpanel')).toHaveText('工作笔记');
+  await page.keyboard.press('Delete');
+  await expect(tabs.getByRole('tab', { name: '草稿' })).toBeFocused();
+  await tabs.getByRole('button', { name: '关闭草稿' }).click();
+  await expect(page.getByRole('tabpanel')).toHaveText('项目概览');
+});
+
+test('卡片键盘激活和提示关联实际焦点', async ({ page }) => {
+  await page.goto('/#/components/card/interactive');
+  const card = page.getByRole('button', { name: /项目笔记/ });
+  await card.press('Space');
+  await expect(card).toHaveAttribute('aria-pressed', 'true');
+  await card.press('Enter');
+  await expect(card).toHaveAttribute('aria-pressed', 'false');
+  await page.goto('/#/components/tooltip');
+  const trigger = page.getByRole('button', { name: '保存草稿' });
+  await trigger.focus();
+  await expect(trigger).toHaveAccessibleDescription('将文章保存在本地');
+  await trigger.press('Escape');
+  await expect(page.getByRole('tooltip')).toHaveCount(0);
+});
+
+test('表格支持排序、跨排序选择、空和加载反馈', async ({ page }) => {
+  await page.goto('/#/components/table/data');
+  const table = page.getByRole('table', { name: '文件列表' });
+  await table.getByRole('checkbox', { name: '选择第2行' }).check();
+  const header = table.getByRole('columnheader', { name: '大小' });
+  await header.getByRole('button').click();
+  await expect(header).toHaveAttribute('aria-sort', 'ascending');
+  await expect(table.getByRole('row').last()).toContainText('cover.png');
+  await expect(table.getByRole('row').last().getByRole('checkbox')).toBeChecked();
+  await table.getByRole('checkbox', { name: '全选当前行' }).check();
+  await expect(page.getByText('已选 3 项')).toBeVisible();
+  await page.getByRole('switch', { name: '空列表' }).click();
+  await expect(table.getByRole('status')).toHaveText('没有文件');
+  await page.getByRole('switch', { name: '加载文件' }).click();
+  const spinner = table.getByRole('status', { name: '加载中' });
+  await expect(spinner).toHaveClass('air-spinner');
+  await expect(spinner).toHaveCSS('animation-name', 'air-spin');
+  await expect(table).toHaveAttribute('aria-busy', 'true');
+  await expect(header.getByRole('button')).toBeDisabled();
+  await page.getByRole('switch', { name: '加载文件' }).click();
+  await expect(spinner).toHaveCount(0);
+  await expect(table.getByRole('status')).toHaveText('没有文件');
+
+  const refresh = page.getByRole('switch', { name: '刷新表格' });
+  await refresh.click();
+  const native = page.locator('#basic + .example .air-table-wrap');
+  await expect(native.getByRole('status', { name: '加载中' })).toBeVisible();
+  await expect(native.getByRole('row')).toHaveCount(4);
+  await refresh.click();
+  await expect(native.getByRole('status')).toHaveCount(0);
+});
+
+test('对话框和抽屉按需销毁或保留输入', async ({ page }) => {
+  await page.goto('/#/components/dialog/lifecycle');
+  const open = page.getByRole('button', { name: '编辑草稿' });
+  await open.click();
+  const field = page.getByRole('textbox', { name: '草稿标题' });
+  await field.fill('初始');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('input[aria-label="草稿标题"]')).toHaveCount(0);
+  await page.getByRole('switch', { name: '关闭后保留草稿' }).click();
+  await open.click();
+  await expect(field).toHaveValue('');
+  await field.fill('保留');
+  await page.keyboard.press('Escape');
+  await open.click();
+  await expect(field).toHaveValue('保留');
+  await page.keyboard.press('Escape');
+  await page.goto('/#/components/drawer');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Drawer');
+  await page.getByRole('button', { name: '打开', exact: true }).click();
+  await page.getByRole('textbox', { name: '筛选' }).fill('旧值');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('input[aria-label="筛选"]')).toHaveCount(0);
+});
+
+test('通知 ID 更新原消息并手动关闭', async ({ page }) => {
+  await page.goto('/#/components/use-toast/update');
+  await page.getByRole('button', { name: '开始导出' }).click();
+  await expect(page.locator('.air-toast .air-spinner')).toBeVisible();
+  await page.getByRole('button', { name: '标为完成' }).click();
+  await expect(page.locator('.air-toast')).toHaveCount(1);
+  await expect(page.locator('.air-toast')).toContainText('导出完成');
+  await page.getByRole('button', { name: '关闭消息' }).click();
+  await expect(page.locator('.air-toast')).toHaveCount(0);
+});
+
+test('文件拒收返回具体原因并允许重新选择', async ({ page }) => {
+  await page.goto('/#/components/file-picker/limits');
+  const input = page.locator('input[type=file]').last();
+  const image = { name: 'a.png', mimeType: 'image/png', buffer: Buffer.from('test') };
+  const output = page.locator('.stage output').last();
+  await input.setInputFiles([image, image, image]);
+  await expect(output).toContainText('一次最多两张');
+  await input.setInputFiles({ ...image, buffer: Buffer.alloc(1024 * 1024 + 1) });
+  await expect(output).toContainText('单张超过');
+  await input.setInputFiles({ ...image, mimeType: 'text/plain' });
+  await expect(output).toContainText('只接受图片');
+  await input.setInputFiles(image);
+  await expect(output).toHaveText('已选 1 张图片');
+});

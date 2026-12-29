@@ -2,8 +2,15 @@ export { cn } from './utils/cn';
 export { useTheme } from './theme/useTheme';
 export type { AccentPreset, ResolvedTheme, ThemeMode, UseThemeOptions } from './theme/useTheme';
 
-export { Button, IconButton } from './components/Button';
-export type { ButtonProps, ButtonSize, ButtonVariant, IconButtonProps } from './components/Button';
+export { Button, IconButton, LinkButton } from './components/Button';
+export type {
+  ButtonProps,
+  ButtonSize,
+  ButtonVariant,
+  IconButtonProps,
+  NativeButtonProps,
+  LinkButtonProps,
+} from './components/Button';
 
 export { Badge } from './components/Badge';
 export type { BadgeProps, BadgeTone } from './components/Badge';
@@ -54,6 +61,7 @@ export { ConfirmProvider, useConfirm, type ConfirmOptions } from './components/D
 export * from './components/Controls';
 export * from './components/Overlays';
 export * from './components/Display';
+export * from './components/Table';
 export * from './components/Files';
 export * from './components/Layout';
 export * from './components/Lists';

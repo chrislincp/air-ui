@@ -1,3 +1,4 @@
+import { exitItem } from '../utils/motion';
 import {
   useCallback,
   useEffect,
@@ -11,6 +12,7 @@ import {
 import { Check, ChevronDown, X } from 'lucide-react';
 import { DropdownPopup } from './DropdownPopup';
 import { cn } from '../utils/cn';
+import { Spinner } from './Spinner';
 
 export interface SelectOption<Value extends string | number = string> {
   value: Value;
@@ -69,11 +71,10 @@ function ScrollableList({ itemCount, children }: { itemCount: number; children: 
   );
 }
 
-export interface SelectProps<Value extends string | number = string> {
+interface ChoiceProps<Value extends string | number> {
+  id?: string;
   label?: string;
-  value: Value | undefined;
   options: readonly SelectOption<Value>[];
-  onChange: (value: Value) => void;
   placeholder?: string;
   searchable?: boolean;
   'aria-describedby'?: string;
@@ -81,11 +82,59 @@ export interface SelectProps<Value extends string | number = string> {
   searchPlaceholder?: string;
   emptyText?: string;
   disabled?: boolean;
+  loading?: boolean;
+  invalid?: boolean;
+  size?: 'sm' | 'md';
   className?: string;
+}
+
+export interface SelectProps<Value extends string | number = string> extends ChoiceProps<Value> {
+  value: Value | undefined;
+  onChange: (value: Value) => void;
+  onClear?: () => void;
+}
+
+export function useOptionCursor<V extends string | number>(
+  options: readonly SelectOption<V>[],
+  blocked: (option: SelectOption<V>) => boolean,
+) {
+  const [cursor, setActive] = useState(-1);
+  const active =
+    cursor < 0 || (options[cursor] && !blocked(options[cursor]))
+      ? cursor
+      : options.findIndex((option) => !blocked(option));
+  function move(key: string) {
+    const step = key === 'ArrowUp' || key === 'End' ? -1 : 1;
+    const edge = step === 1 ? 0 : options.length - 1;
+    const start = active < 0 || key === 'Home' || key === 'End' ? edge : active + step;
+    for (let i = start; i >= 0 && i < options.length; i += step) {
+      if (!blocked(options[i])) {
+        setActive(i);
+        break;
+      }
+    }
+  }
+  return { active, setActive, move };
+}
+
+export function filterOptions<V extends string | number>(
+  options: readonly SelectOption<V>[],
+  query: string,
+  filter?: ChoiceProps<V>['filterOption'],
+) {
+  const words = normalize(query).split(/\s+/).filter(Boolean);
+  return words.length
+    ? options.filter((o) => (filter ? filter(o, query) : matches(o, words)))
+    : options;
 }
 
 export function Select<Value extends string | number = string>({
   label = '选择项',
+  id: triggerId,
+  onClear,
+  loading = false,
+  invalid = false,
+  size = 'md',
   value,
   options,
   onChange,
@@ -102,21 +151,25 @@ export function Select<Value extends string | number = string>({
   const search = useRef({ text: '', time: 0 });
   const anchor = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(-1);
   const [query, setQuery] = useState('');
 
   const selectedIndex = options.findIndex((o) => o.value === value);
   const selectedOption = selectedIndex >= 0 ? options[selectedIndex] : undefined;
-  const unavailable = disabled || options.length === 0;
+  const unavailable = disabled || loading || options.length === 0;
   const expanded = open && !unavailable;
 
-  const visibleOptions = useMemo(() => {
-    const words = searchable ? normalize(query).split(/\s+/).filter(Boolean) : [];
-    return words.length === 0
-      ? options
-      : options.filter((o) => (filterOption ? filterOption(o, query) : matches(o, words)));
-  }, [options, query, searchable, filterOption]);
+  useEffect(() => {
+    if (unavailable) close();
+  }, [unavailable]);
 
+  const visibleOptions = useMemo(
+    () => filterOptions(options, searchable ? query : '', filterOption),
+    [options, query, searchable, filterOption],
+  );
+  const { active, setActive, move } = useOptionCursor(
+    visibleOptions,
+    (option) => !!option.disabled,
+  );
   const activeId = expanded && visibleOptions[active] ? `${id}-${active}` : undefined;
   const showFooter = options.length > 8;
 
@@ -127,10 +180,14 @@ export function Select<Value extends string | number = string>({
     setQuery('');
   }
 
-  function show(index = Math.max(0, selectedIndex)) {
+  function show(index = Math.max(0, selectedIndex), reverse = false) {
     if (unavailable) return;
     setQuery('');
-    setActive(index);
+    if (reverse) {
+      let last = options.length - 1;
+      while (last >= 0 && options[last].disabled) last--;
+      setActive(last);
+    } else setActive(index);
     setOpen(true);
   }
 
@@ -152,21 +209,12 @@ export function Select<Value extends string | number = string>({
       else show();
     } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
-      if (!expanded)
-        show(
-          selectedIndex < 0 && e.key === 'ArrowUp'
-            ? options.length - 1
-            : Math.max(0, selectedIndex),
-        );
-      else if (visibleOptions.length > 0) {
-        const dir = e.key === 'ArrowDown' ? 1 : -1;
-        setActive((cur) => Math.min(visibleOptions.length - 1, Math.max(0, cur + dir)));
-      }
+      if (!expanded) show(Math.max(0, selectedIndex), selectedIndex < 0 && e.key === 'ArrowUp');
+      else move(e.key);
     } else if (e.key === 'Home' || e.key === 'End') {
       e.preventDefault();
-      const index = e.key === 'Home' ? 0 : visibleOptions.length - 1;
-      if (expanded) setActive(index);
-      else show(index);
+      if (expanded) move(e.key);
+      else show(0, e.key === 'End');
     }
     if (e.defaultPrevented) return;
     if (e.key.length !== 1 || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -198,40 +246,71 @@ export function Select<Value extends string | number = string>({
       anchor.current?.focus({ preventScroll: true });
     } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
-      if (!visibleOptions.length) return;
-      const dir = e.key === 'ArrowDown' ? 1 : -1;
-      setActive((cur) =>
-        cur < 0 ? 0 : Math.min(visibleOptions.length - 1, Math.max(0, cur + dir)),
-      );
+      move(e.key);
     } else if (e.key === 'Enter' && visibleOptions.length > 0) {
       e.preventDefault();
-      choose(visibleOptions[active >= 0 ? active : 0]);
+      choose(visibleOptions[active]);
     }
   }
 
+  const canClear = value != null && (value !== '' || !!selectedOption) && !disabled && !loading;
+  const trigger = (
+    <button
+      aria-invalid={invalid || undefined}
+      aria-busy={loading || undefined}
+      aria-describedby={describedBy}
+      aria-haspopup="listbox"
+      data-value={String(value ?? '')}
+      id={triggerId}
+      ref={anchor}
+      type="button"
+      role="combobox"
+      aria-label={label}
+      aria-expanded={expanded}
+      aria-controls={expanded ? id : undefined}
+      aria-activedescendant={activeId}
+      disabled={unavailable}
+      className={cn(
+        'air-select-trigger',
+        size === 'sm' && 'air-select-trigger--sm',
+        !onClear && className,
+      )}
+      onClick={() => (expanded ? close() : show())}
+      onKeyDown={handleTriggerKey}
+    >
+      <span className={selectedOption ? undefined : 'air-select-trigger__placeholder'}>
+        {selectedOption ? selectedOption.label : placeholder}
+      </span>
+      {loading ? (
+        <Spinner size={14} label="" />
+      ) : (
+        <ChevronDown size={15} className="air-select-trigger__caret" />
+      )}
+    </button>
+  );
   return (
     <>
-      <button
-        aria-describedby={describedBy}
-        aria-haspopup="listbox"
-        data-value={String(value ?? '')}
-        ref={anchor}
-        type="button"
-        role="combobox"
-        aria-label={label}
-        aria-expanded={expanded}
-        aria-controls={expanded ? id : undefined}
-        aria-activedescendant={activeId}
-        disabled={unavailable}
-        className={cn('air-select-trigger', className)}
-        onClick={() => (expanded ? close() : show())}
-        onKeyDown={handleTriggerKey}
-      >
-        <span className={selectedOption ? undefined : 'air-select-trigger__placeholder'}>
-          {selectedOption ? selectedOption.label : placeholder}
-        </span>
-        <ChevronDown size={15} className="air-select-trigger__caret" />
-      </button>
+      {onClear ? (
+        <div className={cn('air-select-clearable', className)}>
+          {trigger}
+          {canClear && (
+            <button
+              type="button"
+              aria-label={'清空' + label}
+              className="air-inline-action"
+              onClick={() => {
+                close();
+                anchor.current?.focus();
+                onClear();
+              }}
+            >
+              <X size={14} />
+            </button>
+          )}
+        </div>
+      ) : (
+        trigger
+      )}
 
       <DropdownPopup
         open={expanded}
@@ -246,7 +325,8 @@ export function Select<Value extends string | number = string>({
             <input
               type="search"
               aria-label={'筛选' + label}
-              autoFocus
+              aria-controls={id}
+              aria-activedescendant={activeId}
               value={query}
               placeholder={searchPlaceholder}
               onChange={(e) => {
@@ -278,7 +358,7 @@ export function Select<Value extends string | number = string>({
                     'air-dropdown__option',
                     isSelected && 'air-dropdown__option--selected',
                   )}
-                  onMouseEnter={() => setActive(idx)}
+                  onMouseEnter={() => !opt.disabled && setActive(idx)}
                   onMouseDown={(e) => {
                     if (e.button !== 0) return;
                     e.preventDefault();
@@ -313,24 +393,32 @@ export function Select<Value extends string | number = string>({
   );
 }
 
-export interface MultiSelectProps<Value extends string | number = string> {
-  label?: string;
+export interface MultiSelectProps<
+  Value extends string | number = string,
+> extends ChoiceProps<Value> {
   values: readonly Value[];
-  options: readonly SelectOption<Value>[];
   onChange: (values: Value[]) => void;
-  placeholder?: string;
-  searchPlaceholder?: string;
-  emptyText?: string;
   max?: number;
   maxVisible?: number;
+  maxTagCount?: number;
+  removable?: boolean;
+  clearable?: boolean;
   selectedFirst?: boolean;
   renderTag?: (value: Value, option?: SelectOption<Value>) => ReactNode;
-  disabled?: boolean;
-  className?: string;
 }
 
 export function MultiSelect<Value extends string | number = string>({
   label = '多选项',
+  id: triggerId,
+  'aria-describedby': describedBy,
+  searchable = true,
+  filterOption,
+  loading = false,
+  invalid = false,
+  size = 'md',
+  maxTagCount,
+  removable = true,
+  clearable = true,
   values,
   options,
   onChange,
@@ -348,34 +436,65 @@ export function MultiSelect<Value extends string | number = string>({
   const anchor = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const [active, setActive] = useState(-1);
 
   const optionMap = useMemo(() => new Map(options.map((o) => [o.value, o])), [options]);
   const selectedSet = useMemo(() => new Set(values), [values]);
   const [pinned, setPinned] = useState<ReadonlySet<Value>>(new Set());
-  function toggleOpen() {
-    if (disabled) return;
-    if (!open) setPinned(selectedSet);
-    setQuery('');
-    setActive(-1);
-    setOpen(!open);
-  }
+  const unavailable = disabled || loading;
+  const expanded = open && !unavailable;
   const reachedMax = max !== undefined && values.length >= max;
-
+  const tags = values.slice(0, maxTagCount === undefined ? undefined : Math.max(0, maxTagCount));
   const filtered = useMemo(() => {
-    const words = normalize(query).split(/\s+/).filter(Boolean);
-    if (words.length) return options.filter((o) => matches(o, words));
+    if (searchable && query.trim()) return filterOptions(options, query, filterOption);
     if (!selectedFirst) return options;
     return [...options].sort((a, b) => Number(pinned.has(b.value)) - Number(pinned.has(a.value)));
-  }, [options, query, selectedFirst, pinned]);
+  }, [options, query, searchable, filterOption, selectedFirst, pinned]);
   const visibleOptions = filtered.slice(0, maxVisible);
-
-  const activeId = open && visibleOptions[active] ? `${id}-${active}` : undefined;
+  const blocked = (option: SelectOption<Value>) =>
+    !!option.disabled || (reachedMax && !selectedSet.has(option.value));
+  const { active, setActive, move } = useOptionCursor(visibleOptions, blocked);
+  const activeId = expanded && visibleOptions[active] ? `${id}-${active}` : undefined;
+  function close() {
+    setOpen(false);
+    setQuery('');
+    setActive(-1);
+  }
+  useEffect(() => {
+    if (unavailable) close();
+  }, [unavailable]);
+  function toggleOpen() {
+    if (unavailable) return;
+    if (open) return close();
+    setPinned(selectedSet);
+    setOpen(true);
+    setActive(searchable ? -1 : 0);
+  }
+  function navigate(e: KeyboardEvent) {
+    if (e.nativeEvent.isComposing || unavailable) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      close();
+      anchor.current?.focus();
+    } else if (
+      e.key === 'ArrowUp' ||
+      e.key === 'ArrowDown' ||
+      (!searchable && (e.key === 'Home' || e.key === 'End'))
+    ) {
+      e.preventDefault();
+      move(e.key);
+    } else if (e.key === 'Enter' || (!searchable && e.key === ' ')) {
+      e.preventDefault();
+      if (visibleOptions[active]) toggle(visibleOptions[active].value);
+    } else if (e.key === 'Backspace' && removable && !query && values.length) {
+      e.preventDefault();
+      toggle(values[values.length - 1]);
+    }
+  }
   const showFooter =
     options.length > 8 || max !== undefined || filtered.length > visibleOptions.length;
 
   function toggle(val: Value) {
-    if (disabled || optionMap.get(val)?.disabled) return;
+    if (unavailable || optionMap.get(val)?.disabled) return;
     if (selectedSet.has(val)) {
       onChange(values.filter((v) => v !== val));
     } else if (!reachedMax) {
@@ -386,23 +505,26 @@ export function MultiSelect<Value extends string | number = string>({
   return (
     <>
       <div
+        id={triggerId}
         ref={anchor}
         role="combobox"
-        tabIndex={disabled ? -1 : 0}
+        tabIndex={unavailable ? -1 : 0}
+        aria-busy={loading || undefined}
+        aria-invalid={invalid || undefined}
+        aria-describedby={describedBy}
         aria-label={label}
-        aria-disabled={disabled}
-        aria-expanded={open && !disabled}
-        aria-controls={open ? id : undefined}
+        aria-disabled={unavailable}
+        aria-expanded={expanded}
+        aria-controls={expanded ? id : undefined}
         aria-activedescendant={activeId}
-        className={cn('air-select-trigger', className)}
+        className={cn('air-select-trigger', size === 'sm' && 'air-select-trigger--sm', className)}
         onClick={toggleOpen}
         onKeyDown={(e) => {
-          if (disabled || e.target !== e.currentTarget) return;
-          if (e.key === 'Enter' || e.key === ' ') {
+          if (unavailable || e.target !== e.currentTarget || e.nativeEvent.isComposing) return;
+          if (expanded) return navigate(e);
+          if (['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(e.key)) {
             e.preventDefault();
             toggleOpen();
-          } else if (e.key === 'Escape') {
-            setOpen(false);
           }
         }}
       >
@@ -410,29 +532,36 @@ export function MultiSelect<Value extends string | number = string>({
           {values.length === 0 ? (
             <span className="air-select-trigger__placeholder">{placeholder}</span>
           ) : (
-            values.map((val) => {
+            tags.map((val) => {
               const opt = optionMap.get(val);
               return (
-                <span key={String(val)} className="air-multi-tag">
+                <span key={String(val)} ref={exitItem} className="air-multi-tag">
                   <span>{renderTag ? renderTag(val, opt) : (opt?.label ?? String(val))}</span>
-                  <button
-                    type="button"
-                    className="air-multi-tag__remove"
-                    disabled={disabled || opt?.disabled}
-                    aria-label={`移除 ${opt?.label ?? String(val)}`}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      toggle(val);
-                    }}
-                  >
-                    <X size={12} />
-                  </button>
+                  {removable && (
+                    <button
+                      type="button"
+                      className="air-multi-tag__remove"
+                      disabled={unavailable || opt?.disabled}
+                      aria-label={`移除 ${opt?.label ?? String(val)}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggle(val);
+                      }}
+                    >
+                      <X size={12} />
+                    </button>
+                  )}
                 </span>
               );
             })
           )}
+          {tags.length < values.length && (
+            <span ref={exitItem} className="air-multi-tag">
+              +{values.length - tags.length}
+            </span>
+          )}
         </div>
-        {values.length > 0 && !disabled && (
+        {clearable && !unavailable && values.some((v) => !optionMap.get(v)?.disabled) && (
           <button
             type="button"
             className="air-multi-tag__remove"
@@ -445,70 +574,49 @@ export function MultiSelect<Value extends string | number = string>({
             <X size={14} />
           </button>
         )}
-        <ChevronDown size={15} className="air-select-trigger__caret" />
+        {loading ? (
+          <Spinner size={14} label="" />
+        ) : (
+          <ChevronDown size={15} className="air-select-trigger__caret" />
+        )}
       </div>
 
       <DropdownPopup
-        open={open && !disabled}
+        open={expanded}
         anchor={anchor}
         id={id}
         activeId={activeId}
         label={label}
-        onDismiss={() => {
-          setOpen(false);
-          setQuery('');
-          setActive(-1);
-        }}
+        multiple
+        onDismiss={close}
       >
-        <div className="air-dropdown__search">
-          <input
-            autoFocus
-            aria-label={'筛选' + label}
-            value={query}
-            placeholder={
-              max !== undefined
-                ? `${searchPlaceholder}（已选 ${values.length}/${max}）`
-                : searchPlaceholder
-            }
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setActive(0);
-            }}
-            onKeyDown={(e) => {
-              if (e.nativeEvent.isComposing) return;
-              if (e.key === 'Backspace' && !query && values.length) {
-                toggle(values[values.length - 1]);
-                return;
+        {searchable && (
+          <div className="air-dropdown__search">
+            <input
+              aria-controls={id}
+              aria-activedescendant={activeId}
+              aria-label={'筛选' + label}
+              value={query}
+              placeholder={
+                max !== undefined
+                  ? `${searchPlaceholder}（已选 ${values.length}/${max}）`
+                  : searchPlaceholder
               }
-              if (e.key === 'Escape') {
-                e.preventDefault();
-                setOpen(false);
-                anchor.current?.focus();
-              } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-                e.preventDefault();
-                if (!visibleOptions.length) return;
-                const dir = e.key === 'ArrowDown' ? 1 : -1;
-                setActive((cur) =>
-                  cur < 0 ? 0 : Math.min(visibleOptions.length - 1, Math.max(0, cur + dir)),
-                );
-              } else if (e.key === 'Enter' && visibleOptions[active]) {
-                e.preventDefault();
-                const opt = visibleOptions[active];
-                const isSelected = selectedSet.has(opt.value);
-                if (!opt.disabled && (isSelected || !reachedMax)) {
-                  toggle(opt.value);
-                }
-              }
-            }}
-          />
-        </div>
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setActive(0);
+              }}
+              onKeyDown={navigate}
+            />
+          </div>
+        )}
         <ScrollableList itemCount={visibleOptions.length}>
           {visibleOptions.length === 0 ? (
             <div className="air-dropdown__empty">{emptyText}</div>
           ) : (
             visibleOptions.map((opt, idx) => {
               const isSelected = selectedSet.has(opt.value);
-              const isDisabled = opt.disabled || (!isSelected && reachedMax);
+              const isDisabled = blocked(opt);
               return (
                 <button
                   key={String(opt.value)}
@@ -524,7 +632,7 @@ export function MultiSelect<Value extends string | number = string>({
                     'air-dropdown__option',
                     isSelected && 'air-dropdown__option--selected',
                   )}
-                  onMouseEnter={() => setActive(idx)}
+                  onMouseEnter={() => !isDisabled && setActive(idx)}
                   onClick={(e) => {
                     if (e.detail === 0 && !isDisabled) toggle(opt.value);
                   }}
