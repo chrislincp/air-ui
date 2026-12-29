@@ -88,7 +88,7 @@ test('动态行高、分批渲染、排序与选择文件', async ({ page }) => 
 });
 
 test('搜索快捷键、命令面板和选择器首尾键', async ({ page }) => {
-  await page.keyboard.press('/');
+  await page.getByRole('button', { name: '恢复默认' }).press('/');
   await expect(page.getByRole('searchbox', { name: '过滤城市' })).toBeFocused();
   await page.keyboard.press('Control+k');
   const search = page.getByRole('dialog', { name: '快速命令面板' }).getByRole('searchbox');
