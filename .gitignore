@@ -1,0 +1,15 @@
+node_modules/
+dist-demo/
+*.log
+.DS_Store
+test-results/
+*.tgz
+
+# Personal cross-project test fixtures
+/integration/
+/playwright.apps.config.ts
+.env*
+*.pem
+*.key
+.npmrc
+playwright-report/

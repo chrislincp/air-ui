@@ -1,0 +1,253 @@
+/* ==========================================================================
+   AIR UI · UNIFIED VISUAL & COLOR DESIGN TOKENS
+   Apple Pro Light (default) + Dark (html[data-theme="dark"]) + Accent Presets
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --air-font-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'PingFang SC',
+    'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif;
+  --air-font-mono:
+    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --air-text-xs: 11px;
+  --air-text-sm: 12.5px;
+  --air-text-base: 14px;
+  --air-text-md: 15px;
+  --air-text-lg: 17px;
+  --air-text-xl: 20px;
+  --air-text-2xl: 26px;
+
+  /* Radius */
+  --air-radius-xs: 6px;
+  --air-radius-sm: 8px;
+  --air-radius-md: 10px;
+  --air-radius-lg: 14px;
+  --air-radius-xl: 18px;
+  --air-radius-pill: 999px;
+
+  /* Motion */
+  --air-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --air-duration-fast: 120ms;
+  --air-duration-base: 180ms;
+
+  /* Z-index layers */
+  --air-z-sticky: 30;
+  --air-z-dropdown: 120;
+  --air-z-modal: 200;
+  --air-z-toast: 300;
+
+  /* Surfaces (Light) */
+  --air-bg: #f5f5f7;
+  --air-sidebar: rgb(245 245 247 / 86%);
+  --air-panel: #ffffff;
+  --air-surface-recessed: #f2f2f5;
+  --air-surface-subtle: #ebebf0;
+  --air-control: #ffffff;
+
+  /* Borders & Selection (Light) */
+  --air-inset: rgb(118 118 128 / 10%);
+  --air-inset-strong: rgb(118 118 128 / 16%);
+  --air-line: rgb(0 0 0 / 9%);
+  --air-line-strong: rgb(0 0 0 / 16%);
+
+  /* Text / Ink (Light) */
+  --air-text: #1d1d1f;
+  --air-text-strong: #111113;
+  --air-muted: #58585e;
+  --air-subtle: #6e6e73;
+
+  /* Primary Accent (Default: Apple Pro Blue) */
+  --air-accent: #0071e3;
+  --air-accent-hover: #0077ed;
+  --air-accent-active: #005bb5;
+  --air-accent-ink: #005bb5;
+  --air-on-accent: #ffffff;
+  --air-accent-soft: rgb(0 113 227 / 10%);
+  --air-accent-border: rgb(0 113 227 / 34%);
+  --air-selected: rgb(0 113 227 / 10%);
+  --air-selected-border: var(--air-accent);
+  --air-focus-ring: 0 0 0 3px var(--air-accent-soft);
+
+  /* Gold / Highlight */
+  --air-gold: #9a6700;
+  --air-gold-ink: #7d5000;
+  --air-gold-soft: rgb(212 136 6 / 12%);
+  --air-gold-border: rgb(212 136 6 / 34%);
+
+  /* Semantic Colors (Light) */
+  --air-success: #248a3d;
+  --air-success-ink: #1b7232;
+  --air-success-soft: rgb(52 199 89 / 12%);
+  --air-success-border: rgb(52 199 89 / 36%);
+
+  --air-warning: #b25000;
+  --air-warning-ink: #9a4700;
+  --air-warning-soft: rgb(255 149 0 / 13%);
+  --air-warning-border: rgb(255 149 0 / 38%);
+
+  --air-danger: #d70015;
+  --air-danger-hover: #bd0012;
+  --air-danger-ink: #b80012;
+  --air-danger-soft: rgb(255 59 48 / 10%);
+  --air-danger-border: rgb(255 59 48 / 34%);
+  --air-on-danger: #ffffff;
+
+  /* Materials & Elevation (Light) */
+  --air-glass-bg: rgb(255 255 255 / 78%);
+  --air-elevated-glass: rgb(255 255 255 / 94%);
+  --air-backdrop: rgb(0 0 0 / 32%);
+  --air-shadow-sm: 0 1px 2px rgb(0 0 0 / 5%);
+  --air-shadow-card: 0 1px 2px rgb(0 0 0 / 4%), 0 6px 20px rgb(0 0 0 / 4%);
+  --air-shadow-float: 0 18px 44px rgb(0 0 0 / 16%), 0 2px 8px rgb(0 0 0 / 6%);
+  --air-seg-bg: rgb(118 118 128 / 11%);
+  --air-seg-active: #ffffff;
+  --air-seg-shadow: 0 1px 3px rgb(0 0 0 / 12%), 0 1px 1px rgb(0 0 0 / 5%);
+  --air-stage-glow: none;
+}
+
+/* ==========================================================================
+   DARK THEME (macOS Sequoia / Xcode neutral charcoal — zero glare)
+   ========================================================================== */
+html[data-theme='dark'] {
+
+  --air-bg: #000000;
+  --air-sidebar: rgb(22 22 24 / 88%);
+  --air-panel: #161618;
+  --air-surface-recessed: #111113;
+  --air-surface-subtle: #1e1e21;
+  --air-control: #242427;
+
+  --air-inset: rgb(118 118 128 / 22%);
+  --air-inset-strong: rgb(118 118 128 / 34%);
+  --air-line: rgb(255 255 255 / 10%);
+  --air-line-strong: rgb(255 255 255 / 18%);
+
+  --air-text: #f5f5f7;
+  --air-text-strong: #ffffff;
+  --air-muted: #a1a1a6;
+  --air-subtle: #8e8e93;
+
+  --air-accent: #0a84ff;
+  --air-accent-hover: #409cff;
+  --air-accent-active: #0066cc;
+  --air-accent-ink: #7ec0ff;
+  --air-on-accent: #ffffff;
+  --air-accent-soft: rgb(10 132 255 / 16%);
+  --air-accent-border: rgb(10 132 255 / 44%);
+  --air-selected: rgb(10 132 255 / 18%);
+  --air-selected-border: var(--air-accent);
+
+  --air-gold: #d4b06a;
+  --air-gold-ink: #f0d49b;
+  --air-gold-soft: rgb(212 176 106 / 14%);
+  --air-gold-border: rgb(212 176 106 / 38%);
+
+  --air-success: #30d158;
+  --air-success-ink: #64e384;
+  --air-success-soft: rgb(48 209 88 / 15%);
+  --air-success-border: rgb(48 209 88 / 38%);
+
+  --air-warning: #ff9f0a;
+  --air-warning-ink: #ffd066;
+  --air-warning-soft: rgb(255 159 10 / 15%);
+  --air-warning-border: rgb(255 159 10 / 40%);
+
+  --air-danger: #ff453a;
+  --air-danger-hover: #ff6961;
+  --air-danger-ink: #ff8a82;
+  --air-danger-soft: rgb(255 69 58 / 15%);
+  --air-danger-border: rgb(255 69 58 / 40%);
+  --air-on-danger: #ffffff;
+
+  --air-glass-bg: rgb(22 22 24 / 80%);
+  --air-elevated-glass: rgb(28 28 30 / 94%);
+  --air-backdrop: rgb(0 0 0 / 64%);
+  --air-shadow-sm: 0 1px 2px rgb(0 0 0 / 28%);
+  --air-shadow-card: 0 1px 0 rgb(255 255 255 / 4%) inset, 0 8px 24px rgb(0 0 0 / 34%);
+  --air-shadow-float: 0 22px 54px rgb(0 0 0 / 62%), 0 0 0 1px rgb(255 255 255 / 10%);
+  --air-seg-bg: rgb(118 118 128 / 22%);
+  --air-seg-active: #3a3a3c;
+  --air-seg-shadow: 0 1px 3px rgb(0 0 0 / 36%);
+  --air-stage-glow: radial-gradient(ellipse 70% 38% at 68% -10%, rgb(10 132 255 / 8%), transparent 62%);
+}
+
+/* ==========================================================================
+   OPTIONAL ACCENT PRESETS (html[data-accent="indigo|emerald|amber|rose"])
+   ========================================================================== */
+html[data-accent='indigo'] {
+  --air-accent: #5856d6;
+  --air-accent-hover: #6765e0;
+  --air-accent-active: #4644b8;
+  --air-accent-ink: #4644b8;
+  --air-accent-soft: rgb(88 86 214 / 11%);
+  --air-accent-border: rgb(88 86 214 / 36%);
+  --air-selected: rgb(88 86 214 / 11%);
+}
+html[data-theme='dark'][data-accent='indigo'] {
+  --air-accent: #7d7aff;
+  --air-accent-hover: #9694ff;
+  --air-accent-active: #625fe8;
+  --air-accent-ink: #b6b4ff;
+  --air-accent-soft: rgb(125 122 255 / 17%);
+  --air-accent-border: rgb(125 122 255 / 44%);
+  --air-selected: rgb(125 122 255 / 19%);
+}
+
+html[data-accent='emerald'] {
+  --air-accent: #1d8348;
+  --air-accent-hover: #229954;
+  --air-accent-active: #166a3a;
+  --air-accent-ink: #166a3a;
+  --air-accent-soft: rgb(29 131 72 / 11%);
+  --air-accent-border: rgb(29 131 72 / 36%);
+  --air-selected: rgb(29 131 72 / 11%);
+}
+html[data-theme='dark'][data-accent='emerald'] {
+  --air-accent: #30d158;
+  --air-accent-hover: #52dc74;
+  --air-accent-active: #25b349;
+  --air-accent-ink: #72e690;
+  --air-accent-soft: rgb(48 209 88 / 16%);
+  --air-accent-border: rgb(48 209 88 / 42%);
+  --air-selected: rgb(48 209 88 / 18%);
+}
+
+html[data-accent='amber'] {
+  --air-accent: #c95d0a;
+  --air-accent-hover: #dc6910;
+  --air-accent-active: #a44905;
+  --air-accent-ink: #a44905;
+  --air-accent-soft: rgb(201 93 10 / 11%);
+  --air-accent-border: rgb(201 93 10 / 36%);
+  --air-selected: rgb(201 93 10 / 11%);
+}
+html[data-theme='dark'][data-accent='amber'] {
+  --air-accent: #ff9f0a;
+  --air-accent-hover: #ffb340;
+  --air-accent-active: #d98200;
+  --air-accent-ink: #ffd066;
+  --air-accent-soft: rgb(255 159 10 / 16%);
+  --air-accent-border: rgb(255 159 10 / 42%);
+  --air-selected: rgb(255 159 10 / 18%);
+}
+
+html[data-accent='rose'] {
+  --air-accent: #d92d57;
+  --air-accent-hover: #e63b64;
+  --air-accent-active: #b61f44;
+  --air-accent-ink: #b61f44;
+  --air-accent-soft: rgb(217 45 87 / 10%);
+  --air-accent-border: rgb(217 45 87 / 34%);
+  --air-selected: rgb(217 45 87 / 10%);
+}
+html[data-theme='dark'][data-accent='rose'] {
+  --air-accent: #ff4d79;
+  --air-accent-hover: #ff7093;
+  --air-accent-active: #e0345f;
+  --air-accent-ink: #ff9cb4;
+  --air-accent-soft: rgb(255 77 121 / 16%);
+  --air-accent-border: rgb(255 77 121 / 42%);
+  --air-selected: rgb(255 77 121 / 18%);
+}

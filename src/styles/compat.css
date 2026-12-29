@@ -1,0 +1,76 @@
+/* Optional aliases for older applications */
+:root,
+html[data-theme='dark'] {
+  --success-bg: var(--air-success-soft);
+  --success-fg: var(--air-success-ink);
+  --surface: var(--air-panel);
+  --surface-2: var(--air-surface-recessed);
+  --border: var(--air-line);
+  --border-strong: var(--air-line-strong);
+  --accent-soft: var(--air-accent-soft);
+  --warning-bg: var(--air-warning-soft);
+  --warning-fg: var(--air-warning-ink);
+  --danger-bg: var(--air-danger-soft);
+  --danger-fg: var(--air-danger-ink);
+  --danger-border: var(--air-danger-border);
+  --shadow-sm: var(--air-shadow-sm);
+  --shadow-md: var(--air-shadow-card);
+  --bg: var(--air-bg);
+  --sidebar: var(--air-sidebar);
+  --panel: var(--air-panel);
+  --surface-recessed: var(--air-surface-recessed);
+  --surface-subtle: var(--air-surface-subtle);
+  --control: var(--air-control);
+  --inset: var(--air-inset);
+  --inset-strong: var(--air-inset-strong);
+  --selected: var(--air-selected);
+  --line: var(--air-line);
+  --line-strong: var(--air-line-strong);
+  --selected-border: var(--air-selected-border);
+
+  --accent: var(--air-accent);
+  --accent-hover: var(--air-accent-hover);
+  --accent-active: var(--air-accent-active);
+  --highlight: var(--air-accent-ink);
+  --on-accent: var(--air-on-accent);
+  --accent-dim: var(--air-accent-soft);
+  --accent-border: var(--air-accent-border);
+
+  --text: var(--air-text);
+  --text-strong: var(--air-text-strong);
+  --muted: var(--air-muted);
+  --subtle: var(--air-subtle);
+
+  --gold: var(--air-gold);
+  --gold-bright: var(--air-gold-ink);
+  --gold-dim: var(--air-gold-soft);
+  --gold-border: var(--air-gold-border);
+
+  --success: var(--air-success);
+  --success-ink: var(--air-success-ink);
+  --success-soft: var(--air-success-soft);
+  --success-border: var(--air-success-border);
+
+  --warning: var(--air-warning);
+  --warning-ink: var(--air-warning-ink);
+  --warning-soft: var(--air-warning-soft);
+  --warning-border: var(--air-warning-border);
+
+  --error: var(--air-danger);
+  --error-ink: var(--air-danger-ink);
+  --error-soft: var(--air-danger-soft);
+  --error-border: var(--air-danger-border);
+  --danger: var(--air-danger);
+  --danger-soft: var(--air-danger-soft);
+  --on-danger: var(--air-on-danger);
+
+  --glass-bg: var(--air-glass-bg);
+  --elevated-glass: var(--air-elevated-glass);
+  --backdrop: var(--air-backdrop);
+  --shadow-card: var(--air-shadow-card);
+  --shadow-float: var(--air-shadow-float);
+  --seg-bg: var(--air-seg-bg);
+  --seg-active: var(--air-seg-active);
+  --seg-shadow: var(--air-seg-shadow);
+  --stage-glow: var(--air-stage-glow);
+}

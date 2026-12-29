@@ -1,0 +1,28 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--air-font-sans);
+  font-size: var(--air-text-base);
+  line-height: 1.5;
+  color: var(--air-text);
+  background: var(--air-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scrollbar-color: var(--air-line-strong) transparent;
+  scrollbar-width: thin;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+:root { color-scheme: light; }
+html[data-theme='dark'] { color-scheme: dark; }
