@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import { useListMotion, exitItem } from '../utils/motion';
 import { createPortal } from 'react-dom';
 import {
@@ -9,7 +10,6 @@ import {
   useRef,
   type ReactNode,
 } from 'react';
-import { AlertCircle, AlertTriangle, CheckCircle2, Info, X } from 'lucide-react';
 import { IconButton } from './Button';
 import { Spinner } from './Spinner';
 
@@ -38,10 +38,10 @@ interface ToastContextValue {
 const ToastContext = createContext<ToastContextValue | null>(null);
 
 const TONE_ICON: Record<ToastTone, { icon: ReactNode; color: string }> = {
-  info: { icon: <Info size={16} />, color: 'var(--air-accent)' },
-  success: { icon: <CheckCircle2 size={16} />, color: 'var(--air-success)' },
-  warning: { icon: <AlertTriangle size={16} />, color: 'var(--air-warning)' },
-  danger: { icon: <AlertCircle size={16} />, color: 'var(--air-danger)' },
+  info: { icon: <Icon name="Info" size={16} />, color: 'var(--air-accent)' },
+  success: { icon: <Icon name="CheckCircle2" size={16} />, color: 'var(--air-success)' },
+  warning: { icon: <Icon name="AlertTriangle" size={16} />, color: 'var(--air-warning)' },
+  danger: { icon: <Icon name="AlertCircle" size={16} />, color: 'var(--air-danger)' },
 };
 
 let seq = 1;
@@ -163,7 +163,7 @@ export function ToastProvider({
                     variant="ghost"
                     onClick={() => dismiss(item.id)}
                   >
-                    <X size={14} />
+                    <Icon name="X" size={14} />
                   </IconButton>
                 </div>
               );

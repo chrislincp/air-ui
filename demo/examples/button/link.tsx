@@ -1,6 +1,5 @@
 // 链接按钮
-import { Button, Space } from '@chrislincp/air-ui';
-import { ArrowUpRight } from 'lucide-react';
+import { Icon, Button, Space } from '@chrislincp/air-ui';
 
 export default function Example() {
   return (
@@ -10,7 +9,7 @@ export default function Example() {
         href="https://react.dev"
         target="_blank"
         rel="noreferrer"
-        rightIcon={<ArrowUpRight size={15} />}
+        rightIcon={<Icon name="ArrowUpRight" size={15} />}
       >
         React 文档
       </Button>

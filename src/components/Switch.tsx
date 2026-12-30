@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import {
   useImperativeHandle,
   useLayoutEffect,
@@ -5,7 +6,6 @@ import {
   type ComponentPropsWithRef,
   type ReactNode,
 } from 'react';
-import { Check } from 'lucide-react';
 import { cn } from '../utils/cn';
 
 export interface SwitchProps extends Omit<
@@ -17,6 +17,7 @@ export interface SwitchProps extends Omit<
 }
 
 export interface CheckboxProps extends SwitchProps {
+  size?: 'sm' | 'md';
   indeterminate?: boolean;
 }
 
@@ -27,6 +28,7 @@ function CheckControl({
   onChange,
   className,
   disabled,
+  size,
   indeterminate = false,
   ...props
 }: CheckboxProps & { kind: 'checkbox' | 'switch' }) {
@@ -40,6 +42,7 @@ function CheckControl({
     <label
       className={cn(
         'air-toggle-label',
+        size === 'sm' && 'air-toggle-label--sm',
         disabled && 'air-toggle-label--disabled',
         (!isSwitch || label !== undefined) && className,
       )}
@@ -71,7 +74,7 @@ function CheckControl({
         ) : indeterminate ? (
           <span aria-hidden="true">−</span>
         ) : (
-          <Check size={12} strokeWidth={3} aria-hidden="true" />
+          <Icon name="Check" size={12} strokeWidth={3} aria-hidden="true" />
         )}
       </span>
       {label !== undefined && <span>{label}</span>}

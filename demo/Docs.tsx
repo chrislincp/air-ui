@@ -6,8 +6,8 @@ import {
   type ComponentType,
   type ReactNode,
 } from 'react';
-import { Check, Copy as CopyIcon, Code2, RotateCcw, ArrowUpRight, Link2 } from 'lucide-react';
 import {
+  Icon,
   Button,
   Badge,
   Checkbox,
@@ -50,7 +50,7 @@ export const Copy = ({ text, label = '复制代码' }: { text: string; label?: s
           toast.push({ title: '无法访问剪贴板，请手动复制', tone: 'warning' });
       }}
     >
-      {copied ? <Check size={16} /> : <CopyIcon size={15} />}
+      {copied ? <Icon name="Check" size={16} /> : <Icon name="Copy" size={15} />}
     </button>
   );
 };
@@ -121,7 +121,7 @@ export const Playground = ({ example, path }: { example: Example; path: string }
       <h2 id={id}>
         {title}
         <a aria-label={'链接到' + title} href={'#/' + path + '/' + id}>
-          <Link2 size={16} />
+          <Icon name="Link2" size={16} />
         </a>
       </h2>
       <div className="example">
@@ -132,7 +132,7 @@ export const Playground = ({ example, path }: { example: Example; path: string }
         </div>
         <div className="tools">
           <button className="toggle" aria-expanded={code} onClick={() => setCode(!code)}>
-            <Code2 size={16} />
+            <Icon name="Code2" size={16} />
             {code ? '收起代码' : '查看代码'}
           </button>
           <button
@@ -141,7 +141,7 @@ export const Playground = ({ example, path }: { example: Example; path: string }
             aria-label="重置示例"
             onClick={() => setSeed(seed + 1)}
           >
-            <RotateCcw size={15} />
+            <Icon name="RotateCcw" size={15} />
           </button>
           <Copy text={source} />
         </div>
@@ -187,7 +187,7 @@ export const Gallery = () => (
               <a key={c.path} href={'#/' + c.path}>
                 <strong>{c.name}</strong>
                 {c.label}
-                <ArrowUpRight size={14} />
+                <Icon name="ArrowUpRight" size={14} />
               </a>
             ))}
         </div>

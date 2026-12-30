@@ -5,10 +5,12 @@ export interface ReorderListProps<T> {
     renderItem: (item: T, index: number) => ReactNode;
     onChange: (items: T[]) => void;
     removable?: boolean;
+    showMoveButtons?: boolean;
+    size?: 'sm' | 'md';
     disabled?: boolean;
     label: string;
 }
-export declare function ReorderList<T>({ items, itemKey, renderItem, onChange, label, disabled, removable, }: ReorderListProps<T>): import("react").JSX.Element;
+export declare function ReorderList<T>({ items, itemKey, renderItem, onChange, label, disabled, removable, showMoveButtons, size, }: ReorderListProps<T>): import("react").JSX.Element;
 export interface InfiniteScrollProps {
     root?: RefObject<HTMLElement | null>;
     hasMore: boolean;

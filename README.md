@@ -12,7 +12,7 @@ React 19 + TypeScript 组件库。运行时由应用提供 React、React DOM 与
 npm install @chrislincp/air-ui lucide-react
 ```
 
-要固定版本，使用 `npm install --save-exact @chrislincp/air-ui@1.0.1` 并提交项目的锁文件。也可以使用 `github:chrislincp/air-ui#提交SHA` 安装指定提交。
+要固定版本，使用 `npm install --save-exact @chrislincp/air-ui@1.0.2` 并提交项目的锁文件。也可以使用 `github:chrislincp/air-ui#提交SHA` 安装指定提交。
 
 ## 按钮紧凑模式
 
@@ -24,6 +24,12 @@ npm install @chrislincp/air-ui lucide-react
 | 紧凑高度 | 24px | 26px | 32px | 36px |
 
 `Button`、`LinkButton` 和 `IconButton` 共享这套尺寸。纯图标按钮保持正方形。输入框、分类切换和表格保留各自的尺寸设置。[查看示例](https://chrislincp.github.io/air-ui/#/components/button/compact)
+
+密集区域可以单独为 `Sidebar`、`Checkbox`、`Radio`、`RadioGroup`、`Tabs` 和 `ReorderList` 设置 `size="sm"`。这些控件的大小不跟随按钮密度。侧栏内的导航会跟随侧栏尺寸。
+
+- `Tabs variant="segmented"` 使用分段外观，保留页签的方向键操作。
+- `MultiSelect hintPosition="below"` 将长说明放到选项名称下方。
+- `Button` 和 `IconButton` 的 `variant="danger-ghost"` 适合反复出现的移除入口，悬停与键盘聚焦时突出危险色。最终确认可用 `danger`。
 
 ## 开发和验证
 
@@ -83,7 +89,7 @@ export function Example({ onDelete }: { onDelete: () => void }) {
 
 | 分类 | 导出 |
 | --- | --- |
-| 操作 | Button、IconButton、LinkButton、ButtonGroup、ToggleGroup、CopyButton、Kbd |
+| 操作 | Icon、Button、IconButton、LinkButton、ButtonGroup、ToggleGroup、CopyButton、Kbd |
 | 表单 | Field、Input、Textarea、SearchInput、InputNumber、Slider、Switch、Checkbox、Radio、RadioGroup |
 | 选择 | Select、MultiSelect、AutoComplete、DropdownPopup |
 | 展示 | Card、StatCard、Badge、Tag、Descriptions、Table、Image、ImagePreview、FilePicker |
@@ -99,11 +105,13 @@ export function Example({ onDelete }: { onDelete: () => void }) {
 - `Tabs` 支持单项 `disabled`、`content` 和 `closable`。在 `onClose` 里移除数据。`Dialog` 和 `Drawer` 默认保留内容，传入 `keepMounted={false}` 可在关闭时卸载。
 - `Table` 保留原生表格写法，也可传入 `rows`、`rowKey` 和 `columns`。列提供 `compare` 即可排序，`onSelectionChange` 开启选行。可用 `sort` 和 `selectedKeys` 受控。
 - `useToast().push(input)` 返回消息 ID。用 `update(id, patch)` 更新或 `dismiss(id)` 关闭。加载中默认常驻，显式 `durationMs` 优先。
+- `<Icon name="Download" size={16} />` 渲染内置图标，默认作为装饰。单独表达含义时传入 `label`。从 `iconList` 读取完整目录，使用 `isIconName(value)` 校验动态名称。[浏览和搜索图标](https://chrislincp.github.io/air-ui/#/components/icon)
 - `Button` 默认触发操作，纯图标按钮使用 `iconOnly` 并提供 `aria-label`，链接使用 `href`。原有的 `IconButton` 和 `LinkButton` 仍可用。复制反馈和操作分组分别使用 `CopyButton` 和 `ButtonGroup`。
 - `Tag` 默认只展示内容。传入 `onSelect` 可配合 `selected` 控制选中状态，传入 `onRemove` 才显示移除按钮。
 - `InputNumber` 允许临时空值和未输入完整的数字，离焦或回车时处理上下限及精度。用 `allowEmpty` 允许提交 null。搜索框可设 `shortcut="/"`，输入其他字段时不会抢焦点。
 - `ConfirmDialog` 在 loading 期间禁止取消。需要等待应用异步操作时使用受控弹窗。`useConfirm` 返回一个询问函数，浏览器后退、被下一次询问替换或卸载时返回 false。
 - `FilePicker` 仅返回选中的 File，应用负责读取或上传。`ImagePreview` 的 index 从 0 开始。可用 `maxFiles` 和 `maxSize`（字节）限制数量与大小，拒收整批时 `onReject(files, reasons)` 返回不合格文件及原因。
+- `ReorderList` 默认显示上移和下移按钮。传入 `showMoveButtons={false}` 后可拖动手柄，或聚焦手柄后按上下方向键排序。移除按钮仍由 `removable` 控制。
 - `InfiniteScroll` 需要传入已加载数量 count，异步加载时同步 loading。支持指定滚动容器与手动加载。`VirtualList` 用稳定的 itemKey 测量行高，scrollToIndex 从 0 开始。两者可分别采用。
 - 命令面板可用 `getResults` 提供动态结果。业务保留跳转、词条别名和用户数据权限判断。
 

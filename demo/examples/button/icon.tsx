@@ -1,7 +1,6 @@
 // 纯图标按钮
 import { useState } from 'react';
-import { Button } from '@chrislincp/air-ui';
-import { Star } from 'lucide-react';
+import { Icon, Button } from '@chrislincp/air-ui';
 export default function Example() {
   const [checked, setChecked] = useState(true);
   return (
@@ -12,7 +11,7 @@ export default function Example() {
       aria-pressed={checked}
       onClick={() => setChecked(!checked)}
     >
-      <Star size={18} fill={checked ? 'currentColor' : 'none'} />
+      <Icon name="Star" size={18} fill={checked ? 'currentColor' : 'none'} />
     </Button>
   );
 }

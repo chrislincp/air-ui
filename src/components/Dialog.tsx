@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import { usePresence } from '../utils/motion';
 import {
   createContext,
@@ -11,7 +12,6 @@ import {
   type MouseEvent,
   type ReactNode,
 } from 'react';
-import { X } from 'lucide-react';
 import { Button, IconButton } from './Button';
 import { cn } from '../utils/cn';
 
@@ -87,7 +87,7 @@ export function Dialog({
               variant="ghost"
               onClick={onClose}
             >
-              <X size={16} />
+              <Icon name="X" size={16} />
             </IconButton>
           )}
         </div>

@@ -57,6 +57,7 @@ export function readApi() {
     if (!node) {
       if (
         [
+          'IconInfo',
           'SelectOption',
           'CommandItem',
           'ToastInput',
@@ -75,6 +76,9 @@ export function readApi() {
       continue;
     }
     const fn = checker.getTypeOfSymbolAtLocation(sym, node).getCallSignatures()[0];
+    if (name === 'iconList') {
+      api[name] = { props: [], signature: ': ' + print(checker.getTypeOfSymbolAtLocation(sym, node), node) };
+    }
     if (!fn) continue;
     const param = fn.parameters[0];
     const declaration = sym.declarations.find((decl) => decl.body) ?? fn.getDeclaration();
@@ -97,7 +101,7 @@ export function readApi() {
           ? rows(checker.getTypeOfSymbolAtLocation(param, node), node, defaults, name)
           : [],
       signature:
-        hook || name === 'cn'
+        hook || name === 'cn' || name === 'isIconName'
           ? checker.signatureToString(fn, node, ts.TypeFormatFlags.NoTruncation)
           : undefined,
     };
@@ -142,7 +146,7 @@ export function readApi() {
           {
             name,
             required,
-            type: required ? value : value.replace(/ \| undefined$/, ''),
+            type: decl.type?.getText() === 'IconName' ? 'IconName' : required ? value : value.replace(/ \| undefined$/, ''),
             initial: defaults[name],
           },
         ];

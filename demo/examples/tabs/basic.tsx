@@ -6,7 +6,7 @@ export default function Example() {
   const [value, setValue] = useState('列表');
   return (
     <Stack>
-      <Tabs ariaLabel="展示方式" items={options} value={value} onChange={setValue} />
+      <Tabs variant="segmented" size="sm" ariaLabel="展示方式" items={options} value={value} onChange={setValue} />
       <div>当前视图 · {value}</div>
     </Stack>
   );

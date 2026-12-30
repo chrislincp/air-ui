@@ -1,16 +1,6 @@
+import { Icon } from './Icon';
 import { usePresence } from '../utils/motion';
 import { useRef, useState, type ReactNode } from 'react';
-import {
-  AlertCircle,
-  AlertTriangle,
-  CheckCircle2,
-  ChevronDown,
-  Info,
-  Monitor,
-  Moon,
-  Sun,
-  X,
-} from 'lucide-react';
 import { IconButton } from './Button';
 import { SegmentedControl } from './SegmentedControl';
 import type { ThemeMode } from '../theme/useTheme';
@@ -28,10 +18,10 @@ export interface NoticeBannerProps {
 }
 
 const BANNER_ICONS: Record<BannerTone, ReactNode> = {
-  info: <Info size={16} />,
-  success: <CheckCircle2 size={16} />,
-  warning: <AlertTriangle size={16} />,
-  danger: <AlertCircle size={16} />,
+  info: <Icon name="Info" size={16} />,
+  success: <Icon name="CheckCircle2" size={16} />,
+  warning: <Icon name="AlertTriangle" size={16} />,
+  danger: <Icon name="AlertCircle" size={16} />,
 };
 
 export function NoticeBanner({
@@ -57,7 +47,7 @@ export function NoticeBanner({
         {action}
         {onDismiss && (
           <IconButton label="关闭提示" size="sm" variant="ghost" onClick={onDismiss}>
-            <X size={14} />
+            <Icon name="X" size={14} />
           </IconButton>
         )}
       </div>
@@ -139,7 +129,7 @@ export function Accordion({
               onClick={() => toggle(item.id)}
             >
               <span>{item.title}</span>
-              <ChevronDown size={16} className="air-accordion__chevron" />
+              <Icon name="ChevronDown" size={16} className="air-accordion__chevron" />
             </button>
             <AccordionPanel open={isOpen} keepMounted={keepMounted}>
               {item.content}
@@ -184,9 +174,9 @@ export function ThemeToggle({ mode, onChange, size = 'sm' }: ThemeToggleProps) {
       value={mode}
       onChange={onChange}
       options={[
-        { value: 'light', label: '浅色', icon: <Sun size={13} /> },
-        { value: 'dark', label: '深色', icon: <Moon size={13} /> },
-        { value: 'system', label: '系统', icon: <Monitor size={13} /> },
+        { value: 'light', label: '浅色', icon: <Icon name="Sun" size={13} /> },
+        { value: 'dark', label: '深色', icon: <Icon name="Moon" size={13} /> },
+        { value: 'system', label: '系统', icon: <Icon name="Monitor" size={13} /> },
       ]}
     />
   );

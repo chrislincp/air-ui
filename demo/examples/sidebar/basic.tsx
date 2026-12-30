@@ -5,7 +5,7 @@ import { Sidebar, SidebarHeader, SidebarFooter, NavGroup, NavItem } from '@chris
 export default function Example() {
   const [page, setPage] = useState('未读');
   return (
-    <Sidebar>
+    <Sidebar size="sm">
       <SidebarHeader>收件箱</SidebarHeader>
       <NavGroup label="邮箱">
         {['未读', '已发送'].map((name, i) => (

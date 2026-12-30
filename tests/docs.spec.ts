@@ -237,3 +237,20 @@ test('浏览器图标与导航栏复用同一份 Air UI 标志', async ({ page }
     .poll(() => logo.evaluate((el) => (el as SVGUseElement).getBBox().width))
     .toBeGreaterThan(0);
 });
+
+test('图标目录支持中英文搜索和按名称复制', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/#/components/icon');
+  const grid = page.locator('.sample').nth(1);
+  const search = grid.getByLabel('搜索图标', { exact: true });
+  expect(air.isIconName('constructor')).toBe(false);
+  expect(air.isIconName('Download')).toBe(true);
+  await expect(page.getByRole('img', { name: '已保存' })).toBeVisible();
+  await expect(grid.locator('button[title] > span svg.lucide')).toHaveCount(air.iconList.length);
+  await search.fill('拖拽');
+  await expect(grid.getByText('GripVertical')).toBeVisible();
+  await search.fill('github');
+  await expect(grid.locator('svg.lucide-github path')).toHaveCount(2);
+  await grid.getByText('Github', { exact: true }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('<Icon name="Github" />');
+});

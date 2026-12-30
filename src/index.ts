@@ -2,6 +2,9 @@ export { cn } from './utils/cn';
 export { useTheme } from './theme/useTheme';
 export type { AccentPreset, ResolvedTheme, ThemeMode, UseThemeOptions } from './theme/useTheme';
 
+export { Icon, iconList, isIconName } from './components/Icon';
+export type { IconInfo, IconName, IconProps } from './components/Icon';
+
 export { Button, IconButton, LinkButton } from './components/Button';
 export type {
   ButtonProps,

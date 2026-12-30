@@ -15,7 +15,9 @@ export interface ToggleGroupProps<T extends string | number> {
 export declare function ToggleGroup<T extends string | number>({ label, options, values, multiple, onChange, }: ToggleGroupProps<T>): import("react").JSX.Element;
 type RegionProps = HTMLAttributes<HTMLElement>;
 export declare const AppShell: ({ className, ...props }: BoxProps) => import("react").JSX.Element;
-export declare const Sidebar: ({ className, ...props }: RegionProps) => import("react").JSX.Element;
+export declare const Sidebar: ({ className, size, ...props }: RegionProps & {
+    size?: "sm" | "md";
+}) => import("react").JSX.Element;
 export declare const SidebarHeader: ({ className, ...props }: RegionProps) => import("react").JSX.Element;
 export declare const SidebarFooter: ({ className, ...props }: RegionProps) => import("react").JSX.Element;
 export declare const NavGroup: ({ className, label, children, ...props }: RegionProps & {

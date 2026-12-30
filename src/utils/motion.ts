@@ -62,7 +62,7 @@ export function useIndicator(selector: string, underline = false) {
       }
       const x = item.offsetLeft + (underline ? 8 : 0);
       const y = item.offsetTop + (underline ? item.offsetHeight - 1 : 0);
-      const target = [x, y, item.offsetWidth, item.offsetHeight].join(',');
+      const target = [underline, x, y, item.offsetWidth, item.offsetHeight].join(',');
       if (previous.current && el.dataset.target === target) {
         previous.current = item;
         return;

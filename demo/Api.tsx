@@ -155,6 +155,7 @@ const notes: Record<string, string> = {
   actions: '操作区',
   itemKey: '稳定的行标识',
   renderItem: '渲染每一项',
+  showMoveButtons: '显示上移和下移按钮。隐藏时可聚焦手柄，用上下方向键排序',
   removable: '允许删除',
   height: '滚动区高度（px）',
   estimate: '估算行高（px）',
@@ -167,6 +168,7 @@ const notes: Record<string, string> = {
   rootMargin: '触发提前量',
 };
 const types: Record<string, string> = {
+  Icon: 'IconInfo',
   Select: 'SelectOption',
   MultiSelect: 'SelectOption',
   AutoComplete: 'SelectOption',
@@ -181,6 +183,14 @@ const types: Record<string, string> = {
   FilePicker: 'FileRejection',
 };
 const specificNotes: Record<string, Record<string, string>> = {
+  IconInfo: { name: '图标名称', label: '中文名称', category: '分类', keywords: '搜索别名' },
+  Icon: {
+    name: '图标名称，见 iconList',
+    label: '无障碍名称，省略时作为装饰图标',
+    color: '颜色，默认跟随文字',
+    size: '宽高，默认 24',
+    strokeWidth: '线条粗细，默认 2',
+  },
   Spinner: {
     label: '读屏提示，默认“加载中”。已有状态说明时传空字符串避免重复播报',
     size: '直径，单位 px，默认 16',
@@ -211,6 +221,8 @@ export const Api = ({ names }: { names: string[] }) => (
         return (
           <section key={name}>
             <h3>{name}</h3>
+            {name === 'iconList' && <p>全部内置图标的名称、中文关键词和分类，可直接用于图标选择器。</p>}
+            {name === 'isIconName' && <p>检查外部配置是否为已收录的图标名。未收录时可以回退到 Download 等默认图标。</p>}
             {name === 'Button' && (
               <p>
                 默认渲染 type="button" 的按钮。设置 href 后，ref

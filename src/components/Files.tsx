@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import { motionTime } from '../utils/motion';
 import {
   type CSSProperties,
@@ -7,7 +8,6 @@ import {
   type ReactNode,
   type ImgHTMLAttributes,
 } from 'react';
-import { Check, Copy, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button, type NativeButtonProps, IconButton } from './Button';
 import { Dialog } from './Dialog';
 import { cn } from '../utils/cn';
@@ -37,7 +37,7 @@ export const CopyButton = ({
   onResult,
   children = '复制',
   onClick,
-  leftIcon = <Copy size={14} />,
+  leftIcon = <Icon name="Copy" size={14} />,
   ...props
 }: NativeButtonProps & { text: string; onResult?: (ok: boolean) => void }) => {
   const { copied, copy } = useClipboard();
@@ -45,7 +45,7 @@ export const CopyButton = ({
   return (
     <Button
       {...props}
-      leftIcon={copied ? <Check size={14} /> : leftIcon}
+      leftIcon={copied ? <Icon name="Check" size={14} /> : leftIcon}
       onClick={async (event) => {
         onClick?.(event);
         if (event.defaultPrevented) return;
@@ -291,13 +291,13 @@ export const ImagePreview = ({
       >
         {images.length > 1 && (
           <IconButton label="上一张" onClick={() => move(-1)}>
-            <ChevronLeft />
+            <Icon name="ChevronLeft" />
           </IconButton>
         )}
         <PreviewFrame src={images[index]} direction={direction} alt={alt + ' ' + (index + 1)} />
         {images.length > 1 && (
           <IconButton label="下一张" onClick={() => move(1)}>
-            <ChevronRight />
+            <Icon name="ChevronRight" />
           </IconButton>
         )}
       </div>

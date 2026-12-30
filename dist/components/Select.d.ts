@@ -2,6 +2,7 @@ import { type ReactNode } from 'react';
 export interface SelectOption<Value extends string | number = string> {
     value: Value;
     label: string;
+    icon?: ReactNode;
     hint?: string;
     keywords?: readonly string[];
     disabled?: boolean;
@@ -44,7 +45,8 @@ export interface MultiSelectProps<Value extends string | number = string> extend
     removable?: boolean;
     clearable?: boolean;
     selectedFirst?: boolean;
+    hintPosition?: 'end' | 'below';
     renderTag?: (value: Value, option?: SelectOption<Value>) => ReactNode;
 }
-export declare function MultiSelect<Value extends string | number = string>({ label, id: triggerId, 'aria-describedby': describedBy, searchable, filterOption, loading, invalid, size, maxTagCount, removable, clearable, values, options, onChange, placeholder, searchPlaceholder, emptyText, max, maxVisible, selectedFirst, renderTag, disabled, className, }: MultiSelectProps<Value>): import("react").JSX.Element;
+export declare function MultiSelect<Value extends string | number = string>({ label, id: triggerId, 'aria-describedby': describedBy, searchable, filterOption, loading, invalid, size, maxTagCount, removable, clearable, values, options, onChange, placeholder, searchPlaceholder, emptyText, max, maxVisible, selectedFirst, hintPosition, renderTag, disabled, className, }: MultiSelectProps<Value>): import("react").JSX.Element;
 export {};

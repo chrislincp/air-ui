@@ -11,6 +11,13 @@ const groups: Record<string, Entry[]> = {
       '操作 提交 图标按钮 链接按钮 跳转 href',
       ['IconButton', 'LinkButton'],
     ],
+    [
+      'Icon',
+      '图标',
+      '统一使用内置图标。装饰图标默认对读屏隐藏，独立表达含义时传入 label。',
+      '图标库 lucide 下载 拖拽 箭头',
+      ['iconList', 'isIconName'],
+    ],
     ['ButtonGroup', '按钮组', '把同一对象的关联操作并排放置。'],
     ['CopyButton', '复制按钮', '点击后写入剪贴板，并反馈操作结果。需要 HTTPS 或 localhost。'],
     ['Kbd', '快捷键', '标注按键组合。实际快捷键由应用注册。', '键盘'],

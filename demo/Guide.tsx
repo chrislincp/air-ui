@@ -1,8 +1,7 @@
-import { ArrowRight } from 'lucide-react';
 import { Code, Copy, ImportCode, Playground, lazyPage } from './Docs';
 import ButtonExample from './examples/button/basic';
 import buttonSource from './examples/button/basic?raw';
-import { Accordion } from '../src';
+import { Icon, Accordion } from '../src';
 import tokens from '../src/styles/tokens.css?raw';
 
 const MotionGuide = lazyPage(() => import('./MotionGuide'));
@@ -88,7 +87,24 @@ export const Guide = ({ slug }: { slug: string }) => {
     return (
       <>
         <h1>更新日志</h1>
-        <h2 id="current">1.0.1</h2>
+        <h2 id="current">1.0.2</h2>
+        <p>
+          新增 <a href="#/components/icon">Icon 图标</a> 和可搜索的图标目录。通过 <code>iconList</code>
+          读取全部图标，用 <code>isIconName</code> 校验名称。单选和多选的选项支持 <code>icon</code>。
+        </p>
+        <p>
+          <a href="#/components/reorder-list">ReorderList</a> 可用 <code>showMoveButtons={'{false}'}</code>
+          隐藏上移和下移按钮，聚焦手柄后可以用上下方向键排序。
+        </p>
+        <p>修复深色模式下单选框偏亮的问题。单选和复选使用相同的主题色，系统强制颜色模式保留原生单选框。</p>
+        <p>修复加载提示等弹窗自动获得焦点时出现的粗轮廓。弹窗内的按钮和输入框仍保留键盘焦点提示。</p>
+        <p>
+          导航分开显示名称和数量，复选框加强未选轮廓与键盘焦点，排序列表显示拖拽落点。
+          侧栏、复选、单选、页签及排序列表可单独指定 <code>size="sm"</code>。
+          页签可用 <code>variant="segmented"</code>，多选可用 <code>hintPosition="below"</code> 换行显示说明。
+          重复出现的移除按钮可选 <code>variant="danger-ghost"</code>。
+        </p>
+        <h2>1.0.1</h2>
         <p>
           按钮新增 xs 尺寸和<a href="#/components/button/compact">紧凑模式</a>。
           在页面或工具栏上设置 <code>data-air-density="compact"</code> 即可启用，原有按钮默认尺寸保持不变。
@@ -157,7 +173,7 @@ export const Guide = ({ slug }: { slug: string }) => {
               id: 'install',
               title: '如何锁定版本？',
               content:
-                '使用 npm install --save-exact @chrislincp/air-ui@1.0.1 并提交项目的锁文件。',
+                '使用 npm install --save-exact @chrislincp/air-ui@1.0.2 并提交项目的锁文件。',
             },
           ]}
         />
@@ -196,7 +212,7 @@ export const Guide = ({ slug }: { slug: string }) => {
         <h1>Air UI</h1>
         <p>面向网站和桌面工具的 React 组件库</p>
         <a href="#/components">
-          浏览组件 <ArrowRight size={15} />
+          浏览组件 <Icon name="ArrowRight" size={15} />
         </a>
       </div>
       <h2 id="install">快速开始</h2>

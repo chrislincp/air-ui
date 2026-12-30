@@ -1,5 +1,5 @@
+import { Icon } from './Icon';
 import { useImperativeHandle, useRef, useState } from 'react';
-import { Eye, EyeOff, X } from 'lucide-react';
 import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from 'react';
 import { cn } from '../utils/cn';
 
@@ -99,7 +99,7 @@ export function Input({
             onClear();
           }}
         >
-          <X size={14} />
+          <Icon name="X" size={14} />
         </button>
       )}
       {toggle && (
@@ -110,7 +110,7 @@ export function Input({
           aria-label={visible ? '隐藏密码' : '显示密码'}
           onClick={() => setVisible(!visible)}
         >
-          {visible ? <EyeOff size={15} /> : <Eye size={15} />}
+          {visible ? <Icon name="EyeOff" size={15} /> : <Icon name="Eye" size={15} />}
         </button>
       )}
       {rightSlot && <span className="air-input__addon air-input__addon--right">{rightSlot}</span>}

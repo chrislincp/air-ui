@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import { exitItem } from '../utils/motion';
 import {
   type CSSProperties,
@@ -6,7 +7,6 @@ import {
   type HTMLAttributes,
   type ProgressHTMLAttributes,
 } from 'react';
-import { X } from 'lucide-react';
 import { cn } from '../utils/cn';
 import { Accordion } from './Feedback';
 
@@ -74,7 +74,7 @@ export const Tag = ({
         disabled={disabled}
         onClick={onRemove}
       >
-        <X size={12} />
+        <Icon name="X" size={12} />
       </button>
     )}
   </span>

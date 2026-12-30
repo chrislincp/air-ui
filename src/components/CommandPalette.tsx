@@ -1,5 +1,5 @@
+import { Icon } from './Icon';
 import { Fragment, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Search } from 'lucide-react';
 import { cn } from '../utils/cn';
 import { Dialog } from './Dialog';
 
@@ -83,7 +83,7 @@ export function CommandPalette({
       footer={footer}
     >
       <div className="air-cmd__bar">
-        <Search size={16} style={{ color: 'var(--air-subtle)', flex: 'none' }} />
+        <Icon name="Search" size={16} style={{ color: 'var(--air-subtle)', flex: 'none' }} />
         <input
           type="search"
           aria-label={searchLabel}

@@ -124,6 +124,7 @@
 }
 .air-btn--subtle:hover:not(:disabled, [aria-disabled='true']) { background: var(--air-inset-strong); }
 
+.air-btn--danger-ghost,
 .air-btn--ghost {
   background: transparent;
   color: var(--air-muted);
@@ -131,6 +132,16 @@
 .air-btn--ghost:hover:not(:disabled, [aria-disabled='true']) {
   background: var(--air-inset);
   color: var(--air-text);
+}
+
+.air-btn--danger-ghost:is(:hover, :focus-visible, :active):not(:disabled, [aria-disabled='true']) {
+  background: var(--air-danger-soft);
+  color: var(--air-danger-ink);
+}
+.air-btn--danger-ghost:focus-visible {
+  outline: 2px solid var(--air-danger-ink);
+  outline-offset: 1px;
+  box-shadow: none;
 }
 
 .air-btn--danger {
@@ -455,6 +466,16 @@
   color: var(--air-text);
 }
 
+.air-toggle-label--sm {
+  font-size: var(--air-text-sm);
+  gap: 6px;
+}
+.air-toggle-label--sm .air-checkbox {
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+}
+
 .air-toggle-label--disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -505,7 +526,7 @@
   width: 17px;
   height: 17px;
   border-radius: 5px;
-  border: 1.5px solid var(--air-line-strong);
+  border: 1.5px solid var(--air-subtle);
   background: var(--air-control);
   color: var(--air-on-accent);
   flex: none;
@@ -536,7 +557,8 @@
 }
 
 .air-checkbox:has(input:focus-visible) {
-  box-shadow: var(--air-focus-ring);
+  outline: 2px solid var(--air-accent);
+  outline-offset: 2px;
 }
 
 /* ---------- SegmentedControl & Tabs ---------- */
@@ -630,6 +652,28 @@
   border-radius: 2px;
   background: var(--air-accent);
 }
+
+.air-tabs--sm .air-tabs__item {
+  font-size: var(--air-text-sm);
+  padding: 6px 8px;
+  gap: 4px;
+}
+.air-tabs--segmented {
+  padding: 3px;
+  gap: 2px;
+  border: 0;
+  border-radius: var(--air-radius-md);
+  background: var(--air-seg-bg);
+}
+.air-tabs--segmented .air-tabs__item {
+  border-radius: 7px;
+}
+.air-tabs--segmented .air-tabs__item--active {
+  background: var(--air-seg-active);
+  box-shadow: var(--air-seg-shadow);
+  color: var(--air-text-strong);
+}
+.air-tabs--segmented .air-tabs__item--active::after { display: none; }
 
 /* ---------- DropdownPopup, Select & MultiSelect ---------- */
 .air-dropdown {
@@ -802,6 +846,10 @@
   min-width: 0;
 }
 
+.air-dropdown__option-main > :not(.air-dropdown__option-label) {
+  flex: none;
+}
+
 .air-dropdown__option-label {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -812,6 +860,16 @@
   font-size: var(--air-text-xs);
   color: var(--air-subtle);
   flex: none;
+}
+
+.air-dropdown__option--stacked {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+}
+.air-dropdown__option--stacked :is(.air-dropdown__option-label, .air-dropdown__option-hint) {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .air-dropdown__empty {
@@ -881,6 +939,12 @@
   cursor: not-allowed;
 }
 
+.air-select-icon {
+  display: inline-flex;
+  margin-inline-end: 6px;
+  vertical-align: middle;
+}
+
 .air-select-trigger__placeholder {
   color: var(--air-subtle);
 }
@@ -945,6 +1009,10 @@
   color: var(--air-text);
   box-shadow: var(--air-shadow-float);
   overflow: hidden;
+}
+
+.air-dialog:focus {
+  outline: none;
 }
 
 .air-dialog--sm { width: min(420px, calc(100vw - 32px)); }

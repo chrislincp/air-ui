@@ -51,11 +51,13 @@
 :not([data-air-indicator]) > .air-indicator { display: none; }
 .air-tabs > .air-indicator { background: var(--air-accent); border-radius: 2px; }
 .air-tabs[data-air-indicator] .air-tabs__item--active::after { display: none; }
+.air-tabs--segmented > .air-indicator,
 .air-segmented > .air-indicator {
   background: var(--air-seg-active);
   border-radius: 7px;
   box-shadow: var(--air-seg-shadow);
 }
+.air-tabs--segmented[data-air-indicator] .air-tabs__item--active,
 .air-segmented[data-air-indicator] .air-segmented__item--active {
   background: transparent;
   box-shadow: none;

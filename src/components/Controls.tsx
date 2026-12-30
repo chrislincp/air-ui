@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import {
   useEffect,
   useId,
@@ -6,7 +7,6 @@ import {
   type InputHTMLAttributes,
   type ReactNode,
 } from 'react';
-import { Search } from 'lucide-react';
 import { Input, type InputProps } from './Input';
 import { DropdownPopup } from './DropdownPopup';
 import { filterOptions, useOptionCursor, type SelectOption } from './Select';
@@ -43,7 +43,7 @@ export const SearchInput = ({ shortcut, ...props }: InputProps & { shortcut?: st
   const input = (
     <Input
       type="search"
-      leftSlot={<Search size={15} />}
+      leftSlot={<Icon name="Search" size={15} />}
       rightSlot={shortcut && <kbd className="air-kbd">{shortcut}</kbd>}
       {...props}
     />
@@ -293,13 +293,14 @@ export const Slider = ({
   <input {...props} className={cn('air-slider', className)} type="range" />
 );
 
-export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
+export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> {
+  size?: 'sm' | 'md' | number;
   label: ReactNode;
   card?: boolean;
 }
-export const Radio = ({ label, card, className, ...props }: RadioProps) => (
-  <label className={cn('air-radio', card && 'air-radio--card', className)}>
-    <input {...props} type="radio" />
+export const Radio = ({ label, card, size, className, ...props }: RadioProps) => (
+  <label className={cn('air-radio', size === 'sm' && 'air-radio--sm', card && 'air-radio--card', className)}>
+    <input {...props} type="radio" size={typeof size === 'number' ? size : undefined} />
     {label}
   </label>
 );
@@ -307,6 +308,7 @@ export const Radio = ({ label, card, className, ...props }: RadioProps) => (
 export interface RadioGroupProps<T extends string | number> {
   label: string;
   name?: string;
+  size?: 'sm' | 'md';
   value: T;
   options: readonly { value: T; label: ReactNode; disabled?: boolean }[];
   onChange: (value: T) => void;
@@ -321,6 +323,7 @@ export function RadioGroup<T extends string | number>({
   onChange,
   disabled,
   card,
+  size,
 }: RadioGroupProps<T>) {
   const id = useId();
   return (
@@ -330,6 +333,7 @@ export function RadioGroup<T extends string | number>({
           key={o.value}
           name={name ?? id}
           card={card}
+          size={size}
           label={o.label}
           value={o.value}
           checked={o.value === value}

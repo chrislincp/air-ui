@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { Icon } from '../src';
 import { ImportCode, Playground, type Example } from './Docs';
 import { Api } from './Api';
 import { components, type Doc } from './catalog';
@@ -53,7 +53,7 @@ export default function DocPage({ doc, examples }: { doc: Doc; examples: Example
         {others.map((o) => (
           <a key={o.path} href={'#/' + o.path}>
             {o.name} · {o.label}
-            <ArrowUpRight size={14} />
+            <Icon name="ArrowUpRight" size={14} />
           </a>
         ))}
       </div>

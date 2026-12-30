@@ -1,21 +1,7 @@
 import { Appearance } from './examples/use-theme/basic';
 import { Suspense, useTransition, use, useEffect, useLayoutEffect, useState, useRef } from 'react';
 import {
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  Github,
-  Menu,
-  Search,
-  Sun,
-  Moon,
-  Monitor,
-  Palette,
-  ArrowUpRight,
-  X,
-  Check,
-} from 'lucide-react';
-import {
+  Icon,
   CommandPalette,
   Kbd,
   Popover,
@@ -123,7 +109,7 @@ export default function App() {
   const { mode, setMode, accent, setAccent } = use(Appearance)!;
   const index = page ? pages.indexOf(page) : -1;
   const active = doc?.group;
-  const Mode = mode === 'light' ? Sun : mode === 'dark' ? Moon : Monitor;
+  const modeIcon = mode === 'light' ? 'Sun' : mode === 'dark' ? 'Moon' : 'Monitor';
   useEffect(() => {
     const update = () => {
       const next = getRoute();
@@ -188,7 +174,7 @@ export default function App() {
             aria-expanded={mobile}
             onClick={() => setMobile(!mobile)}
           >
-            {mobile ? <X /> : <Menu />}
+            {mobile ? <Icon name="X" /> : <Icon name="Menu" />}
           </button>
           <a href="#/guide/start" className="wordmark">
             <svg width="34" height="32" viewBox="0 0 38 34" fill="none" aria-hidden="true">
@@ -214,7 +200,7 @@ export default function App() {
               setQuery(true);
             }}
           >
-            <Search size={16} />
+            <Icon name="Search" size={16} />
             <span>搜索文档</span>
             <Kbd>{/Mac/.test(navigator.platform) ? '⌘' : 'Ctrl'} K</Kbd>
           </button>
@@ -227,7 +213,7 @@ export default function App() {
             aria-expanded={settings === 'mode'}
             onClick={() => setSettings(settings === 'mode' ? null : 'mode')}
           >
-            <Mode size={18} />
+            <Icon name={modeIcon} size={18} />
           </button>
           <Popover
             label="外观模式"
@@ -249,7 +235,7 @@ export default function App() {
             aria-expanded={settings === 'accent'}
             onClick={() => setSettings(settings === 'accent' ? null : 'accent')}
           >
-            <Palette size={19} />
+            <Icon name="Palette" size={19} />
           </button>
           <Popover
             label="主题色"
@@ -269,7 +255,7 @@ export default function App() {
                   aria-pressed={accent === id}
                   onClick={() => setAccent(id)}
                 >
-                  {accent === id && <Check size={16} />}
+                  {accent === id && <Icon name="Check" size={16} />}
                 </button>
               ))}
             </div>
@@ -281,7 +267,7 @@ export default function App() {
             target="_blank"
             rel="noreferrer"
           >
-            <Github size={19} />
+            <Icon name="Github" size={19} />
           </a>
         </div>
       </header>
@@ -304,7 +290,7 @@ export default function App() {
                 }
               >
                 {group}
-                <ChevronDown size={14} />
+                <Icon name="ChevronDown" size={14} />
               </button>
               {!folded.includes(group) &&
                 components
@@ -335,7 +321,7 @@ export default function App() {
               <h1>
                 页面已移动{' '}
                 <a href="#/components">
-                  查看组件 <ArrowUpRight />
+                  查看组件 <Icon name="ArrowUpRight" />
                 </a>
               </h1>
             )}
@@ -344,12 +330,12 @@ export default function App() {
                 {[index - 1, index + 1].map((i, k) =>
                   pages[i] ? (
                     <a key={i} href={'#/' + pages[i].path}>
-                      {!k && <ChevronLeft />}
+                      {!k && <Icon name="ChevronLeft" />}
                       <span>
                         <small>{k ? '下一页' : '上一页'}</small>
                         {pages[i].label}
                       </span>
-                      {!!k && <ChevronRight />}
+                      {!!k && <Icon name="ChevronRight" />}
                     </a>
                   ) : (
                     <span key={i} />

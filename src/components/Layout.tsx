@@ -52,8 +52,8 @@ type RegionProps = HTMLAttributes<HTMLElement>;
 export const AppShell = ({ className, ...props }: BoxProps) => (
   <div {...props} className={cn('air-shell', className)} />
 );
-export const Sidebar = ({ className, ...props }: RegionProps) => (
-  <aside {...props} className={cn('air-sidebar', className)} />
+export const Sidebar = ({ className, size, ...props }: RegionProps & { size?: 'sm' | 'md' }) => (
+  <aside {...props} className={cn('air-sidebar', size === 'sm' && 'air-sidebar--sm', className)} />
 );
 export const SidebarHeader = ({ className, ...props }: RegionProps) => (
   <header {...props} className={cn('air-sidebar-header', className)} />
@@ -96,7 +96,7 @@ export const NavItem = ({
   >
     {icon}
     {children}
-    {badge != null && <span>{badge}</span>}
+    {badge != null && <span className="air-nav-item__badge">{badge}</span>}
   </button>
 );
 export const Main = ({ className, ...props }: RegionProps) => (

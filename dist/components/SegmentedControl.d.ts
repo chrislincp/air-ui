@@ -26,9 +26,11 @@ export interface TabItem<T extends string> {
 export interface TabsProps<T extends string> {
     value: T;
     items: readonly TabItem<T>[];
+    size?: 'sm' | 'md';
+    variant?: 'line' | 'segmented';
     ariaLabel?: string;
     onChange: (value: T) => void;
     onClose?: (value: T) => void;
     className?: string;
 }
-export declare function Tabs<T extends string>({ value, items, onChange, onClose, className, ariaLabel, }: TabsProps<T>): import("react").JSX.Element;
+export declare function Tabs<T extends string>({ value, items, onChange, onClose, size, variant, className, ariaLabel, }: TabsProps<T>): import("react").JSX.Element;

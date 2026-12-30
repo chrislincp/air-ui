@@ -218,3 +218,127 @@ test('全局紧凑模式覆盖弹窗，关闭按钮保持正方形', async ({ pa
   await close.click();
   await expect(preview).toBeHidden();
 });
+
+test('弹窗自身聚焦时隐藏轮廓，Tab 进入按钮后保留焦点提示', async ({ page }) => {
+  await page.goto('/#/components/dialog/basic');
+  const trigger = page.getByRole('button', { name: '打开', exact: true }).first();
+  await trigger.press('Enter');
+  const dialog = page.getByRole('dialog', { name: '预览' });
+  await dialog.focus();
+  await expect(dialog).toBeFocused();
+  await expect(dialog).toHaveCSS('outline-style', 'none');
+  await page.keyboard.press('Tab');
+  const close = dialog.getByRole('button', { name: '关闭' });
+  await expect(close).toBeFocused();
+  await expect(close).not.toHaveCSS('box-shadow', 'none');
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+});
+
+test('小号分段页签保留方向键与焦点，数量角标不继承导航字号', async ({ page }) => {
+  await page.goto('/#/components/tabs');
+  const tabs = page.getByRole('tablist', { name: '展示方式' });
+  await tabs.getByRole('tab', { name: '列表' }).press('ArrowRight');
+  const grid = tabs.getByRole('tab', { name: '网格' });
+  await expect(grid).toBeFocused();
+  await expect(grid).toHaveAttribute('aria-selected', 'true');
+  await expect(grid).toHaveCSS('font-size', '12.5px');
+  await expect(tabs.locator('.air-indicator')).toHaveCSS('height', await grid.evaluate((el: HTMLElement) => el.offsetHeight + 'px'));
+  await page.goto('/#/components/sidebar');
+  const nav = page.getByRole('navigation', { name: '邮箱' });
+  await expect(nav.locator('.air-nav-item').first()).toHaveCSS('font-size', '13px');
+  await expect(nav.locator('.air-nav-item__badge')).toHaveCSS('font-size', '11px');
+});
+
+test('小号复选框保留整行点击和键盘焦点', async ({ page }) => {
+  await page.goto('/#/components/checkbox');
+  const all = page.getByRole('checkbox', { name: '全选' }).first();
+  await all.focus();
+  await page.keyboard.press('Tab');
+  const box = page.locator('.air-checkbox:has(input:focus-visible)');
+  await expect(box).toHaveCSS('width', '15px');
+  await expect(box).toHaveCSS('outline-style', 'solid');
+  await box.locator('..').getByText('图片').click();
+  await expect(all).not.toBeChecked();
+});
+
+test('排序显示真实插入边，松手后清除指示并保留按钮操作', async ({ page }) => {
+  await page.goto('/#/components/reorder-list');
+  const list = page.getByRole('list', { name: '栏目' });
+  const rows = list.getByRole('listitem');
+  await list.scrollIntoViewIfNeeded();
+  const first = rows.first();
+  await expect(first.getByRole('button', { name: '移除第1项' })).toHaveCSS('width', '24px');
+  const grip = first.locator('.air-grip');
+  await grip.hover();
+  const target = (await rows.last().locator('.air-grip').boundingBox())!;
+  await page.mouse.down();
+  await page.mouse.move(target.x + 6, target.y + 9, { steps: 15 });
+  await page.mouse.move(target.x + 7, target.y + 10);
+  await expect(rows.last()).toHaveAttribute('data-drop', 'after');
+  await page.mouse.up();
+  await expect(rows.last()).toContainText('概览');
+  await expect(list.locator('[data-drop]')).toHaveCount(0);
+  await rows.last().getByRole('button', { name: '上移第3项' }).click();
+  await expect(rows.nth(1)).toContainText('概览');
+});
+
+test('单选与复选共用主题色，保留方向键和系统强制颜色', async ({ page }) => {
+  await page.goto('/#/components/radio');
+  const group = page.getByRole('radiogroup', { name: '城市' });
+  const first = group.getByRole('radio', { name: '杭州' });
+  const next = group.getByRole('radio', { name: '上海' });
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.getByRole('button', { name: '切换外观模式' }).click();
+    const panel = page.getByRole('dialog', { name: '外观模式' });
+    await panel.getByRole('button', { name: colorScheme === 'dark' ? '深色' : '浅色' }).click();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', colorScheme);
+    await expect(first).toBeChecked();
+    await expect(first).toHaveCSS('appearance', 'none');
+    const accent = colorScheme === 'dark' ? 'rgb(10, 132, 255)' : 'rgb(0, 113, 227)';
+    await expect(first).toHaveCSS('background-color', accent);
+    await expect(first).toHaveCSS('border-top-color', accent);
+    await page.goto('/#/components/checkbox');
+    await expect(page.locator('.air-checkbox:has(input:checked)').first()).toHaveCSS('background-color', accent);
+    await page.goto('/#/components/radio');
+  }
+  await first.press('ArrowRight');
+  await expect(next).toBeChecked();
+  await expect(next).toBeFocused();
+  await expect(next).toHaveCSS('outline-style', 'solid');
+  await expect(first).not.toBeChecked();
+  await page.emulateMedia({ forcedColors: 'active' });
+  await expect(next).toHaveCSS('appearance', 'auto');
+});
+
+test('隐藏排序箭头后可以拖拽、键盘排序和移除', async ({ page }) => {
+  await page.goto('/#/components/reorder-list');
+  const list = page.getByRole('list', { name: '导航顺序' });
+  const rows = list.getByRole('listitem');
+  const grips = list.locator('.air-grip');
+  await expect(grips).toHaveCount(3);
+  await expect(grips.first().locator('svg')).toHaveCSS('pointer-events', 'none');
+  await expect(list.getByRole('button', { name: /^[上下]移第/ })).toHaveCount(0);
+  await list.scrollIntoViewIfNeeded();
+  await grips.first().hover();
+  const target = (await grips.last().boundingBox())!;
+  await page.mouse.down();
+  await page.mouse.move(target.x + 6, target.y + 9, { steps: 15 });
+  await page.mouse.move(target.x + 7, target.y + 10);
+  await expect(rows.last()).toHaveAttribute('data-drop', 'after');
+  await page.mouse.up();
+  await expect(rows.last()).toContainText('首页');
+  await grips.last().press('ArrowUp');
+  await expect(rows.nth(1)).toContainText('首页');
+  await expect(grips.nth(1)).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(grips.last()).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(rows.last()).toContainText('首页');
+  await list.getByRole('button', { name: '移除第3项' }).click();
+  await list.getByRole('button', { name: '移除第2项' }).click();
+  await expect(grips).toHaveCount(1);
+  await expect(grips.first()).toHaveAttribute('draggable', 'false');
+  await expect(grips.first()).not.toHaveAttribute('tabindex', '0');
+});

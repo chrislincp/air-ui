@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import { exitItem } from '../utils/motion';
 import {
   useCallback,
@@ -9,7 +10,6 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react';
-import { Check, ChevronDown, X } from 'lucide-react';
 import { DropdownPopup } from './DropdownPopup';
 import { cn } from '../utils/cn';
 import { Spinner } from './Spinner';
@@ -17,6 +17,7 @@ import { Spinner } from './Spinner';
 export interface SelectOption<Value extends string | number = string> {
   value: Value;
   label: string;
+  icon?: ReactNode;
   hint?: string;
   keywords?: readonly string[];
   disabled?: boolean;
@@ -279,12 +280,13 @@ export function Select<Value extends string | number = string>({
       onKeyDown={handleTriggerKey}
     >
       <span className={selectedOption ? undefined : 'air-select-trigger__placeholder'}>
+        {selectedOption?.icon && <span className="air-select-icon">{selectedOption.icon}</span>}
         {selectedOption ? selectedOption.label : placeholder}
       </span>
       {loading ? (
         <Spinner size={14} label="" />
       ) : (
-        <ChevronDown size={15} className="air-select-trigger__caret" />
+        <Icon name="ChevronDown" size={15} className="air-select-trigger__caret" />
       )}
     </button>
   );
@@ -304,7 +306,7 @@ export function Select<Value extends string | number = string>({
                 onClear();
               }}
             >
-              <X size={14} />
+              <Icon name="X" size={14} />
             </button>
           )}
         </div>
@@ -369,7 +371,8 @@ export function Select<Value extends string | number = string>({
                   }}
                 >
                   <span className="air-dropdown__option-main">
-                    {isSelected && <Check size={14} style={{ flex: 'none' }} />}
+                    {isSelected && <Icon name="Check" size={14} />}
+                    {opt.icon}
                     <span className="air-dropdown__option-label">{opt.label}</span>
                   </span>
                   {opt.hint && <span className="air-dropdown__option-hint">{opt.hint}</span>}
@@ -404,6 +407,7 @@ export interface MultiSelectProps<
   removable?: boolean;
   clearable?: boolean;
   selectedFirst?: boolean;
+  hintPosition?: 'end' | 'below';
   renderTag?: (value: Value, option?: SelectOption<Value>) => ReactNode;
 }
 
@@ -428,6 +432,7 @@ export function MultiSelect<Value extends string | number = string>({
   max,
   maxVisible,
   selectedFirst,
+  hintPosition,
   renderTag,
   disabled = false,
   className,
@@ -548,7 +553,7 @@ export function MultiSelect<Value extends string | number = string>({
                         toggle(val);
                       }}
                     >
-                      <X size={12} />
+                      <Icon name="X" size={12} />
                     </button>
                   )}
                 </span>
@@ -571,13 +576,13 @@ export function MultiSelect<Value extends string | number = string>({
               onChange(values.filter((val) => optionMap.get(val)?.disabled));
             }}
           >
-            <X size={14} />
+            <Icon name="X" size={14} />
           </button>
         )}
         {loading ? (
           <Spinner size={14} label="" />
         ) : (
-          <ChevronDown size={15} className="air-select-trigger__caret" />
+          <Icon name="ChevronDown" size={15} className="air-select-trigger__caret" />
         )}
       </div>
 
@@ -630,6 +635,7 @@ export function MultiSelect<Value extends string | number = string>({
                   data-active={idx === active ? 'true' : undefined}
                   className={cn(
                     'air-dropdown__option',
+                    hintPosition === 'below' && 'air-dropdown__option--stacked',
                     isSelected && 'air-dropdown__option--selected',
                   )}
                   onMouseEnter={() => !isDisabled && setActive(idx)}
@@ -643,7 +649,8 @@ export function MultiSelect<Value extends string | number = string>({
                   }}
                 >
                   <span className="air-dropdown__option-main">
-                    {isSelected && <Check size={14} style={{ flex: 'none' }} />}
+                    {isSelected && <Icon name="Check" size={14} />}
+                    {opt.icon}
                     <span className="air-dropdown__option-label">{opt.label}</span>
                   </span>
                   {opt.hint && <span className="air-dropdown__option-hint">{opt.hint}</span>}

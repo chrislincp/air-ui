@@ -4,6 +4,7 @@ export interface SwitchProps extends Omit<ComponentPropsWithRef<'input'>, 'type'
     label?: ReactNode;
 }
 export interface CheckboxProps extends SwitchProps {
+    size?: 'sm' | 'md';
     indeterminate?: boolean;
 }
 export declare function Switch(props: SwitchProps): import("react").JSX.Element;

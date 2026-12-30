@@ -7,7 +7,7 @@ export default function Example() {
   const [b, setB] = useState(false);
   return (
     <Stack>
-      <Checkbox
+      <Checkbox size="sm"
         label="全选"
         indeterminate={a !== b}
         checked={a && b}
@@ -16,8 +16,8 @@ export default function Example() {
           setB(v);
         }}
       />
-      <Checkbox label="图片" checked={a} onChange={setA} />
-      <Checkbox label="文字" checked={b} onChange={setB} />
+      <Checkbox size="sm" label="图片" checked={a} onChange={setA} />
+      <Checkbox size="sm" label="文字" checked={b} onChange={setB} />
     </Stack>
   );
 }

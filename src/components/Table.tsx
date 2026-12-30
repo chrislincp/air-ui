@@ -1,5 +1,5 @@
+import { Icon } from './Icon';
 import { useState, type Key, type ReactNode, type TableHTMLAttributes } from 'react';
-import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
 import { Checkbox } from './Switch';
 import { cn } from '../utils/cn';
 import { Spinner } from './Spinner';
@@ -121,8 +121,8 @@ function DataTable<T>({
             )}
             {columns.map((column) => {
               const direction = order?.key === column.key ? order.direction : undefined;
-              const Icon =
-                direction === 'asc' ? ArrowUp : direction === 'desc' ? ArrowDown : ArrowUpDown;
+              const sortIcon =
+                direction === 'asc' ? 'ArrowUp' : direction === 'desc' ? 'ArrowDown' : 'ArrowUpDown';
               return (
                 <th
                   scope="col"
@@ -143,7 +143,7 @@ function DataTable<T>({
                       onClick={() => changeSort(column.key)}
                     >
                       {column.title}
-                      <Icon size={14} aria-hidden="true" />
+                      <Icon name={sortIcon} size={14} />
                     </button>
                   ) : (
                     column.title

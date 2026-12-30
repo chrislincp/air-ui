@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState } from 'react';
-import { Expand, PanelLeft, PanelRight } from 'lucide-react';
 import {
+  Icon,
   Accordion,
   Button,
   Checkbox,
@@ -117,7 +117,7 @@ function Gallery() {
             }}
           >
             <Image src={src} alt={scenes[i][0]} />
-            <Expand size={16} />
+            <Icon name="Expand" size={16} />
           </button>
         ))}
       </div>
@@ -126,11 +126,11 @@ function Gallery() {
           打开弹窗
         </Button>
         <Button onClick={() => setPanel('left')}>
-          <PanelLeft size={15} />
+          <Icon name="PanelLeft" size={15} />
           左侧抽屉
         </Button>
         <Button onClick={() => setPanel('right')}>
-          <PanelRight size={15} />
+          <Icon name="PanelRight" size={15} />
           右侧抽屉
         </Button>
       </Space>

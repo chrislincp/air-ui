@@ -1,5 +1,5 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
-export type ButtonVariant = 'primary' | 'secondary' | 'subtle' | 'ghost' | 'danger' | 'danger-soft';
+export type ButtonVariant = 'primary' | 'secondary' | 'subtle' | 'ghost' | 'danger' | 'danger-soft' | 'danger-ghost';
 export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 interface ButtonStyleProps {
     variant?: ButtonVariant;

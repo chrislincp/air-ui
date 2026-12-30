@@ -1,6 +1,6 @@
+import { Icon } from './Icon';
 import { useIndicator } from '../utils/motion';
 import { useId, useRef, type ReactNode } from 'react';
-import { X } from 'lucide-react';
 import { cn } from '../utils/cn';
 
 export interface SegmentOption<T extends string | number> {
@@ -68,6 +68,8 @@ export interface TabItem<T extends string> {
 export interface TabsProps<T extends string> {
   value: T;
   items: readonly TabItem<T>[];
+  size?: 'sm' | 'md';
+  variant?: 'line' | 'segmented';
   ariaLabel?: string;
   onChange: (value: T) => void;
   onClose?: (value: T) => void;
@@ -79,12 +81,15 @@ export function Tabs<T extends string>({
   items,
   onChange,
   onClose,
+  size,
+  variant,
   className,
   ariaLabel,
 }: TabsProps<T>) {
   const id = useId();
   const list = useRef<HTMLDivElement>(null);
-  const marker = useIndicator('.air-tabs__item--active', true);
+  const segmented = variant === 'segmented';
+  const marker = useIndicator('.air-tabs__item--active', !segmented);
   const enabled = items.filter((item) => !item.disabled);
   const selected = enabled.find((item) => item.value === value) ?? enabled[0];
   const hasPanel = items.some((item) => item.content !== undefined);
@@ -103,7 +108,12 @@ export function Tabs<T extends string>({
   }
   return (
     <>
-      <div ref={list} role="tablist" aria-label={ariaLabel} className={cn('air-tabs', className)}>
+      <div
+        ref={list}
+        role="tablist"
+        aria-label={ariaLabel}
+        className={cn('air-tabs', size === 'sm' && 'air-tabs--sm', segmented && 'air-tabs--segmented', className)}
+      >
         <span className="air-indicator" ref={marker} aria-hidden="true" />
         {items.map((item, index) => {
           const active = item === selected;
@@ -152,7 +162,7 @@ export function Tabs<T extends string>({
                   aria-label={'关闭' + (typeof item.label === 'string' ? item.label : item.value)}
                   onClick={() => close(item)}
                 >
-                  <X size={13} />
+                  <Icon name="X" size={13} />
                 </button>
               )}
             </div>

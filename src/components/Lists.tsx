@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import { useListMotion } from '../utils/motion';
 import {
   useEffect,
@@ -9,7 +10,6 @@ import {
   type ReactNode,
   type RefObject,
 } from 'react';
-import { ArrowDown, ArrowUp, GripVertical, X } from 'lucide-react';
 import { Button, IconButton } from './Button';
 
 export interface ReorderListProps<T> {
@@ -18,6 +18,8 @@ export interface ReorderListProps<T> {
   renderItem: (item: T, index: number) => ReactNode;
   onChange: (items: T[]) => void;
   removable?: boolean;
+  showMoveButtons?: boolean;
+  size?: 'sm' | 'md';
   disabled?: boolean;
   label: string;
 }
@@ -29,9 +31,20 @@ export function ReorderList<T>({
   label,
   disabled,
   removable,
+  showMoveButtons = true,
+  size,
 }: ReorderListProps<T>) {
   const list = useListMotion<HTMLOListElement>();
   const [drag, setDrag] = useState<number>();
+  const [over, setOver] = useState<number>();
+  const canMove = !disabled && items.length > 1;
+  const keyboardGrip = !showMoveButtons && canMove;
+  const compact = size === 'sm';
+  const actionSize = compact ? 'xs' : 'sm';
+  function endDrag() {
+    setOver(undefined);
+    setDrag(undefined);
+  }
   function move(from: number, to: number) {
     if (disabled || from === to || to < 0 || to >= items.length) return;
     const next = [...items];
@@ -39,58 +52,77 @@ export function ReorderList<T>({
     onChange(next);
   }
   return (
-    <ol ref={list} className="air-reorder" aria-label={label}>
+    <ol ref={list} className={compact ? 'air-reorder air-reorder--sm' : 'air-reorder'} aria-label={label}>
       {items.map((item, i) => (
         <li
           key={itemKey(item)}
           data-drag={drag === i}
+          data-drop={drag !== undefined && over === i && drag !== i ? (drag < i ? 'after' : 'before') : undefined}
           onDragOver={(e) => {
-            if (drag !== undefined) e.preventDefault();
+            if (drag === undefined || disabled) return;
+            e.preventDefault();
+            setOver(i);
+          }}
+          onDragLeave={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null) && over === i) setOver(undefined);
           }}
           onDrop={(e) => {
             if (drag === undefined) return;
             e.preventDefault();
             move(drag, i);
-            setDrag(undefined);
+            endDrag();
           }}
         >
           <span
-            draggable={!disabled && items.length > 1}
+            draggable={canMove}
             className="air-grip"
-            aria-hidden="true"
+            aria-hidden={!keyboardGrip}
+            role={keyboardGrip ? 'group' : undefined}
+            tabIndex={keyboardGrip ? 0 : undefined}
+            aria-label={keyboardGrip ? `第${i + 1}项，按上下方向键排序` : undefined}
+            onKeyDown={(e) => {
+              if (!keyboardGrip || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+              e.preventDefault();
+              move(i, i + (e.key === 'ArrowUp' ? -1 : 1));
+            }}
             onDragStart={(e) => {
               e.dataTransfer.setData('text/plain', String(i));
               setDrag(i);
             }}
-            onDragEnd={() => setDrag(undefined)}
+            onDragEnd={endDrag}
           >
-            <GripVertical size={15} />
+            <Icon name="GripVertical" size={15} />
           </span>
           <div>{renderItem(item, i)}</div>
-          <IconButton
-            size="sm"
-            label={'上移第' + (i + 1) + '项'}
-            disabled={disabled || !i}
-            onClick={() => move(i, i - 1)}
-          >
-            <ArrowUp size={14} />
-          </IconButton>
-          <IconButton
-            size="sm"
-            label={'下移第' + (i + 1) + '项'}
-            disabled={disabled || i === items.length - 1}
-            onClick={() => move(i, i + 1)}
-          >
-            <ArrowDown size={14} />
-          </IconButton>
+          {showMoveButtons && (
+            <>
+              <IconButton
+                size={actionSize}
+                label={'上移第' + (i + 1) + '项'}
+                disabled={disabled || !i}
+                onClick={() => move(i, i - 1)}
+              >
+                <Icon name="ArrowUp" size={14} />
+              </IconButton>
+              <IconButton
+                size={actionSize}
+                label={'下移第' + (i + 1) + '项'}
+                disabled={disabled || i === items.length - 1}
+                onClick={() => move(i, i + 1)}
+              >
+                <Icon name="ArrowDown" size={14} />
+              </IconButton>
+            </>
+          )}
           {removable && (
             <IconButton
-              size="sm"
+              size={actionSize}
+              variant={compact ? 'danger-ghost' : 'ghost'}
               label={'移除第' + (i + 1) + '项'}
               disabled={disabled}
               onClick={() => onChange(items.filter((_, idx) => idx !== i))}
             >
-              <X size={14} />
+              <Icon name="X" size={14} />
             </IconButton>
           )}
         </li>

@@ -1,71 +1,226 @@
-import { jsx as t, jsxs as y, Fragment as ne } from "react/jsx-runtime";
-import { useState as A, useEffect as V, useCallback as ie, useRef as T, useImperativeHandle as we, useLayoutEffect as F, useId as re, useMemo as oe, useContext as Te, createContext as Ie, Fragment as Ge } from "react";
-import { X as te, EyeOff as Qe, Eye as Xe, Check as be, ChevronDown as Ne, Search as Le, AlertCircle as Pe, AlertTriangle as $e, CheckCircle2 as Ke, Info as Fe, Sun as Ye, Moon as Je, Monitor as Ze, ArrowUp as He, ArrowDown as qe, ArrowUpDown as et, Copy as tt, ChevronLeft as nt, ChevronRight as rt, GripVertical as it } from "lucide-react";
-import { createPortal as Be } from "react-dom";
+import { jsx as t, jsxs as k, Fragment as Y } from "react/jsx-runtime";
+import { createLucideIcon as $e, Rocket as Be, Zap as Re, Sparkles as qe, MoonStar as Ge, Moon as Xe, Sun as Ve, Palette as We, VolumeX as je, Volume2 as Qe, Pause as Ye, Play as Ze, Music as Je, Video as et, Camera as tt, ImagePlus as nt, Image as rt, Newspaper as at, BookOpen as it, Bookmark as ot, Tag as st, MapPin as lt, Phone as ct, AtSign as dt, Mail as ut, MessageSquare as ft, Users as ht, User as mt, QrCode as vt, Laptop as bt, Tablet as gt, Smartphone as pt, Monitor as yt, Boxes as wt, Layers as kt, Trophy as Nt, Gamepad2 as _t, Swords as Ct, Wrench as Dt, Puzzle as xt, Compass as St, Globe as At, Terminal as Et, Code2 as Mt, GitPullRequest as zt, GitBranch as Lt, Archive as Tt, Package as Pt, FileCode as It, FileArchive as Ft, FileText as Ht, File as Ut, FolderGit2 as Kt, FolderKanban as Ot, FolderOpen as $t, Folder as Bt, Database as Rt, Server as qt, HardDrive as Gt, HardDriveDownload as Xt, CloudUpload as Vt, CloudDownload as Wt, Cloud as jt, Upload as Qt, Download as Yt, LoaderCircle as Zt, ShieldCheck as Jt, KeyRound as en, LockOpen as tn, Lock as nn, Calendar as rn, History as an, Clock as on, Bell as sn, CircleHelp as ln, CircleX as cn, CheckCircle2 as dn, AlertTriangle as un, AlertCircle as fn, Info as hn, Send as mn, LogOut as vn, LogIn as bn, RefreshCw as gn, RotateCcw as pn, EyeOff as yn, Eye as wn, ExternalLink as kn, Link2 as Nn, Share2 as _n, Heart as Cn, Star as Dn, Pin as xn, Save as Sn, Clipboard as An, Copy as En, Trash2 as Mn, Pencil as zn, Settings as Ln, SlidersHorizontal as Tn, Filter as Pn, Search as In, Check as Fn, X as Hn, Minus as Un, Plus as Kn, Ellipsis as On, List as $n, LayoutGrid as Bn, House as Rn, Minimize as qn, Expand as Gn, PanelRight as Xn, PanelLeft as Vn, Menu as Wn, GripVertical as jn, ChevronsUpDown as Qn, ChevronDown as Yn, ChevronUp as Zn, ChevronRight as Jn, ChevronLeft as er, ArrowUpRight as tr, ArrowUpDown as nr, ArrowRight as rr, ArrowLeft as ar, ArrowDown as ir, ArrowUp as or } from "lucide-react";
+import { useState as z, useEffect as q, useCallback as ne, useRef as T, useImperativeHandle as ke, useLayoutEffect as $, useId as ee, useMemo as de, useContext as Le, createContext as Te, Fragment as sr } from "react";
+import { createPortal as Pe } from "react-dom";
 function E(...e) {
   return e.filter(Boolean).join(" ");
 }
-function Se() {
+function Ae() {
   return typeof window > "u" || !window.matchMedia ? "light" : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
-function ze(e, n, i) {
-  if (typeof window > "u") return i;
+function Ee(e, n, a) {
+  if (typeof window > "u") return a;
   try {
     const r = window.localStorage.getItem(e);
     if (r && n.includes(r)) return r;
   } catch {
   }
-  return i;
+  return a;
 }
-const at = ["light", "dark", "system"], st = ["blue", "indigo", "emerald", "amber", "rose"];
-function Ct(e = {}) {
-  var N;
+const lr = ["light", "dark", "system"], cr = ["blue", "indigo", "emerald", "amber", "rose"];
+function zr(e = {}) {
+  var D;
   const {
     storageKey: n = "air_ui_theme",
-    accentStorageKey: i = "air_ui_accent",
+    accentStorageKey: a = "air_ui_accent",
     defaultMode: r = "system",
-    defaultAccent: s = "blue"
-  } = e, [c, l] = A(
-    () => ze(n, at, r)
-  ), [a, f] = A(
-    () => ze(i, st, s)
-  ), [o, h] = A(Se), u = c === "system" ? o : c;
-  V(() => {
+    defaultAccent: i = "blue"
+  } = e, [c, s] = z(
+    () => Ee(n, lr, r)
+  ), [o, u] = z(
+    () => Ee(a, cr, i)
+  ), [l, m] = z(Ae), d = c === "system" ? l : c;
+  q(() => {
     if (typeof window > "u" || !window.matchMedia) return;
-    const g = window.matchMedia("(prefers-color-scheme: dark)"), m = (w) => h(w.matches ? "dark" : "light");
-    return h(g.matches ? "dark" : "light"), g.addEventListener("change", m), () => g.removeEventListener("change", m);
+    const h = window.matchMedia("(prefers-color-scheme: dark)"), v = (p) => m(p.matches ? "dark" : "light");
+    return m(h.matches ? "dark" : "light"), h.addEventListener("change", v), () => h.removeEventListener("change", v);
   }, []);
-  const d = (N = e.themeColor) == null ? void 0 : N[u];
-  V(() => {
-    const g = document.documentElement;
-    g.setAttribute("data-theme", u), g.style.colorScheme = u;
-    const m = document.querySelector('meta[name="theme-color"]');
-    m && d && (m.content = d);
+  const f = (D = e.themeColor) == null ? void 0 : D[d];
+  q(() => {
+    const h = document.documentElement;
+    h.setAttribute("data-theme", d), h.style.colorScheme = d;
+    const v = document.querySelector('meta[name="theme-color"]');
+    v && f && (v.content = f);
     try {
       window.localStorage.setItem(n, c);
     } catch {
     }
-  }, [c, u, n, d]), V(() => {
-    const g = document.documentElement;
-    a === "blue" ? g.removeAttribute("data-accent") : g.setAttribute("data-accent", a);
+  }, [c, d, n, f]), q(() => {
+    const h = document.documentElement;
+    o === "blue" ? h.removeAttribute("data-accent") : h.setAttribute("data-accent", o);
     try {
-      window.localStorage.setItem(i, a);
+      window.localStorage.setItem(a, o);
     } catch {
     }
-  }, [a, i]);
-  const b = ie((g) => l(g), []), v = ie((g) => f(g), []), D = ie(() => {
-    l((g) => (g === "system" ? Se() : g) === "dark" ? "light" : "dark");
+  }, [o, a]);
+  const b = ne((h) => s(h), []), w = ne((h) => u(h), []), x = ne(() => {
+    s((h) => (h === "system" ? Ae() : h) === "dark" ? "light" : "dark");
   }, []);
   return {
     mode: c,
-    resolvedTheme: u,
-    accent: a,
+    resolvedTheme: d,
+    accent: o,
     setMode: b,
-    setAccent: v,
-    toggleTheme: D
+    setAccent: w,
+    toggleTheme: x
   };
 }
-const ce = ({ label: e = "加载中", size: n = 16 }) => /* @__PURE__ */ t(
+/*! Github icon from lucide-react 0.511.0 (ISC), see LICENSE. */
+const dr = $e("github", [
+  ["path", { d: "M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4", key: "body" }],
+  ["path", { d: "M9 18c-4.51 2-5-2-7-2", key: "tail" }]
+]);
+const ge = {
+  ArrowUp: [or, "上移", "导航"],
+  ArrowDown: [ir, "下移", "导航"],
+  ArrowLeft: [ar, "向左", "导航"],
+  ArrowRight: [rr, "向右", "导航"],
+  ArrowUpDown: [nr, "上下排序", "导航"],
+  ArrowUpRight: [tr, "打开链接", "导航"],
+  ChevronLeft: [er, "上一页", "导航"],
+  ChevronRight: [Jn, "下一页", "导航"],
+  ChevronUp: [Zn, "收起", "导航"],
+  ChevronDown: [Yn, "展开", "导航"],
+  ChevronsUpDown: [Qn, "切换排序", "导航"],
+  GripVertical: [jn, "拖拽排序", "导航"],
+  Menu: [Wn, "菜单", "导航"],
+  PanelLeft: [Vn, "左侧栏", "导航"],
+  PanelRight: [Xn, "右侧栏", "导航"],
+  Expand: [Gn, "展开全屏", "导航"],
+  Minimize: [qn, "最小化", "导航"],
+  House: [Rn, "首页", "导航"],
+  LayoutGrid: [Bn, "网格", "导航"],
+  List: [$n, "列表", "导航"],
+  Ellipsis: [On, "更多", "导航"],
+  Plus: [Kn, "添加", "操作", "新增"],
+  Minus: [Un, "减少", "操作"],
+  X: [Hn, "关闭", "操作", "取消"],
+  Check: [Fn, "确认", "操作", "勾选"],
+  Search: [In, "搜索", "操作"],
+  Filter: [Pn, "筛选", "操作"],
+  SlidersHorizontal: [Tn, "调节", "操作"],
+  Settings: [Ln, "设置", "操作"],
+  Pencil: [zn, "编辑", "操作", "修改"],
+  Trash2: [Mn, "删除", "操作"],
+  Copy: [En, "复制", "操作"],
+  Clipboard: [An, "剪贴板", "操作"],
+  Save: [Sn, "保存", "操作"],
+  Pin: [xn, "置顶", "操作"],
+  Star: [Dn, "收藏", "操作"],
+  Heart: [Cn, "喜欢", "操作"],
+  Share2: [_n, "分享", "操作"],
+  Link2: [Nn, "链接", "操作"],
+  ExternalLink: [kn, "外部链接", "操作"],
+  Eye: [wn, "查看", "操作", "显示"],
+  EyeOff: [yn, "隐藏", "操作"],
+  RotateCcw: [pn, "重置", "操作", "撤销"],
+  RefreshCw: [gn, "刷新", "操作", "同步"],
+  LogIn: [bn, "登录", "操作"],
+  LogOut: [vn, "退出登录", "操作"],
+  Send: [mn, "发送", "操作"],
+  Info: [hn, "信息提示", "状态"],
+  AlertCircle: [fn, "错误提示", "状态"],
+  AlertTriangle: [un, "警告", "状态", "提醒"],
+  CheckCircle2: [dn, "成功", "状态", "完成"],
+  CircleX: [cn, "失败", "状态"],
+  CircleHelp: [ln, "帮助", "状态"],
+  Bell: [sn, "通知", "状态"],
+  Clock: [on, "时间", "状态"],
+  History: [an, "历史记录", "状态"],
+  Calendar: [rn, "日期", "状态", "日历"],
+  Lock: [nn, "锁定", "状态"],
+  LockOpen: [tn, "解锁", "状态"],
+  KeyRound: [en, "密钥", "状态"],
+  ShieldCheck: [Jt, "安全验证", "状态"],
+  LoaderCircle: [Zt, "加载中", "状态"],
+  Download: [Yt, "下载", "文件"],
+  Upload: [Qt, "上传", "文件"],
+  Cloud: [jt, "云盘", "文件", "网盘 夸克 百度 Quark Baidu"],
+  CloudDownload: [Wt, "网盘下载", "文件"],
+  CloudUpload: [Vt, "网盘上传", "文件"],
+  HardDriveDownload: [Xt, "直链下载", "文件", "本地"],
+  HardDrive: [Gt, "硬盘", "文件"],
+  Server: [qt, "服务器", "文件"],
+  Database: [Rt, "数据库", "文件"],
+  Folder: [Bt, "文件夹", "文件"],
+  FolderOpen: [$t, "打开目录", "文件"],
+  FolderKanban: [Ot, "项目管理", "文件"],
+  FolderGit2: [Kt, "代码仓库", "文件"],
+  File: [Ut, "文件", "文件"],
+  FileText: [Ht, "文档", "文件"],
+  FileArchive: [Ft, "压缩包", "文件"],
+  FileCode: [It, "代码文件", "文件"],
+  Package: [Pt, "软件包", "文件"],
+  Archive: [Tt, "归档", "文件"],
+  Github: [dr, "GitHub", "平台", "代码托管"],
+  GitBranch: [Lt, "分支", "平台"],
+  GitPullRequest: [zt, "合并请求", "平台"],
+  Code2: [Mt, "代码", "平台"],
+  Terminal: [Et, "终端", "平台", "命令"],
+  Globe: [At, "网站", "平台", "全球"],
+  Compass: [St, "浏览器", "平台"],
+  Puzzle: [xt, "模组", "平台", "插件 Nexus Mods"],
+  Wrench: [Dt, "工具", "平台", "扳手"],
+  Swords: [Ct, "武器", "平台", "装备"],
+  Gamepad2: [_t, "游戏手柄", "平台"],
+  Trophy: [Nt, "奖杯成就", "平台"],
+  Layers: [kt, "分类图层", "平台"],
+  Boxes: [wt, "组件", "平台"],
+  Monitor: [yt, "电脑桌面", "平台"],
+  Smartphone: [pt, "手机", "平台"],
+  Tablet: [gt, "平板", "平台"],
+  Laptop: [bt, "笔记本电脑", "平台"],
+  QrCode: [vt, "二维码", "平台"],
+  User: [mt, "用户", "内容", "个人"],
+  Users: [ht, "群组", "内容", "团队"],
+  MessageSquare: [ft, "消息", "内容", "聊天 反馈"],
+  Mail: [ut, "邮箱", "内容"],
+  AtSign: [dt, "提及联系", "内容"],
+  Phone: [ct, "电话", "内容"],
+  MapPin: [lt, "位置", "内容"],
+  Tag: [st, "标签", "内容"],
+  Bookmark: [ot, "书签", "内容"],
+  BookOpen: [it, "阅读文档", "内容"],
+  Newspaper: [at, "新闻公告", "内容"],
+  Image: [rt, "图片", "内容"],
+  ImagePlus: [nt, "添加图片", "内容"],
+  Camera: [tt, "相机截图", "内容"],
+  Video: [et, "视频", "内容"],
+  Music: [Je, "音乐", "内容"],
+  Play: [Ze, "播放", "内容"],
+  Pause: [Ye, "暂停", "内容"],
+  Volume2: [Qe, "音量", "内容"],
+  VolumeX: [je, "静音", "内容"],
+  Palette: [We, "主题", "内容", "配色"],
+  Sun: [Ve, "浅色", "内容"],
+  Moon: [Xe, "深色", "内容"],
+  MoonStar: [Ge, "夜间", "内容"],
+  Sparkles: [qe, "新功能", "内容"],
+  Zap: [Re, "闪电", "内容", "快速"],
+  Rocket: [Be, "发版", "内容", "上线"]
+}, Lr = Object.freeze(
+  Object.keys(ge).map((e) => {
+    const [, n, a, r = ""] = ge[e];
+    return { name: e, label: n, category: a, keywords: r };
+  })
+);
+function ur(e) {
+  return typeof e == "string" && Object.prototype.hasOwnProperty.call(ge, e);
+}
+function M({ name: e, label: n, ...a }) {
+  if (!ur(e)) return null;
+  const [r] = ge[e], i = n || a["aria-label"] || a["aria-labelledby"];
+  return /* @__PURE__ */ t(
+    r,
+    {
+      role: i ? "img" : void 0,
+      "aria-hidden": i ? void 0 : !0,
+      "aria-label": n,
+      ...a
+    }
+  );
+}
+const ue = ({ label: e = "加载中", size: n = 16 }) => /* @__PURE__ */ t(
   "span",
   {
     role: e ? "status" : void 0,
@@ -75,80 +230,80 @@ const ce = ({ label: e = "加载中", size: n = 16 }) => /* @__PURE__ */ t(
     style: { width: n, height: n }
   }
 );
-function se({
+function oe({
   variant: e = "secondary",
   size: n = "md",
-  loading: i = !1,
+  loading: a = !1,
   iconOnly: r = !1,
-  leftIcon: s,
+  leftIcon: i,
   rightIcon: c,
-  disabled: l,
-  className: a,
-  children: f,
-  ...o
+  disabled: s,
+  className: o,
+  children: u,
+  ...l
 }) {
-  const h = l || i || "href" in o && o.href == null, u = E(
+  const m = s || a || "href" in l && l.href == null, d = E(
     "air-btn",
     `air-btn--${e}`,
     `air-btn--${n}`,
     r && "air-btn--icon",
-    a
-  ), d = /* @__PURE__ */ y(ne, { children: [
-    i ? /* @__PURE__ */ t(ce, { size: 14, label: "" }) : s,
-    !(r && i) && f,
-    !i && c
+    o
+  ), f = /* @__PURE__ */ k(Y, { children: [
+    a ? /* @__PURE__ */ t(ue, { size: 14, label: "" }) : i,
+    !(r && a) && u,
+    !a && c
   ] });
-  return "href" in o ? /* @__PURE__ */ t(
+  return "href" in l ? /* @__PURE__ */ t(
     "a",
     {
-      ...o,
-      className: u,
-      href: h ? void 0 : o.href,
-      role: h ? "link" : o.role,
-      "aria-disabled": h || o["aria-disabled"],
-      "aria-busy": i || o["aria-busy"],
-      tabIndex: h ? -1 : o.tabIndex,
-      onClick: h ? (b) => {
+      ...l,
+      className: d,
+      href: m ? void 0 : l.href,
+      role: m ? "link" : l.role,
+      "aria-disabled": m || l["aria-disabled"],
+      "aria-busy": a || l["aria-busy"],
+      tabIndex: m ? -1 : l.tabIndex,
+      onClick: m ? (b) => {
         b.preventDefault(), b.stopPropagation();
-      } : o.onClick,
-      children: d
+      } : l.onClick,
+      children: f
     }
   ) : /* @__PURE__ */ t(
     "button",
     {
-      ...o,
-      type: o.type ?? "button",
-      disabled: h,
-      "aria-busy": i || o["aria-busy"],
-      className: u,
-      children: d
+      ...l,
+      type: l.type ?? "button",
+      disabled: m,
+      "aria-busy": a || l["aria-busy"],
+      className: d,
+      children: f
     }
   );
 }
-function ae({ label: e, variant: n = "ghost", title: i, ...r }) {
+function ie({ label: e, variant: n = "ghost", title: a, ...r }) {
   return /* @__PURE__ */ t(
-    se,
+    oe,
     {
       ...r,
       variant: n,
       iconOnly: !0,
       "aria-label": r["aria-label"] ?? e,
-      title: i ?? e
+      title: a ?? e
     }
   );
 }
-function Et(e) {
-  return /* @__PURE__ */ t(se, { ...e, href: e.href });
+function Tr(e) {
+  return /* @__PURE__ */ t(oe, { ...e, href: e.href });
 }
-function St({
+function Pr({
   tone: e = "neutral",
   size: n = "sm",
-  dot: i = !1,
+  dot: a = !1,
   className: r,
-  children: s,
+  children: i,
   ...c
 }) {
-  return /* @__PURE__ */ y(
+  return /* @__PURE__ */ k(
     "span",
     {
       className: E(
@@ -159,130 +314,116 @@ function St({
       ),
       ...c,
       children: [
-        i && /* @__PURE__ */ t("span", { className: "air-badge__dot", "aria-hidden": "true" }),
-        s
+        a && /* @__PURE__ */ t("span", { className: "air-badge__dot", "aria-hidden": "true" }),
+        i
       ]
     }
   );
 }
-function zt({
+function Ir({
   variant: e = "default",
   title: n,
-  description: i,
+  description: a,
   extra: r,
-  footer: s,
+  footer: i,
   noPadding: c = !1,
-  className: l,
-  children: a,
-  ...f
+  className: s,
+  children: o,
+  ...u
 }) {
-  const o = e === "interactive" && !!f.onClick, h = n !== void 0 || i !== void 0 || r !== void 0;
-  return /* @__PURE__ */ y(
+  const l = e === "interactive" && !!u.onClick, m = n !== void 0 || a !== void 0 || r !== void 0;
+  return /* @__PURE__ */ k(
     "div",
     {
       className: E(
         "air-card",
         e === "recessed" && "air-card--recessed",
         e === "interactive" && "air-card--interactive",
-        l
+        s
       ),
-      ...f,
-      role: f.role ?? (o ? "button" : void 0),
-      tabIndex: f.tabIndex ?? (o ? 0 : void 0),
-      onKeyDown: (u) => {
-        var d;
-        (d = f.onKeyDown) == null || d.call(f, u), !(!o || u.defaultPrevented || u.target !== u.currentTarget) && (u.key === "Enter" || u.key === " ") && (u.preventDefault(), u.repeat || u.currentTarget.click());
+      ...u,
+      role: u.role ?? (l ? "button" : void 0),
+      tabIndex: u.tabIndex ?? (l ? 0 : void 0),
+      onKeyDown: (d) => {
+        var f;
+        (f = u.onKeyDown) == null || f.call(u, d), !(!l || d.defaultPrevented || d.target !== d.currentTarget) && (d.key === "Enter" || d.key === " ") && (d.preventDefault(), d.repeat || d.currentTarget.click());
       },
       children: [
-        h && /* @__PURE__ */ y("div", { className: "air-card__header", children: [
-          /* @__PURE__ */ y("div", { children: [
+        m && /* @__PURE__ */ k("div", { className: "air-card__header", children: [
+          /* @__PURE__ */ k("div", { children: [
             n !== void 0 && /* @__PURE__ */ t("h3", { className: "air-card__title", children: n }),
-            i !== void 0 && /* @__PURE__ */ t("p", { className: "air-card__desc", children: i })
+            a !== void 0 && /* @__PURE__ */ t("p", { className: "air-card__desc", children: a })
           ] }),
           r
         ] }),
-        /* @__PURE__ */ t("div", { className: c ? void 0 : "air-card__body", children: a }),
-        s !== void 0 && /* @__PURE__ */ t("div", { className: "air-card__footer", children: s })
+        /* @__PURE__ */ t("div", { className: c ? void 0 : "air-card__body", children: o }),
+        i !== void 0 && /* @__PURE__ */ t("div", { className: "air-card__footer", children: i })
       ]
     }
   );
 }
-function At({ label: e, value: n, hint: i, extra: r, className: s }) {
-  return /* @__PURE__ */ y("div", { className: E("air-stat", s), children: [
-    /* @__PURE__ */ y("div", { className: "air-stat__top", children: [
+function Fr({ label: e, value: n, hint: a, extra: r, className: i }) {
+  return /* @__PURE__ */ k("div", { className: E("air-stat", i), children: [
+    /* @__PURE__ */ k("div", { className: "air-stat__top", children: [
       /* @__PURE__ */ t("span", { children: e }),
       r
     ] }),
     /* @__PURE__ */ t("div", { className: "air-stat__value", children: n }),
-    i !== void 0 && /* @__PURE__ */ t("div", { className: "air-stat__hint", children: i })
+    a !== void 0 && /* @__PURE__ */ t("div", { className: "air-stat__hint", children: a })
   ] });
 }
-function Mt({ label: e, hint: n, error: i, required: r, htmlFor: s, className: c, children: l }) {
-  return /* @__PURE__ */ y("div", { className: E("air-field", c), children: [
-    e !== void 0 && /* @__PURE__ */ y("label", { className: "air-field__label", htmlFor: s, children: [
+function Hr({ label: e, hint: n, error: a, required: r, htmlFor: i, className: c, children: s }) {
+  return /* @__PURE__ */ k("div", { className: E("air-field", c), children: [
+    e !== void 0 && /* @__PURE__ */ k("label", { className: "air-field__label", htmlFor: i, children: [
       e,
       r && /* @__PURE__ */ t("span", { className: "air-field__req", children: "*" })
     ] }),
-    l,
-    i ? /* @__PURE__ */ t("span", { className: "air-field__error", role: "alert", children: i }) : n && /* @__PURE__ */ t("span", { className: "air-field__hint", children: n })
+    s,
+    a ? /* @__PURE__ */ t("span", { className: "air-field__error", role: "alert", children: a }) : n && /* @__PURE__ */ t("span", { className: "air-field__hint", children: n })
   ] });
 }
-function _e({
+function Ne({
   ref: e,
   size: n = "md",
-  invalid: i = !1,
+  invalid: a = !1,
   onClear: r,
-  showPasswordToggle: s,
+  showPasswordToggle: i,
   type: c,
-  leftSlot: l,
-  rightSlot: a,
-  disabled: f,
-  className: o,
-  containerClassName: h,
-  ...u
+  leftSlot: s,
+  rightSlot: o,
+  disabled: u,
+  className: l,
+  containerClassName: m,
+  ...d
 }) {
-  const d = T(null);
-  we(e, () => d.current, []);
-  const [b, v] = A(!1), D = c === "password" && s, N = r && !f && !u.readOnly && u.value != null && u.value !== "";
-  return /* @__PURE__ */ y(
+  const f = T(null);
+  ke(e, () => f.current, []);
+  const [b, w] = z(!1), x = c === "password" && i, D = r && !u && !d.readOnly && d.value != null && d.value !== "";
+  return /* @__PURE__ */ k(
     "div",
     {
       className: E(
         "air-input-wrap",
-        i && "air-input-wrap--invalid",
-        f && "air-input-wrap--disabled",
-        h
+        a && "air-input-wrap--invalid",
+        u && "air-input-wrap--disabled",
+        m
       ),
       children: [
-        l && /* @__PURE__ */ t("span", { className: "air-input__addon", children: l }),
+        s && /* @__PURE__ */ t("span", { className: "air-input__addon", children: s }),
         /* @__PURE__ */ t(
           "input",
           {
-            ref: d,
-            type: D && b ? "text" : c,
-            disabled: f,
-            "aria-invalid": i || void 0,
+            ref: f,
+            type: x && b ? "text" : c,
+            disabled: u,
+            "aria-invalid": a || void 0,
             className: E(
               "air-input",
               n === "sm" && "air-input--sm",
-              N && "air-input--clearable",
-              o
+              D && "air-input--clearable",
+              l
             ),
-            ...u
-          }
-        ),
-        N && /* @__PURE__ */ t(
-          "button",
-          {
-            className: "air-inline-action",
-            type: "button",
-            "aria-label": "清空",
-            onMouseDown: (g) => g.preventDefault(),
-            onClick: () => {
-              var g;
-              (g = d.current) == null || g.focus(), r();
-            },
-            children: /* @__PURE__ */ t(te, { size: 14 })
+            ...d
           }
         ),
         D && /* @__PURE__ */ t(
@@ -290,78 +431,94 @@ function _e({
           {
             className: "air-inline-action",
             type: "button",
-            disabled: f,
-            "aria-label": b ? "隐藏密码" : "显示密码",
-            onClick: () => v(!b),
-            children: b ? /* @__PURE__ */ t(Qe, { size: 15 }) : /* @__PURE__ */ t(Xe, { size: 15 })
+            "aria-label": "清空",
+            onMouseDown: (h) => h.preventDefault(),
+            onClick: () => {
+              var h;
+              (h = f.current) == null || h.focus(), r();
+            },
+            children: /* @__PURE__ */ t(M, { name: "X", size: 14 })
           }
         ),
-        a && /* @__PURE__ */ t("span", { className: "air-input__addon air-input__addon--right", children: a })
+        x && /* @__PURE__ */ t(
+          "button",
+          {
+            className: "air-inline-action",
+            type: "button",
+            disabled: u,
+            "aria-label": b ? "隐藏密码" : "显示密码",
+            onClick: () => w(!b),
+            children: b ? /* @__PURE__ */ t(M, { name: "EyeOff", size: 15 }) : /* @__PURE__ */ t(M, { name: "Eye", size: 15 })
+          }
+        ),
+        o && /* @__PURE__ */ t("span", { className: "air-input__addon air-input__addon--right", children: o })
       ]
     }
   );
 }
-function Tt({ invalid: e = !1, className: n, ...i }) {
+function Ur({ invalid: e = !1, className: n, ...a }) {
   return /* @__PURE__ */ t(
     "textarea",
     {
       "aria-invalid": e || void 0,
       className: E("air-textarea", e && "air-textarea--invalid", n),
-      ...i
+      ...a
     }
   );
 }
-function Oe({
+function Ie({
   kind: e,
   label: n,
-  ref: i,
+  ref: a,
   onChange: r,
-  className: s,
+  className: i,
   disabled: c,
-  indeterminate: l = !1,
-  ...a
+  size: s,
+  indeterminate: o = !1,
+  ...u
 }) {
-  const f = T(null);
-  we(i, () => f.current, []), F(() => {
-    f.current && (f.current.indeterminate = l);
+  const l = T(null);
+  ke(a, () => l.current, []), $(() => {
+    l.current && (l.current.indeterminate = o);
   });
-  const o = e === "switch";
-  return /* @__PURE__ */ y(
+  const m = e === "switch";
+  return /* @__PURE__ */ k(
     "label",
     {
       className: E(
         "air-toggle-label",
+        s === "sm" && "air-toggle-label--sm",
         c && "air-toggle-label--disabled",
-        (!o || n !== void 0) && s
+        (!m || n !== void 0) && i
       ),
       children: [
-        /* @__PURE__ */ y(
+        /* @__PURE__ */ k(
           "span",
           {
             className: E(
-              o ? "air-switch" : "air-checkbox",
-              o && n === void 0 && s
+              m ? "air-switch" : "air-checkbox",
+              m && n === void 0 && i
             ),
             children: [
               /* @__PURE__ */ t(
                 "input",
                 {
-                  ...a,
+                  ...u,
                   type: "checkbox",
-                  "aria-readonly": a.readOnly || a["aria-readonly"],
-                  role: o ? "switch" : a.role,
-                  onClick: (h) => {
-                    var u;
-                    a.readOnly ? h.preventDefault() : (u = a.onClick) == null || u.call(a, h);
+                  "aria-readonly": u.readOnly || u["aria-readonly"],
+                  role: m ? "switch" : u.role,
+                  onClick: (d) => {
+                    var f;
+                    u.readOnly ? d.preventDefault() : (f = u.onClick) == null || f.call(u, d);
                   },
-                  ref: f,
+                  ref: l,
                   disabled: c,
-                  onChange: (h) => {
-                    a.readOnly || r == null || r(h.currentTarget.checked), l && (h.currentTarget.indeterminate = !0);
+                  onChange: (d) => {
+                    u.readOnly || r == null || r(d.currentTarget.checked), o && (d.currentTarget.indeterminate = !0);
                   }
                 }
               ),
-              o ? /* @__PURE__ */ t("span", { className: "air-switch__thumb" }) : l ? /* @__PURE__ */ t("span", { "aria-hidden": "true", children: "−" }) : /* @__PURE__ */ t(be, { size: 12, strokeWidth: 3, "aria-hidden": "true" })
+              m ? /* @__PURE__ */ t("span", { className: "air-switch__thumb" }) : o ? /* @__PURE__ */ t("span", { "aria-hidden": "true", children: "−" }) : /* @__PURE__ */ t(M, { name: "Check", size: 12, strokeWidth: 3, "aria-hidden": "true" })
             ]
           }
         ),
@@ -370,729 +527,556 @@ function Oe({
     }
   );
 }
-function It(e) {
-  return /* @__PURE__ */ t(Oe, { ...e, kind: "switch" });
+function Kr(e) {
+  return /* @__PURE__ */ t(Ie, { ...e, kind: "switch" });
 }
-function Ae({ indeterminate: e = !1, ...n }) {
-  return /* @__PURE__ */ t(Oe, { ...n, indeterminate: e, kind: "checkbox" });
+function Me({ indeterminate: e = !1, ...n }) {
+  return /* @__PURE__ */ t(Ie, { ...n, indeterminate: e, kind: "checkbox" });
 }
-function ke(e, n, i) {
-  const [r, s] = A(e), c = T(i), l = r && !e;
-  return F(() => {
-    l || (c.current = i);
-  }), F(() => {
-    var o, h;
+function _e(e, n, a) {
+  const [r, i] = z(e), c = T(a), s = r && !e;
+  return $(() => {
+    s || (c.current = a);
+  }), $(() => {
+    var l, m;
     if (e) {
-      s(!0);
+      i(!0);
       return;
     }
     if (!r) return;
-    const a = ((h = (o = n.current) == null ? void 0 : o.getAnimations) == null ? void 0 : h.call(o).filter(
-      (u) => "transitionProperty" in u && ["opacity", "transform", "grid-template-rows"].includes(String(u.transitionProperty))
+    const o = ((m = (l = n.current) == null ? void 0 : l.getAnimations) == null ? void 0 : m.call(l).filter(
+      (d) => "transitionProperty" in d && ["opacity", "transform", "grid-template-rows"].includes(String(d.transitionProperty))
     )) ?? [];
-    if (!a.length) {
-      s(!1);
+    if (!o.length) {
+      i(!1);
       return;
     }
-    let f = !1;
-    return Promise.allSettled(a.map((u) => u.finished)).then(() => {
-      f || s(!1);
+    let u = !1;
+    return Promise.allSettled(o.map((d) => d.finished)).then(() => {
+      u || i(!1);
     }), () => {
-      f = !0;
+      u = !0;
     };
-  }, [e, r, n]), { present: e || r, leaving: l, content: l ? c.current : i };
+  }, [e, r, n]), { present: e || r, leaving: s, content: s ? c.current : a };
 }
-function xe(e, n = "base") {
-  const i = getComputedStyle(e).getPropertyValue("--air-duration-" + n).trim();
-  return i.endsWith("ms") ? parseFloat(i) : parseFloat(i) * 1e3 || 0;
+function Ce(e, n = "base") {
+  const a = getComputedStyle(e).getPropertyValue("--air-duration-" + n).trim();
+  return a.endsWith("ms") ? parseFloat(a) : parseFloat(a) * 1e3 || 0;
 }
 function De(e, n = !1) {
-  const i = T(null), r = T(null);
-  return F(() => {
-    const s = i.current, c = s == null ? void 0 : s.parentElement;
-    if (!s || !c) return;
-    const l = c.querySelector(e);
-    function a(o = !1) {
-      if (!s || !c) return;
-      if (!l || !l.offsetWidth) {
+  const a = T(null), r = T(null);
+  return $(() => {
+    const i = a.current, c = i == null ? void 0 : i.parentElement;
+    if (!i || !c) return;
+    const s = c.querySelector(e);
+    function o(l = !1) {
+      if (!i || !c) return;
+      if (!s || !s.offsetWidth) {
         c.removeAttribute("data-air-indicator"), r.current = null;
         return;
       }
-      const h = l.offsetLeft + (n ? 8 : 0), u = l.offsetTop + (n ? l.offsetHeight - 1 : 0), d = [h, u, l.offsetWidth, l.offsetHeight].join(",");
-      if (r.current && s.dataset.target === d) {
-        r.current = l;
+      const m = s.offsetLeft + (n ? 8 : 0), d = s.offsetTop + (n ? s.offsetHeight - 1 : 0), f = [n, m, d, s.offsetWidth, s.offsetHeight].join(",");
+      if (r.current && i.dataset.target === f) {
+        r.current = s;
         return;
       }
-      s.dataset.target = d, s.style.transitionProperty = o ? "transform, width, height" : "none", s.style.transform = "translate(" + h + "px," + u + "px)", s.style.width = (n ? Math.max(0, l.offsetWidth - 16) : l.offsetWidth) + "px", s.style.height = (n ? 2 : l.offsetHeight) + "px", c.setAttribute("data-air-indicator", ""), r.current = l;
+      i.dataset.target = f, i.style.transitionProperty = l ? "transform, width, height" : "none", i.style.transform = "translate(" + m + "px," + d + "px)", i.style.width = (n ? Math.max(0, s.offsetWidth - 16) : s.offsetWidth) + "px", i.style.height = (n ? 2 : s.offsetHeight) + "px", c.setAttribute("data-air-indicator", ""), r.current = s;
     }
-    a(!!r.current && r.current !== l);
-    const f = new ResizeObserver(() => a());
-    f.observe(c);
-    for (const o of c.children) o !== s && f.observe(o);
-    return () => f.disconnect();
-  }), i;
+    o(!!r.current && r.current !== s);
+    const u = new ResizeObserver(() => o());
+    u.observe(c);
+    for (const l of c.children) l !== i && u.observe(l);
+    return () => u.disconnect();
+  }), a;
 }
-function Ue(e = !1) {
-  const n = T(null), i = T(/* @__PURE__ */ new Map());
-  return F(() => {
-    const r = n.current, s = /* @__PURE__ */ new Map(), c = i.current;
-    if (i.current = s, !r) return;
-    const l = e ? r.offsetHeight : 0, a = xe(r), f = getComputedStyle(r).getPropertyValue("--air-ease").trim() || "ease";
-    for (const o of r.children)
-      o instanceof HTMLElement && s.set(o, o.offsetTop - l);
-    for (const [o, h] of s) {
-      const u = c.get(o);
-      if (!a || u === void 0 || u === h) continue;
-      const d = o.getAnimations().find((v) => v.id === "air-move"), b = d && parseFloat(getComputedStyle(o).translate.split(" ")[1]) || 0;
-      d == null || d.cancel(), o.animate([{ translate: "0 " + (u - h + b) + "px" }, { translate: "0 0" }], {
+function Fe(e = !1) {
+  const n = T(null), a = T(/* @__PURE__ */ new Map());
+  return $(() => {
+    const r = n.current, i = /* @__PURE__ */ new Map(), c = a.current;
+    if (a.current = i, !r) return;
+    const s = e ? r.offsetHeight : 0, o = Ce(r), u = getComputedStyle(r).getPropertyValue("--air-ease").trim() || "ease";
+    for (const l of r.children)
+      l instanceof HTMLElement && i.set(l, l.offsetTop - s);
+    for (const [l, m] of i) {
+      const d = c.get(l);
+      if (!o || d === void 0 || d === m) continue;
+      const f = l.getAnimations().find((w) => w.id === "air-move"), b = f && parseFloat(getComputedStyle(l).translate.split(" ")[1]) || 0;
+      f == null || f.cancel(), l.animate([{ translate: "0 " + (d - m + b) + "px" }, { translate: "0 0" }], {
         id: "air-move",
-        duration: a,
-        easing: f
+        duration: o,
+        easing: u
       });
     }
   }), n;
 }
-function ve(e) {
+function pe(e) {
   if (e)
     return () => {
       const n = e.parentElement;
       if (!n || !e.isConnected) return;
-      const i = e.classList.contains("air-toast"), r = xe(e, i ? "exit" : "fast");
+      const a = e.classList.contains("air-toast"), r = Ce(e, a ? "exit" : "fast");
       if (!r) return;
-      const { left: s, top: c, width: l, height: a } = e.getBoundingClientRect();
-      if (!l || !a) return;
-      const f = e.closest("dialog[open]") ?? document.body, o = n.classList.contains("air-toast-viewport--bottom-right");
+      const { left: i, top: c, width: s, height: o } = e.getBoundingClientRect();
+      if (!s || !o) return;
+      const u = e.closest("dialog[open]") ?? document.body, l = n.classList.contains("air-toast-viewport--bottom-right");
       queueMicrotask(() => {
-        if (e.isConnected || !f.isConnected || !i && !n.isConnected) return;
-        const h = e.cloneNode(!0);
-        h.inert = !0, h.setAttribute("aria-hidden", "true"), h.removeAttribute("id"), h.querySelectorAll("[id]").forEach((v) => v.removeAttribute("id")), Object.assign(h.style, {
+        if (e.isConnected || !u.isConnected || !a && !n.isConnected) return;
+        const m = e.cloneNode(!0);
+        m.inert = !0, m.setAttribute("aria-hidden", "true"), m.removeAttribute("id"), m.querySelectorAll("[id]").forEach((w) => w.removeAttribute("id")), Object.assign(m.style, {
           animation: "none",
           pointerEvents: "none",
           position: "fixed",
-          left: s + "px",
+          left: i + "px",
           top: c + "px",
-          width: l + "px",
-          height: a + "px",
+          width: s + "px",
+          height: o + "px",
           margin: 0,
           zIndex: "var(--air-z-toast)"
-        }), f.appendChild(h);
-        const u = i ? "translateY(" + (o ? 8 : -8) + "px)" : "scale(.88)", d = h.animate(
+        }), u.appendChild(m);
+        const d = a ? "translateY(" + (l ? 8 : -8) + "px)" : "scale(.88)", f = m.animate(
           [
             { opacity: 1, transform: "none" },
-            { opacity: 0, transform: u }
+            { opacity: 0, transform: d }
           ],
           { duration: r, easing: "ease-in" }
-        ), b = () => h.remove();
-        d.finished.then(b, b);
+        ), b = () => m.remove();
+        f.finished.then(b, b);
       });
     };
 }
-function lt({
+function fr({
   value: e,
   options: n,
-  onChange: i,
+  onChange: a,
   size: r = "md",
-  className: s,
+  className: i,
   ariaLabel: c
 }) {
-  const l = De(".air-segmented__item--active");
-  return /* @__PURE__ */ y(
+  const s = De(".air-segmented__item--active");
+  return /* @__PURE__ */ k(
     "div",
     {
       role: "group",
       "aria-label": c,
-      className: E("air-segmented", r === "sm" && "air-segmented--sm", s),
+      className: E("air-segmented", r === "sm" && "air-segmented--sm", i),
       children: [
-        /* @__PURE__ */ t("span", { className: "air-indicator", ref: l, "aria-hidden": "true" }),
-        n.map((a) => {
-          const f = a.value === e;
-          return /* @__PURE__ */ y(
+        /* @__PURE__ */ t("span", { className: "air-indicator", ref: s, "aria-hidden": "true" }),
+        n.map((o) => {
+          const u = o.value === e;
+          return /* @__PURE__ */ k(
             "button",
             {
               type: "button",
-              "aria-pressed": f,
-              disabled: a.disabled,
-              onClick: () => i(a.value),
-              className: E("air-segmented__item", f && "air-segmented__item--active"),
+              "aria-pressed": u,
+              disabled: o.disabled,
+              onClick: () => a(o.value),
+              className: E("air-segmented__item", u && "air-segmented__item--active"),
               children: [
-                a.icon,
-                /* @__PURE__ */ t("span", { children: a.label })
+                o.icon,
+                /* @__PURE__ */ t("span", { children: o.label })
               ]
             },
-            a.value
+            o.value
           );
         })
       ]
     }
   );
 }
-function Lt({
+function Or({
   value: e,
   items: n,
-  onChange: i,
+  onChange: a,
   onClose: r,
+  size: i,
+  variant: c,
   className: s,
-  ariaLabel: c
+  ariaLabel: o
 }) {
-  const l = re(), a = T(null), f = De(".air-tabs__item--active", !0), o = n.filter((v) => !v.disabled), h = o.find((v) => v.value === e) ?? o[0], u = n.some((v) => v.content !== void 0);
-  function d(v) {
-    var D, N;
-    (N = (D = a.current) == null ? void 0 : D.querySelectorAll('[role="tab"]')[n.indexOf(v)]) == null || N.focus();
+  const u = ee(), l = T(null), m = c === "segmented", d = De(".air-tabs__item--active", !m), f = n.filter((h) => !h.disabled), b = f.find((h) => h.value === e) ?? f[0], w = n.some((h) => h.content !== void 0);
+  function x(h) {
+    var v, p;
+    (p = (v = l.current) == null ? void 0 : v.querySelectorAll('[role="tab"]')[n.indexOf(h)]) == null || p.focus();
   }
-  function b(v) {
-    if (!r || !v.closable || v.disabled) return;
-    const D = o.indexOf(v), N = v === h ? o[D + 1] ?? o[D - 1] : h;
-    N && (d(N), v === h && i(N.value)), r(v.value);
+  function D(h) {
+    if (!r || !h.closable || h.disabled) return;
+    const v = f.indexOf(h), p = h === b ? f[v + 1] ?? f[v - 1] : b;
+    p && (x(p), h === b && a(p.value)), r(h.value);
   }
-  return /* @__PURE__ */ y(ne, { children: [
-    /* @__PURE__ */ y("div", { ref: a, role: "tablist", "aria-label": c, className: E("air-tabs", s), children: [
-      /* @__PURE__ */ t("span", { className: "air-indicator", ref: f, "aria-hidden": "true" }),
-      n.map((v, D) => {
-        const N = v === h, g = v.closable && r;
-        return /* @__PURE__ */ y("div", { role: "presentation", className: "air-tabs__entry", children: [
-          /* @__PURE__ */ y(
-            "button",
-            {
-              type: "button",
-              role: "tab",
-              disabled: v.disabled,
-              id: l + "-" + D,
-              "aria-controls": u ? l + "-panel" : void 0,
-              "aria-selected": N,
-              tabIndex: N ? 0 : -1,
-              onKeyDown: (m) => {
-                if (m.key === "Delete" && g) {
-                  m.preventDefault(), b(v);
-                  return;
+  return /* @__PURE__ */ k(Y, { children: [
+    /* @__PURE__ */ k(
+      "div",
+      {
+        ref: l,
+        role: "tablist",
+        "aria-label": o,
+        className: E("air-tabs", i === "sm" && "air-tabs--sm", m && "air-tabs--segmented", s),
+        children: [
+          /* @__PURE__ */ t("span", { className: "air-indicator", ref: d, "aria-hidden": "true" }),
+          n.map((h, v) => {
+            const p = h === b, N = h.closable && r;
+            return /* @__PURE__ */ k("div", { role: "presentation", className: "air-tabs__entry", children: [
+              /* @__PURE__ */ k(
+                "button",
+                {
+                  type: "button",
+                  role: "tab",
+                  disabled: h.disabled,
+                  id: u + "-" + v,
+                  "aria-controls": w ? u + "-panel" : void 0,
+                  "aria-selected": p,
+                  tabIndex: p ? 0 : -1,
+                  onKeyDown: (g) => {
+                    if (g.key === "Delete" && N) {
+                      g.preventDefault(), D(h);
+                      return;
+                    }
+                    const _ = f.indexOf(h), I = {
+                      Home: 0,
+                      End: f.length - 1,
+                      ArrowLeft: (_ + f.length - 1) % f.length,
+                      ArrowRight: (_ + 1) % f.length
+                    }, y = f[I[g.key]];
+                    y && (g.preventDefault(), a(y.value), x(y));
+                  },
+                  onClick: () => a(h.value),
+                  className: E("air-tabs__item", p && "air-tabs__item--active"),
+                  children: [
+                    h.icon,
+                    /* @__PURE__ */ t("span", { children: h.label }),
+                    h.badge
+                  ]
                 }
-                const w = o.indexOf(v), _ = {
-                  Home: 0,
-                  End: o.length - 1,
-                  ArrowLeft: (w + o.length - 1) % o.length,
-                  ArrowRight: (w + 1) % o.length
-                }, x = o[_[m.key]];
-                x && (m.preventDefault(), i(x.value), d(x));
-              },
-              onClick: () => i(v.value),
-              className: E("air-tabs__item", N && "air-tabs__item--active"),
-              children: [
-                v.icon,
-                /* @__PURE__ */ t("span", { children: v.label }),
-                v.badge
-              ]
-            }
-          ),
-          g && /* @__PURE__ */ t(
-            "button",
-            {
-              type: "button",
-              className: "air-inline-action",
-              disabled: v.disabled,
-              "aria-label": "关闭" + (typeof v.label == "string" ? v.label : v.value),
-              onClick: () => b(v),
-              children: /* @__PURE__ */ t(te, { size: 13 })
-            }
-          )
-        ] }, v.value);
-      })
-    ] }),
-    u && h && /* @__PURE__ */ t(
+              ),
+              N && /* @__PURE__ */ t(
+                "button",
+                {
+                  type: "button",
+                  className: "air-inline-action",
+                  disabled: h.disabled,
+                  "aria-label": "关闭" + (typeof h.label == "string" ? h.label : h.value),
+                  onClick: () => D(h),
+                  children: /* @__PURE__ */ t(M, { name: "X", size: 13 })
+                }
+              )
+            ] }, h.value);
+          })
+        ]
+      }
+    ),
+    w && b && /* @__PURE__ */ t(
       "div",
       {
         role: "tabpanel",
-        id: l + "-panel",
-        "aria-labelledby": l + "-" + n.indexOf(h),
+        id: u + "-panel",
+        "aria-labelledby": u + "-" + n.indexOf(b),
         tabIndex: 0,
         className: "air-tabs__panel",
-        children: h.content
+        children: b.content
       },
-      h.value
+      b.value
     )
   ] });
 }
-function de({
+function fe({
   open: e,
   anchor: n,
-  id: i,
+  id: a,
   activeId: r,
-  multiple: s,
+  multiple: i,
   label: c,
-  role: l = "listbox",
-  width: a,
-  maxHeight: f = 280,
-  className: o,
-  onDismiss: h,
-  children: u
+  role: s = "listbox",
+  width: o,
+  maxHeight: u = 280,
+  className: l,
+  onDismiss: m,
+  children: d
 }) {
-  var m;
-  const d = T(null), { present: b, leaving: v, content: D } = ke(e, d, u), N = T(h), g = T(null);
-  return F(() => {
-    var w;
-    N.current = h, e && ((w = g.current) == null || w.call(g));
-  }), F(() => {
-    var W, j;
-    const w = n.current, _ = d.current;
-    if (!e || !w || !_) return;
-    for (const M of ((W = _.closest("dialog[open]")) == null ? void 0 : W.getAnimations()) ?? [])
-      "transitionProperty" in M && M.transitionProperty === "transform" && M.finish();
-    const x = window.visualViewport, S = 8, L = 5;
-    function p() {
-      if (!w || !_) return;
-      const M = w.getBoundingClientRect(), G = (x == null ? void 0 : x.offsetLeft) ?? 0, K = (x == null ? void 0 : x.offsetTop) ?? 0, q = (x == null ? void 0 : x.width) ?? document.documentElement.clientWidth, J = (x == null ? void 0 : x.height) ?? document.documentElement.clientHeight, Q = K + J;
-      if (!M.width || M.bottom <= K || M.top >= Q) {
-        N.current();
+  var v;
+  const f = T(null), { present: b, leaving: w, content: x } = _e(e, f, d), D = T(m), h = T(null);
+  return $(() => {
+    var p;
+    D.current = m, e && ((p = h.current) == null || p.call(h));
+  }), $(() => {
+    var j, G;
+    const p = n.current, N = f.current;
+    if (!e || !p || !N) return;
+    for (const L of ((j = N.closest("dialog[open]")) == null ? void 0 : j.getAnimations()) ?? [])
+      "transitionProperty" in L && L.transitionProperty === "transform" && L.finish();
+    const g = window.visualViewport, _ = 8, I = 5;
+    function y() {
+      if (!p || !N) return;
+      const L = p.getBoundingClientRect(), X = (g == null ? void 0 : g.offsetLeft) ?? 0, se = (g == null ? void 0 : g.offsetTop) ?? 0, H = (g == null ? void 0 : g.width) ?? document.documentElement.clientWidth, V = (g == null ? void 0 : g.height) ?? document.documentElement.clientHeight, Z = se + V;
+      if (!L.width || L.bottom <= se || L.top >= Z) {
+        D.current();
         return;
       }
-      const Z = Math.min(
-        a ?? Math.max(M.width, 200),
-        Math.max(0, q - S * 2)
+      const re = Math.min(
+        o ?? Math.max(L.width, 200),
+        Math.max(0, H - _ * 2)
       );
-      _.style.width = `${Z}px`, _.style.left = `${Math.max(
-        G + S,
-        Math.min(M.left, G + q - S - Z)
+      N.style.width = `${re}px`, N.style.left = `${Math.max(
+        X + _,
+        Math.min(L.left, X + H - _ - re)
       )}px`;
-      const B = Math.max(0, Q - S - M.bottom - L), le = Math.max(0, M.top - L - K - S), X = f, k = B < Math.min(_.scrollHeight + 4, X) && le > B;
-      _.style.maxHeight = `${Math.min(X, k ? le : B)}px`, _.dataset.side = k ? "top" : "bottom", _.style.top = `${k ? M.top - L - _.offsetHeight : M.bottom + L}px`;
+      const Q = Math.max(0, Z - _ - L.bottom - I), B = Math.max(0, L.top - I - se - _), ae = u, C = Q < Math.min(N.scrollHeight + 4, ae) && B > Q;
+      N.style.maxHeight = `${Math.min(ae, C ? B : Q)}px`, N.dataset.side = C ? "top" : "bottom", N.style.top = `${C ? L.top - I - N.offsetHeight : L.bottom + I}px`;
     }
-    function z(M) {
-      M.target instanceof Node && (_ != null && _.contains(M.target)) || p();
+    function A(L) {
+      L.target instanceof Node && (N != null && N.contains(L.target)) || y();
     }
-    function P(M) {
-      const G = M.composedPath();
-      w && _ && !G.includes(w) && !G.includes(_) && N.current();
+    function F(L) {
+      const X = L.composedPath();
+      p && N && !X.includes(p) && !X.includes(N) && D.current();
     }
-    g.current = p, p();
-    function $(M) {
-      M.key !== "Escape" || M.isComposing || M.defaultPrevented || (M.preventDefault(), M.stopPropagation(), N.current(), l !== "tooltip" && (w == null || w.focus({ preventScroll: !0 })));
+    h.current = y, y();
+    function O(L) {
+      L.key !== "Escape" || L.isComposing || L.defaultPrevented || (L.preventDefault(), L.stopPropagation(), D.current(), s !== "tooltip" && (p == null || p.focus({ preventScroll: !0 })));
     }
-    l === "listbox" ? (j = _.querySelector(".air-dropdown__search input")) == null || j.focus({ preventScroll: !0 }) : (l === "dialog" || l === "menu") && (_.querySelector("button:not(:disabled), input:not(:disabled), a[href]") ?? _).focus({ preventScroll: !0 }), document.addEventListener("keydown", $);
-    const H = new ResizeObserver(p);
-    return H.observe(w), H.observe(_), document.addEventListener("pointerdown", P, !0), document.addEventListener("focusin", P, !0), window.addEventListener("scroll", z, !0), window.addEventListener("resize", p), x == null || x.addEventListener("resize", p), x == null || x.addEventListener("scroll", p), () => {
-      document.removeEventListener("keydown", $), g.current = null, H.disconnect(), document.removeEventListener("pointerdown", P, !0), document.removeEventListener("focusin", P, !0), window.removeEventListener("scroll", z, !0), window.removeEventListener("resize", p), x == null || x.removeEventListener("resize", p), x == null || x.removeEventListener("scroll", p);
+    s === "listbox" ? (G = N.querySelector(".air-dropdown__search input")) == null || G.focus({ preventScroll: !0 }) : (s === "dialog" || s === "menu") && (N.querySelector("button:not(:disabled), input:not(:disabled), a[href]") ?? N).focus({ preventScroll: !0 }), document.addEventListener("keydown", O);
+    const U = new ResizeObserver(y);
+    return U.observe(p), U.observe(N), document.addEventListener("pointerdown", F, !0), document.addEventListener("focusin", F, !0), window.addEventListener("scroll", A, !0), window.addEventListener("resize", y), g == null || g.addEventListener("resize", y), g == null || g.addEventListener("scroll", y), () => {
+      document.removeEventListener("keydown", O), h.current = null, U.disconnect(), document.removeEventListener("pointerdown", F, !0), document.removeEventListener("focusin", F, !0), window.removeEventListener("scroll", A, !0), window.removeEventListener("resize", y), g == null || g.removeEventListener("resize", y), g == null || g.removeEventListener("scroll", y);
     };
-  }, [e, n, l, a, f]), F(() => {
-    const w = d.current;
-    if (!e || !w || !r) return;
-    const _ = document.getElementById(r);
-    !_ || !w.contains(_) || _.scrollIntoView({ block: "nearest" });
-  }, [e, r]), b ? Be(
+  }, [e, n, s, o, u]), $(() => {
+    const p = f.current;
+    if (!e || !p || !r) return;
+    const N = document.getElementById(r);
+    !N || !p.contains(N) || N.scrollIntoView({ block: "nearest" });
+  }, [e, r]), b ? Pe(
     /* @__PURE__ */ t(
       "div",
       {
-        ref: d,
-        "aria-hidden": v || void 0,
-        "data-air-leaving": v || void 0,
-        inert: v,
-        className: E("air-dropdown", o),
-        role: l,
-        "aria-multiselectable": l === "listbox" ? s : void 0,
-        tabIndex: l === "dialog" || l === "menu" ? -1 : void 0,
-        id: i,
+        ref: f,
+        "aria-hidden": w || void 0,
+        "data-air-leaving": w || void 0,
+        inert: w,
+        className: E("air-dropdown", l),
+        role: s,
+        "aria-multiselectable": s === "listbox" ? i : void 0,
+        tabIndex: s === "dialog" || s === "menu" ? -1 : void 0,
+        id: a,
         "aria-label": c,
-        onMouseDown: (w) => {
-          l === "listbox" && !(w.target instanceof HTMLInputElement) && w.preventDefault();
+        onMouseDown: (p) => {
+          s === "listbox" && !(p.target instanceof HTMLInputElement) && p.preventDefault();
         },
-        children: D
+        children: x
       }
     ),
-    ((m = n.current) == null ? void 0 : m.closest("dialog[open]")) ?? document.body
+    ((v = n.current) == null ? void 0 : v.closest("dialog[open]")) ?? document.body
   ) : null;
 }
-function We(e) {
+function He(e) {
   return e.normalize("NFKC").toLowerCase().trim();
 }
-function ot(e, n) {
+function hr(e, n) {
   if (n.length === 0) return !0;
-  const i = [e.label, e.hint ?? "", ...e.keywords ?? []].map(We).join(" ");
-  return n.every((r) => i.includes(r));
+  const a = [e.label, e.hint ?? "", ...e.keywords ?? []].map(He).join(" ");
+  return n.every((r) => a.includes(r));
 }
-function Re({ itemCount: e, children: n }) {
-  const i = T(null), [r, s] = A(!1), [c, l] = A(!1), a = ie(() => {
-    const f = i.current;
-    f && (s(f.scrollTop > 2), l(f.scrollTop + f.clientHeight < f.scrollHeight - 2));
+function Ue({ itemCount: e, children: n }) {
+  const a = T(null), [r, i] = z(!1), [c, s] = z(!1), o = ne(() => {
+    const u = a.current;
+    u && (i(u.scrollTop > 2), s(u.scrollTop + u.clientHeight < u.scrollHeight - 2));
   }, []);
-  return V(() => {
-    a();
-    const f = i.current;
-    if (!f) return;
-    const o = new ResizeObserver(a);
-    return o.observe(f), () => o.disconnect();
-  }, [e, a]), /* @__PURE__ */ t(
+  return q(() => {
+    o();
+    const u = a.current;
+    if (!u) return;
+    const l = new ResizeObserver(o);
+    return l.observe(u), () => l.disconnect();
+  }, [e, o]), /* @__PURE__ */ t(
     "div",
     {
       className: "air-dropdown__list-wrap",
       "data-scroll-top": r ? "true" : void 0,
       "data-scroll-bottom": c ? "true" : void 0,
-      children: /* @__PURE__ */ t("div", { ref: i, className: "air-dropdown__list", onScroll: a, children: n })
+      children: /* @__PURE__ */ t("div", { ref: a, className: "air-dropdown__list", onScroll: o, children: n })
     }
   );
 }
-function Ce(e, n) {
-  const [i, r] = A(-1), s = i < 0 || e[i] && !n(e[i]) ? i : e.findIndex((l) => !n(l));
-  function c(l) {
-    const a = l === "ArrowUp" || l === "End" ? -1 : 1, f = a === 1 ? 0 : e.length - 1, o = s < 0 || l === "Home" || l === "End" ? f : s + a;
-    for (let h = o; h >= 0 && h < e.length; h += a)
-      if (!n(e[h])) {
-        r(h);
+function xe(e, n) {
+  const [a, r] = z(-1), i = a < 0 || e[a] && !n(e[a]) ? a : e.findIndex((s) => !n(s));
+  function c(s) {
+    const o = s === "ArrowUp" || s === "End" ? -1 : 1, u = o === 1 ? 0 : e.length - 1, l = i < 0 || s === "Home" || s === "End" ? u : i + o;
+    for (let m = l; m >= 0 && m < e.length; m += o)
+      if (!n(e[m])) {
+        r(m);
         break;
       }
   }
-  return { active: s, setActive: r, move: c };
+  return { active: i, setActive: r, move: c };
 }
-function Ee(e, n, i) {
-  const r = We(n).split(/\s+/).filter(Boolean);
-  return r.length ? e.filter((s) => i ? i(s, n) : ot(s, r)) : e;
+function Se(e, n, a) {
+  const r = He(n).split(/\s+/).filter(Boolean);
+  return r.length ? e.filter((i) => a ? a(i, n) : hr(i, r)) : e;
 }
-function Pt({
+function $r({
   label: e = "选择项",
   id: n,
-  onClear: i,
+  onClear: a,
   loading: r = !1,
-  invalid: s = !1,
+  invalid: i = !1,
   size: c = "md",
-  value: l,
-  options: a,
-  onChange: f,
-  placeholder: o = "请选择…",
-  "aria-describedby": h,
-  filterOption: u,
-  searchable: d = !1,
+  value: s,
+  options: o,
+  onChange: u,
+  placeholder: l = "请选择…",
+  "aria-describedby": m,
+  filterOption: d,
+  searchable: f = !1,
   searchPlaceholder: b = "搜索关键词…",
-  emptyText: v = "没有匹配的选项",
-  disabled: D = !1,
-  className: N
+  emptyText: w = "没有匹配的选项",
+  disabled: x = !1,
+  className: D
 }) {
-  const g = re(), m = T({ text: "", time: 0 }), w = T(null), [_, x] = A(!1), [S, L] = A(""), p = a.findIndex((k) => k.value === l), z = p >= 0 ? a[p] : void 0, P = D || r || a.length === 0, $ = _ && !P;
-  V(() => {
-    P && q();
-  }, [P]);
-  const H = oe(
-    () => Ee(a, d ? S : "", u),
-    [a, S, d, u]
-  ), { active: W, setActive: j, move: M } = Ce(
-    H,
-    (k) => !!k.disabled
-  ), G = $ && H[W] ? `${g}-${W}` : void 0, K = a.length > 8;
-  function q() {
-    m.current = { text: "", time: 0 }, x(!1), j(-1), L("");
+  const h = ee(), v = T({ text: "", time: 0 }), p = T(null), [N, g] = z(!1), [_, I] = z(""), y = o.findIndex((C) => C.value === s), A = y >= 0 ? o[y] : void 0, F = x || r || o.length === 0, O = N && !F;
+  q(() => {
+    F && H();
+  }, [F]);
+  const U = de(
+    () => Se(o, f ? _ : "", d),
+    [o, _, f, d]
+  ), { active: j, setActive: G, move: L } = xe(
+    U,
+    (C) => !!C.disabled
+  ), X = O && U[j] ? `${h}-${j}` : void 0, se = o.length > 8;
+  function H() {
+    v.current = { text: "", time: 0 }, g(!1), G(-1), I("");
   }
-  function J(k = Math.max(0, p), O = !1) {
-    if (!P) {
-      if (L(""), O) {
-        let U = a.length - 1;
-        for (; U >= 0 && a[U].disabled; ) U--;
-        j(U);
-      } else j(k);
-      x(!0);
+  function V(C = Math.max(0, y), K = !1) {
+    if (!F) {
+      if (I(""), K) {
+        let R = o.length - 1;
+        for (; R >= 0 && o[R].disabled; ) R--;
+        G(R);
+      } else G(C);
+      g(!0);
     }
   }
-  function Q(k) {
-    var O;
-    !k || k.disabled || (q(), (O = w.current) == null || O.focus({ preventScroll: !0 }), k.value !== l && f(k.value));
+  function Z(C) {
+    var K;
+    !C || C.disabled || (H(), (K = p.current) == null || K.focus({ preventScroll: !0 }), C.value !== s && u(C.value));
   }
-  function Z(k) {
-    if (P || k.nativeEvent.isComposing || (k.key === "Escape" && $ ? (k.preventDefault(), q()) : k.key === "Enter" || k.key === " " ? (k.preventDefault(), $ ? Q(H[W]) : J()) : k.key === "ArrowDown" || k.key === "ArrowUp" ? (k.preventDefault(), $ ? M(k.key) : J(Math.max(0, p), p < 0 && k.key === "ArrowUp")) : (k.key === "Home" || k.key === "End") && (k.preventDefault(), $ ? M(k.key) : J(0, k.key === "End")), k.defaultPrevented) || k.key.length !== 1 || k.altKey || k.ctrlKey || k.metaKey) return;
-    const O = performance.now(), U = k.key.normalize("NFKC").toLowerCase(), R = O - m.current.time < 700 ? m.current.text : "", ue = R !== "" && [...R].every((Y) => Y === U), fe = ue ? U : R + U, pe = ($ ? W : p) + (R && !ue ? 0 : 1);
-    m.current = { text: fe, time: O };
-    for (let Y = 0; Y < a.length; Y++) {
-      const C = (pe + Y + a.length) % a.length;
-      if (!a[C].disabled && a[C].label.normalize("NFKC").toLowerCase().startsWith(fe)) {
-        k.preventDefault(), J(C);
+  function re(C) {
+    if (F || C.nativeEvent.isComposing || (C.key === "Escape" && O ? (C.preventDefault(), H()) : C.key === "Enter" || C.key === " " ? (C.preventDefault(), O ? Z(U[j]) : V()) : C.key === "ArrowDown" || C.key === "ArrowUp" ? (C.preventDefault(), O ? L(C.key) : V(Math.max(0, y), y < 0 && C.key === "ArrowUp")) : (C.key === "Home" || C.key === "End") && (C.preventDefault(), O ? L(C.key) : V(0, C.key === "End")), C.defaultPrevented) || C.key.length !== 1 || C.altKey || C.ctrlKey || C.metaKey) return;
+    const K = performance.now(), R = C.key.normalize("NFKC").toLowerCase(), W = K - v.current.time < 700 ? v.current.text : "", le = W !== "" && [...W].every((ce) => ce === R), he = le ? R : W + R, me = (O ? j : y) + (W && !le ? 0 : 1);
+    v.current = { text: he, time: K };
+    for (let ce = 0; ce < o.length; ce++) {
+      const te = (me + ce + o.length) % o.length;
+      if (!o[te].disabled && o[te].label.normalize("NFKC").toLowerCase().startsWith(he)) {
+        C.preventDefault(), V(te);
         break;
       }
     }
   }
-  function B(k) {
-    var O;
-    k.nativeEvent.isComposing || (k.key === "Escape" ? (k.preventDefault(), q(), (O = w.current) == null || O.focus({ preventScroll: !0 })) : k.key === "ArrowDown" || k.key === "ArrowUp" ? (k.preventDefault(), M(k.key)) : k.key === "Enter" && H.length > 0 && (k.preventDefault(), Q(H[W])));
+  function Q(C) {
+    var K;
+    C.nativeEvent.isComposing || (C.key === "Escape" ? (C.preventDefault(), H(), (K = p.current) == null || K.focus({ preventScroll: !0 })) : C.key === "ArrowDown" || C.key === "ArrowUp" ? (C.preventDefault(), L(C.key)) : C.key === "Enter" && U.length > 0 && (C.preventDefault(), Z(U[j])));
   }
-  const le = l != null && (l !== "" || !!z) && !D && !r, X = /* @__PURE__ */ y(
+  const B = s != null && (s !== "" || !!A) && !x && !r, ae = /* @__PURE__ */ k(
     "button",
     {
-      "aria-invalid": s || void 0,
+      "aria-invalid": i || void 0,
       "aria-busy": r || void 0,
-      "aria-describedby": h,
+      "aria-describedby": m,
       "aria-haspopup": "listbox",
-      "data-value": String(l ?? ""),
+      "data-value": String(s ?? ""),
       id: n,
-      ref: w,
+      ref: p,
       type: "button",
       role: "combobox",
       "aria-label": e,
-      "aria-expanded": $,
-      "aria-controls": $ ? g : void 0,
-      "aria-activedescendant": G,
-      disabled: P,
+      "aria-expanded": O,
+      "aria-controls": O ? h : void 0,
+      "aria-activedescendant": X,
+      disabled: F,
       className: E(
         "air-select-trigger",
         c === "sm" && "air-select-trigger--sm",
-        !i && N
+        !a && D
       ),
-      onClick: () => $ ? q() : J(),
-      onKeyDown: Z,
+      onClick: () => O ? H() : V(),
+      onKeyDown: re,
       children: [
-        /* @__PURE__ */ t("span", { className: z ? void 0 : "air-select-trigger__placeholder", children: z ? z.label : o }),
-        r ? /* @__PURE__ */ t(ce, { size: 14, label: "" }) : /* @__PURE__ */ t(Ne, { size: 15, className: "air-select-trigger__caret" })
+        /* @__PURE__ */ k("span", { className: A ? void 0 : "air-select-trigger__placeholder", children: [
+          (A == null ? void 0 : A.icon) && /* @__PURE__ */ t("span", { className: "air-select-icon", children: A.icon }),
+          A ? A.label : l
+        ] }),
+        r ? /* @__PURE__ */ t(ue, { size: 14, label: "" }) : /* @__PURE__ */ t(M, { name: "ChevronDown", size: 15, className: "air-select-trigger__caret" })
       ]
     }
   );
-  return /* @__PURE__ */ y(ne, { children: [
-    i ? /* @__PURE__ */ y("div", { className: E("air-select-clearable", N), children: [
-      X,
-      le && /* @__PURE__ */ t(
+  return /* @__PURE__ */ k(Y, { children: [
+    a ? /* @__PURE__ */ k("div", { className: E("air-select-clearable", D), children: [
+      ae,
+      B && /* @__PURE__ */ t(
         "button",
         {
           type: "button",
           "aria-label": "清空" + e,
           className: "air-inline-action",
           onClick: () => {
-            var k;
-            q(), (k = w.current) == null || k.focus(), i();
+            var C;
+            H(), (C = p.current) == null || C.focus(), a();
           },
-          children: /* @__PURE__ */ t(te, { size: 14 })
+          children: /* @__PURE__ */ t(M, { name: "X", size: 14 })
         }
       )
-    ] }) : X,
-    /* @__PURE__ */ y(
-      de,
+    ] }) : ae,
+    /* @__PURE__ */ k(
+      fe,
       {
-        open: $,
-        anchor: w,
-        id: g,
-        activeId: G,
+        open: O,
+        anchor: p,
+        id: h,
+        activeId: X,
         label: e,
-        onDismiss: q,
+        onDismiss: H,
         children: [
-          d && /* @__PURE__ */ t("div", { className: "air-dropdown__search", children: /* @__PURE__ */ t(
+          f && /* @__PURE__ */ t("div", { className: "air-dropdown__search", children: /* @__PURE__ */ t(
             "input",
             {
               type: "search",
               "aria-label": "筛选" + e,
-              "aria-controls": g,
-              "aria-activedescendant": G,
-              value: S,
+              "aria-controls": h,
+              "aria-activedescendant": X,
+              value: _,
               placeholder: b,
-              onChange: (k) => {
-                L(k.target.value), j(0);
-              },
-              onKeyDown: B
-            }
-          ) }),
-          /* @__PURE__ */ t(Re, { itemCount: H.length, children: H.length === 0 ? /* @__PURE__ */ t("div", { className: "air-dropdown__empty", children: v }) : H.map((k, O) => {
-            const U = k.value === l;
-            return /* @__PURE__ */ y(
-              "button",
-              {
-                id: `${g}-${O}`,
-                type: "button",
-                role: "option",
-                tabIndex: -1,
-                "data-value": String(k.value),
-                disabled: k.disabled,
-                "aria-selected": U,
-                "data-active": O === W ? "true" : void 0,
-                className: E(
-                  "air-dropdown__option",
-                  U && "air-dropdown__option--selected"
-                ),
-                onMouseEnter: () => !k.disabled && j(O),
-                onMouseDown: (R) => {
-                  R.button === 0 && (R.preventDefault(), Q(k));
-                },
-                onClick: (R) => {
-                  R.detail === 0 && Q(k);
-                },
-                children: [
-                  /* @__PURE__ */ y("span", { className: "air-dropdown__option-main", children: [
-                    U && /* @__PURE__ */ t(be, { size: 14, style: { flex: "none" } }),
-                    /* @__PURE__ */ t("span", { className: "air-dropdown__option-label", children: k.label })
-                  ] }),
-                  k.hint && /* @__PURE__ */ t("span", { className: "air-dropdown__option-hint", children: k.hint })
-                ]
-              },
-              String(k.value)
-            );
-          }) }),
-          K && /* @__PURE__ */ y("div", { className: "air-dropdown__footer", children: [
-            /* @__PURE__ */ t("span", { children: S.trim() ? `匹配 ${H.length} / ${a.length} 项` : `共 ${a.length} 项` }),
-            /* @__PURE__ */ t("span", { children: "↑↓ 切换 · Enter 确认" })
-          ] })
-        ]
-      }
-    )
-  ] });
-}
-function $t({
-  label: e = "多选项",
-  id: n,
-  "aria-describedby": i,
-  searchable: r = !0,
-  filterOption: s,
-  loading: c = !1,
-  invalid: l = !1,
-  size: a = "md",
-  maxTagCount: f,
-  removable: o = !0,
-  clearable: h = !0,
-  values: u,
-  options: d,
-  onChange: b,
-  placeholder: v = "搜索并选择多项…",
-  searchPlaceholder: D = "输入名称筛选…",
-  emptyText: N = "没有匹配的选项",
-  max: g,
-  maxVisible: m,
-  selectedFirst: w,
-  renderTag: _,
-  disabled: x = !1,
-  className: S
-}) {
-  const L = re(), p = T(null), [z, P] = A(!1), [$, H] = A(""), W = oe(() => new Map(d.map((C) => [C.value, C])), [d]), j = oe(() => new Set(u), [u]), [M, G] = A(/* @__PURE__ */ new Set()), K = x || c, q = z && !K, J = g !== void 0 && u.length >= g, Q = u.slice(0, f === void 0 ? void 0 : Math.max(0, f)), Z = oe(() => r && $.trim() ? Ee(d, $, s) : w ? [...d].sort((C, I) => Number(M.has(I.value)) - Number(M.has(C.value))) : d, [d, $, r, s, w, M]), B = Z.slice(0, m), le = (C) => !!C.disabled || J && !j.has(C.value), { active: X, setActive: k, move: O } = Ce(B, le), U = q && B[X] ? `${L}-${X}` : void 0;
-  function R() {
-    P(!1), H(""), k(-1);
-  }
-  V(() => {
-    K && R();
-  }, [K]);
-  function ue() {
-    if (!K) {
-      if (z) return R();
-      G(j), P(!0), k(r ? -1 : 0);
-    }
-  }
-  function fe(C) {
-    var I;
-    C.nativeEvent.isComposing || K || (C.key === "Escape" ? (C.preventDefault(), R(), (I = p.current) == null || I.focus()) : C.key === "ArrowUp" || C.key === "ArrowDown" || !r && (C.key === "Home" || C.key === "End") ? (C.preventDefault(), O(C.key)) : C.key === "Enter" || !r && C.key === " " ? (C.preventDefault(), B[X] && Y(B[X].value)) : C.key === "Backspace" && o && !$ && u.length && (C.preventDefault(), Y(u[u.length - 1])));
-  }
-  const pe = d.length > 8 || g !== void 0 || Z.length > B.length;
-  function Y(C) {
-    var I;
-    K || (I = W.get(C)) != null && I.disabled || (j.has(C) ? b(u.filter((ee) => ee !== C)) : J || b([...u, C]));
-  }
-  return /* @__PURE__ */ y(ne, { children: [
-    /* @__PURE__ */ y(
-      "div",
-      {
-        id: n,
-        ref: p,
-        role: "combobox",
-        tabIndex: K ? -1 : 0,
-        "aria-busy": c || void 0,
-        "aria-invalid": l || void 0,
-        "aria-describedby": i,
-        "aria-label": e,
-        "aria-disabled": K,
-        "aria-expanded": q,
-        "aria-controls": q ? L : void 0,
-        "aria-activedescendant": U,
-        className: E("air-select-trigger", a === "sm" && "air-select-trigger--sm", S),
-        onClick: ue,
-        onKeyDown: (C) => {
-          if (!(K || C.target !== C.currentTarget || C.nativeEvent.isComposing)) {
-            if (q) return fe(C);
-            ["Enter", " ", "ArrowDown", "ArrowUp"].includes(C.key) && (C.preventDefault(), ue());
-          }
-        },
-        children: [
-          /* @__PURE__ */ y("div", { className: "air-multi-tags", children: [
-            u.length === 0 ? /* @__PURE__ */ t("span", { className: "air-select-trigger__placeholder", children: v }) : Q.map((C) => {
-              const I = W.get(C);
-              return /* @__PURE__ */ y("span", { ref: ve, className: "air-multi-tag", children: [
-                /* @__PURE__ */ t("span", { children: _ ? _(C, I) : (I == null ? void 0 : I.label) ?? String(C) }),
-                o && /* @__PURE__ */ t(
-                  "button",
-                  {
-                    type: "button",
-                    className: "air-multi-tag__remove",
-                    disabled: K || (I == null ? void 0 : I.disabled),
-                    "aria-label": `移除 ${(I == null ? void 0 : I.label) ?? String(C)}`,
-                    onClick: (ee) => {
-                      ee.stopPropagation(), Y(C);
-                    },
-                    children: /* @__PURE__ */ t(te, { size: 12 })
-                  }
-                )
-              ] }, String(C));
-            }),
-            Q.length < u.length && /* @__PURE__ */ y("span", { ref: ve, className: "air-multi-tag", children: [
-              "+",
-              u.length - Q.length
-            ] })
-          ] }),
-          h && !K && u.some((C) => {
-            var I;
-            return !((I = W.get(C)) != null && I.disabled);
-          }) && /* @__PURE__ */ t(
-            "button",
-            {
-              type: "button",
-              className: "air-multi-tag__remove",
-              "aria-label": "清空全部",
-              onClick: (C) => {
-                C.stopPropagation(), b(u.filter((I) => {
-                  var ee;
-                  return (ee = W.get(I)) == null ? void 0 : ee.disabled;
-                }));
-              },
-              children: /* @__PURE__ */ t(te, { size: 14 })
-            }
-          ),
-          c ? /* @__PURE__ */ t(ce, { size: 14, label: "" }) : /* @__PURE__ */ t(Ne, { size: 15, className: "air-select-trigger__caret" })
-        ]
-      }
-    ),
-    /* @__PURE__ */ y(
-      de,
-      {
-        open: q,
-        anchor: p,
-        id: L,
-        activeId: U,
-        label: e,
-        multiple: !0,
-        onDismiss: R,
-        children: [
-          r && /* @__PURE__ */ t("div", { className: "air-dropdown__search", children: /* @__PURE__ */ t(
-            "input",
-            {
-              "aria-controls": L,
-              "aria-activedescendant": U,
-              "aria-label": "筛选" + e,
-              value: $,
-              placeholder: g !== void 0 ? `${D}（已选 ${u.length}/${g}）` : D,
               onChange: (C) => {
-                H(C.target.value), k(0);
+                I(C.target.value), G(0);
               },
-              onKeyDown: fe
+              onKeyDown: Q
             }
           ) }),
-          /* @__PURE__ */ t(Re, { itemCount: B.length, children: B.length === 0 ? /* @__PURE__ */ t("div", { className: "air-dropdown__empty", children: N }) : B.map((C, I) => {
-            const ee = j.has(C.value), he = le(C);
-            return /* @__PURE__ */ y(
+          /* @__PURE__ */ t(Ue, { itemCount: U.length, children: U.length === 0 ? /* @__PURE__ */ t("div", { className: "air-dropdown__empty", children: w }) : U.map((C, K) => {
+            const R = C.value === s;
+            return /* @__PURE__ */ k(
               "button",
               {
-                id: `${L}-${I}`,
+                id: `${h}-${K}`,
                 type: "button",
                 role: "option",
                 tabIndex: -1,
                 "data-value": String(C.value),
-                disabled: he,
-                "aria-selected": ee,
-                "data-active": I === X ? "true" : void 0,
+                disabled: C.disabled,
+                "aria-selected": R,
+                "data-active": K === j ? "true" : void 0,
                 className: E(
                   "air-dropdown__option",
-                  ee && "air-dropdown__option--selected"
+                  R && "air-dropdown__option--selected"
                 ),
-                onMouseEnter: () => !he && k(I),
-                onClick: (me) => {
-                  me.detail === 0 && !he && Y(C.value);
+                onMouseEnter: () => !C.disabled && G(K),
+                onMouseDown: (W) => {
+                  W.button === 0 && (W.preventDefault(), Z(C));
                 },
-                onMouseDown: (me) => {
-                  me.button !== 0 || he || (me.preventDefault(), Y(C.value));
+                onClick: (W) => {
+                  W.detail === 0 && Z(C);
                 },
                 children: [
-                  /* @__PURE__ */ y("span", { className: "air-dropdown__option-main", children: [
-                    ee && /* @__PURE__ */ t(be, { size: 14, style: { flex: "none" } }),
+                  /* @__PURE__ */ k("span", { className: "air-dropdown__option-main", children: [
+                    R && /* @__PURE__ */ t(M, { name: "Check", size: 14 }),
+                    C.icon,
                     /* @__PURE__ */ t("span", { className: "air-dropdown__option-label", children: C.label })
                   ] }),
                   C.hint && /* @__PURE__ */ t("span", { className: "air-dropdown__option-hint", children: C.hint })
@@ -1101,233 +1085,424 @@ function $t({
               String(C.value)
             );
           }) }),
-          pe && /* @__PURE__ */ y("div", { className: "air-dropdown__footer", children: [
-            /* @__PURE__ */ t("span", { children: Z.length > B.length ? `显示前 ${B.length} / ${Z.length} 项` : `共 ${Z.length} 项` }),
-            /* @__PURE__ */ t("span", { children: g !== void 0 ? `已选 ${u.length} / ${g}` : `已选 ${u.length} 项` })
+          se && /* @__PURE__ */ k("div", { className: "air-dropdown__footer", children: [
+            /* @__PURE__ */ t("span", { children: _.trim() ? `匹配 ${U.length} / ${o.length} 项` : `共 ${o.length} 项` }),
+            /* @__PURE__ */ t("span", { children: "↑↓ 切换 · Enter 确认" })
           ] })
         ]
       }
     )
   ] });
 }
-function Me(e) {
-  if (e.target !== e.currentTarget) return !1;
-  const { left: n, top: i, right: r, bottom: s } = e.currentTarget.getBoundingClientRect();
-  return e.clientX < n || e.clientX >= r || e.clientY < i || e.clientY >= s;
+function Br({
+  label: e = "多选项",
+  id: n,
+  "aria-describedby": a,
+  searchable: r = !0,
+  filterOption: i,
+  loading: c = !1,
+  invalid: s = !1,
+  size: o = "md",
+  maxTagCount: u,
+  removable: l = !0,
+  clearable: m = !0,
+  values: d,
+  options: f,
+  onChange: b,
+  placeholder: w = "搜索并选择多项…",
+  searchPlaceholder: x = "输入名称筛选…",
+  emptyText: D = "没有匹配的选项",
+  max: h,
+  maxVisible: v,
+  selectedFirst: p,
+  hintPosition: N,
+  renderTag: g,
+  disabled: _ = !1,
+  className: I
+}) {
+  const y = ee(), A = T(null), [F, O] = z(!1), [U, j] = z(""), G = de(() => new Map(f.map((S) => [S.value, S])), [f]), L = de(() => new Set(d), [d]), [X, se] = z(/* @__PURE__ */ new Set()), H = _ || c, V = F && !H, Z = h !== void 0 && d.length >= h, re = d.slice(0, u === void 0 ? void 0 : Math.max(0, u)), Q = de(() => r && U.trim() ? Se(f, U, i) : p ? [...f].sort((S, P) => Number(X.has(P.value)) - Number(X.has(S.value))) : f, [f, U, r, i, p, X]), B = Q.slice(0, v), ae = (S) => !!S.disabled || Z && !L.has(S.value), { active: C, setActive: K, move: R } = xe(B, ae), W = V && B[C] ? `${y}-${C}` : void 0;
+  function le() {
+    O(!1), j(""), K(-1);
+  }
+  q(() => {
+    H && le();
+  }, [H]);
+  function he() {
+    if (!H) {
+      if (F) return le();
+      se(L), O(!0), K(r ? -1 : 0);
+    }
+  }
+  function me(S) {
+    var P;
+    S.nativeEvent.isComposing || H || (S.key === "Escape" ? (S.preventDefault(), le(), (P = A.current) == null || P.focus()) : S.key === "ArrowUp" || S.key === "ArrowDown" || !r && (S.key === "Home" || S.key === "End") ? (S.preventDefault(), R(S.key)) : S.key === "Enter" || !r && S.key === " " ? (S.preventDefault(), B[C] && te(B[C].value)) : S.key === "Backspace" && l && !U && d.length && (S.preventDefault(), te(d[d.length - 1])));
+  }
+  const ce = f.length > 8 || h !== void 0 || Q.length > B.length;
+  function te(S) {
+    var P;
+    H || (P = G.get(S)) != null && P.disabled || (L.has(S) ? b(d.filter((J) => J !== S)) : Z || b([...d, S]));
+  }
+  return /* @__PURE__ */ k(Y, { children: [
+    /* @__PURE__ */ k(
+      "div",
+      {
+        id: n,
+        ref: A,
+        role: "combobox",
+        tabIndex: H ? -1 : 0,
+        "aria-busy": c || void 0,
+        "aria-invalid": s || void 0,
+        "aria-describedby": a,
+        "aria-label": e,
+        "aria-disabled": H,
+        "aria-expanded": V,
+        "aria-controls": V ? y : void 0,
+        "aria-activedescendant": W,
+        className: E("air-select-trigger", o === "sm" && "air-select-trigger--sm", I),
+        onClick: he,
+        onKeyDown: (S) => {
+          if (!(H || S.target !== S.currentTarget || S.nativeEvent.isComposing)) {
+            if (V) return me(S);
+            ["Enter", " ", "ArrowDown", "ArrowUp"].includes(S.key) && (S.preventDefault(), he());
+          }
+        },
+        children: [
+          /* @__PURE__ */ k("div", { className: "air-multi-tags", children: [
+            d.length === 0 ? /* @__PURE__ */ t("span", { className: "air-select-trigger__placeholder", children: w }) : re.map((S) => {
+              const P = G.get(S);
+              return /* @__PURE__ */ k("span", { ref: pe, className: "air-multi-tag", children: [
+                /* @__PURE__ */ t("span", { children: g ? g(S, P) : (P == null ? void 0 : P.label) ?? String(S) }),
+                l && /* @__PURE__ */ t(
+                  "button",
+                  {
+                    type: "button",
+                    className: "air-multi-tag__remove",
+                    disabled: H || (P == null ? void 0 : P.disabled),
+                    "aria-label": `移除 ${(P == null ? void 0 : P.label) ?? String(S)}`,
+                    onClick: (J) => {
+                      J.stopPropagation(), te(S);
+                    },
+                    children: /* @__PURE__ */ t(M, { name: "X", size: 12 })
+                  }
+                )
+              ] }, String(S));
+            }),
+            re.length < d.length && /* @__PURE__ */ k("span", { ref: pe, className: "air-multi-tag", children: [
+              "+",
+              d.length - re.length
+            ] })
+          ] }),
+          m && !H && d.some((S) => {
+            var P;
+            return !((P = G.get(S)) != null && P.disabled);
+          }) && /* @__PURE__ */ t(
+            "button",
+            {
+              type: "button",
+              className: "air-multi-tag__remove",
+              "aria-label": "清空全部",
+              onClick: (S) => {
+                S.stopPropagation(), b(d.filter((P) => {
+                  var J;
+                  return (J = G.get(P)) == null ? void 0 : J.disabled;
+                }));
+              },
+              children: /* @__PURE__ */ t(M, { name: "X", size: 14 })
+            }
+          ),
+          c ? /* @__PURE__ */ t(ue, { size: 14, label: "" }) : /* @__PURE__ */ t(M, { name: "ChevronDown", size: 15, className: "air-select-trigger__caret" })
+        ]
+      }
+    ),
+    /* @__PURE__ */ k(
+      fe,
+      {
+        open: V,
+        anchor: A,
+        id: y,
+        activeId: W,
+        label: e,
+        multiple: !0,
+        onDismiss: le,
+        children: [
+          r && /* @__PURE__ */ t("div", { className: "air-dropdown__search", children: /* @__PURE__ */ t(
+            "input",
+            {
+              "aria-controls": y,
+              "aria-activedescendant": W,
+              "aria-label": "筛选" + e,
+              value: U,
+              placeholder: h !== void 0 ? `${x}（已选 ${d.length}/${h}）` : x,
+              onChange: (S) => {
+                j(S.target.value), K(0);
+              },
+              onKeyDown: me
+            }
+          ) }),
+          /* @__PURE__ */ t(Ue, { itemCount: B.length, children: B.length === 0 ? /* @__PURE__ */ t("div", { className: "air-dropdown__empty", children: D }) : B.map((S, P) => {
+            const J = L.has(S.value), ve = ae(S);
+            return /* @__PURE__ */ k(
+              "button",
+              {
+                id: `${y}-${P}`,
+                type: "button",
+                role: "option",
+                tabIndex: -1,
+                "data-value": String(S.value),
+                disabled: ve,
+                "aria-selected": J,
+                "data-active": P === C ? "true" : void 0,
+                className: E(
+                  "air-dropdown__option",
+                  N === "below" && "air-dropdown__option--stacked",
+                  J && "air-dropdown__option--selected"
+                ),
+                onMouseEnter: () => !ve && K(P),
+                onClick: (be) => {
+                  be.detail === 0 && !ve && te(S.value);
+                },
+                onMouseDown: (be) => {
+                  be.button !== 0 || ve || (be.preventDefault(), te(S.value));
+                },
+                children: [
+                  /* @__PURE__ */ k("span", { className: "air-dropdown__option-main", children: [
+                    J && /* @__PURE__ */ t(M, { name: "Check", size: 14 }),
+                    S.icon,
+                    /* @__PURE__ */ t("span", { className: "air-dropdown__option-label", children: S.label })
+                  ] }),
+                  S.hint && /* @__PURE__ */ t("span", { className: "air-dropdown__option-hint", children: S.hint })
+                ]
+              },
+              String(S.value)
+            );
+          }) }),
+          ce && /* @__PURE__ */ k("div", { className: "air-dropdown__footer", children: [
+            /* @__PURE__ */ t("span", { children: Q.length > B.length ? `显示前 ${B.length} / ${Q.length} 项` : `共 ${Q.length} 项` }),
+            /* @__PURE__ */ t("span", { children: h !== void 0 ? `已选 ${d.length} / ${h}` : `已选 ${d.length} 项` })
+          ] })
+        ]
+      }
+    )
+  ] });
 }
-function ge({
+function ze(e) {
+  if (e.target !== e.currentTarget) return !1;
+  const { left: n, top: a, right: r, bottom: i } = e.currentTarget.getBoundingClientRect();
+  return e.clientX < n || e.clientX >= r || e.clientY < a || e.clientY >= i;
+}
+function ye({
   open: e,
   onClose: n,
-  title: i,
+  title: a,
   description: r,
-  footer: s,
+  footer: i,
   size: c = "md",
-  header: l,
-  width: a,
-  ariaLabel: f,
-  initialFocus: o,
-  dismissible: h = !0,
-  hideCloseButton: u = !1,
-  closeOnBackdrop: d = !0,
+  header: s,
+  width: o,
+  ariaLabel: u,
+  initialFocus: l,
+  dismissible: m = !0,
+  hideCloseButton: d = !1,
+  closeOnBackdrop: f = !0,
   keepMounted: b = !0,
-  className: v,
-  children: D
+  className: w,
+  children: x
 }) {
-  const N = re(), g = T(null), m = T(!1), { present: w, leaving: _, content: x } = ke(
+  const D = ee(), h = T(null), v = T(!1), { present: p, leaving: N, content: g } = _e(
     e,
-    g,
-    /* @__PURE__ */ y(ne, { children: [
-      (l !== void 0 || i !== void 0 || !u) && /* @__PURE__ */ y("div", { className: "air-dialog__header", children: [
-        l ?? /* @__PURE__ */ y("div", { children: [
-          i !== void 0 && /* @__PURE__ */ t("h3", { id: N, className: "air-dialog__title", children: i }),
+    h,
+    /* @__PURE__ */ k(Y, { children: [
+      (s !== void 0 || a !== void 0 || !d) && /* @__PURE__ */ k("div", { className: "air-dialog__header", children: [
+        s ?? /* @__PURE__ */ k("div", { children: [
+          a !== void 0 && /* @__PURE__ */ t("h3", { id: D, className: "air-dialog__title", children: a }),
           r !== void 0 && /* @__PURE__ */ t("p", { className: "air-dialog__desc", children: r })
         ] }),
-        !u && /* @__PURE__ */ t(
-          ae,
+        !d && /* @__PURE__ */ t(
+          ie,
           {
-            disabled: !h,
+            disabled: !m,
             label: "关闭弹窗",
             size: "sm",
             variant: "ghost",
             onClick: n,
-            children: /* @__PURE__ */ t(te, { size: 16 })
+            children: /* @__PURE__ */ t(M, { name: "X", size: 16 })
           }
         )
       ] }),
-      /* @__PURE__ */ t("div", { className: "air-dialog__body", children: D }),
-      s !== void 0 && /* @__PURE__ */ t("div", { className: "air-dialog__footer", children: s })
+      /* @__PURE__ */ t("div", { className: "air-dialog__body", children: x }),
+      i !== void 0 && /* @__PURE__ */ t("div", { className: "air-dialog__footer", children: i })
     ] })
   );
-  return F(() => {
-    const S = g.current;
+  return $(() => {
+    const _ = h.current;
     return () => {
-      S != null && S.open && S.close();
+      _ != null && _.open && _.close();
     };
-  }, []), F(() => {
-    var L;
-    const S = g.current;
-    S && (e ? S.open || (S.showModal(), o && ((L = S.querySelector(o)) == null || L.focus())) : S.open && S.close());
-  }, [e, o]), /* @__PURE__ */ t(
+  }, []), $(() => {
+    var I;
+    const _ = h.current;
+    _ && (e ? _.open || (_.showModal(), l && ((I = _.querySelector(l)) == null || I.focus())) : _.open && _.close());
+  }, [e, l]), /* @__PURE__ */ t(
     "dialog",
     {
-      ref: g,
-      "aria-hidden": _ || void 0,
-      "data-air-leaving": _ || void 0,
-      inert: _ || void 0,
-      "aria-label": f,
-      style: { width: a },
-      "aria-labelledby": i && l === void 0 ? N : void 0,
+      ref: h,
+      "aria-hidden": N || void 0,
+      "data-air-leaving": N || void 0,
+      inert: N || void 0,
+      "aria-label": u,
+      style: { width: o },
+      "aria-labelledby": a && s === void 0 ? D : void 0,
       className: E(
         "air-dialog",
         c === "sm" && "air-dialog--sm",
         c === "lg" && "air-dialog--lg",
-        v
+        w
       ),
-      onCancel: (S) => {
-        S.preventDefault(), e && h && n();
+      onCancel: (_) => {
+        _.preventDefault(), e && m && n();
       },
-      onPointerDownCapture: (S) => {
-        m.current = d && S.button === 0 && Me(S);
+      onPointerDownCapture: (_) => {
+        v.current = f && _.button === 0 && ze(_);
       },
-      onClick: (S) => {
-        d && m.current && Me(S) && e && h && n();
+      onClick: (_) => {
+        f && v.current && ze(_) && e && m && n();
       },
-      children: (w || b) && x
+      children: (p || b) && g
     }
   );
 }
-function ct({
+function mr({
   open: e,
   title: n,
-  message: i,
+  message: a,
   details: r,
-  confirmLabel: s = "确认继续",
+  confirmLabel: i = "确认继续",
   cancelLabel: c = "取消",
-  danger: l = !1,
-  loading: a = !1,
-  onConfirm: f,
-  onCancel: o
+  danger: s = !1,
+  loading: o = !1,
+  onConfirm: u,
+  onCancel: l
 }) {
-  return /* @__PURE__ */ y(
-    ge,
+  return /* @__PURE__ */ k(
+    ye,
     {
       open: e,
-      onClose: o,
+      onClose: l,
       initialFocus: "[data-cancel]",
-      dismissible: !a,
+      dismissible: !o,
       title: n,
       size: "sm",
-      footer: /* @__PURE__ */ y(ne, { children: [
-        /* @__PURE__ */ t(se, { "data-cancel": !0, variant: "secondary", onClick: o, disabled: a, children: c }),
-        /* @__PURE__ */ t(se, { variant: l ? "danger" : "primary", onClick: f, loading: a, children: s })
+      footer: /* @__PURE__ */ k(Y, { children: [
+        /* @__PURE__ */ t(oe, { "data-cancel": !0, variant: "secondary", onClick: l, disabled: o, children: c }),
+        /* @__PURE__ */ t(oe, { variant: s ? "danger" : "primary", onClick: u, loading: o, children: i })
       ] }),
       children: [
-        /* @__PURE__ */ t("div", { style: { fontSize: "var(--air-text-base)", color: "var(--air-muted)", lineHeight: 1.6 }, children: i }),
-        r && r.length > 0 && /* @__PURE__ */ t("ul", { className: "air-confirm-details", children: r.map((h, u) => /* @__PURE__ */ t("li", { children: h }, u)) })
+        /* @__PURE__ */ t("div", { style: { fontSize: "var(--air-text-base)", color: "var(--air-muted)", lineHeight: 1.6 }, children: a }),
+        r && r.length > 0 && /* @__PURE__ */ t("ul", { className: "air-confirm-details", children: r.map((m, d) => /* @__PURE__ */ t("li", { children: m }, d)) })
       ]
     }
   );
 }
-const Ve = Ie(null), Kt = ({ children: e }) => {
-  const [n, i] = A(), r = T(void 0), s = ie((l) => {
-    var a;
-    (a = r.current) == null || a.call(r, l), r.current = void 0, i(void 0);
-  }, []), c = ie(
-    (l) => new Promise((a) => {
-      var f;
-      (f = r.current) == null || f.call(r, !1), r.current = a, i(l);
+const Ke = Te(null), Rr = ({ children: e }) => {
+  const [n, a] = z(), r = T(void 0), i = ne((s) => {
+    var o;
+    (o = r.current) == null || o.call(r, s), r.current = void 0, a(void 0);
+  }, []), c = ne(
+    (s) => new Promise((o) => {
+      var u;
+      (u = r.current) == null || u.call(r, !1), r.current = o, a(s);
     }),
     []
   );
-  return V(() => {
-    const l = () => s(!1);
-    return window.addEventListener("popstate", l), () => {
-      var a;
-      window.removeEventListener("popstate", l), (a = r.current) == null || a.call(r, !1);
+  return q(() => {
+    const s = () => i(!1);
+    return window.addEventListener("popstate", s), () => {
+      var o;
+      window.removeEventListener("popstate", s), (o = r.current) == null || o.call(r, !1);
     };
-  }, [s]), /* @__PURE__ */ y(Ve.Provider, { value: c, children: [
+  }, [i]), /* @__PURE__ */ k(Ke.Provider, { value: c, children: [
     e,
     /* @__PURE__ */ t(
-      ct,
+      mr,
       {
         ...n ?? { title: null, message: null },
         open: !!n,
-        onCancel: () => s(!1),
-        onConfirm: () => s(!0)
+        onCancel: () => i(!1),
+        onConfirm: () => i(!0)
       }
     )
   ] });
-}, Ft = () => {
-  const e = Te(Ve);
+}, qr = () => {
+  const e = Le(Ke);
   if (!e) throw new Error("useConfirm requires ConfirmProvider");
   return e;
 };
-function Ht({
+function Gr({
   open: e,
   commands: n = [],
-  getResults: i,
+  getResults: a,
   placeholder: r = "搜索页面、命令或切换主题…",
-  className: s,
+  className: i,
   searchLabel: c = r,
-  emptyText: l = "没有匹配的命令",
-  footer: a,
-  onClose: f
+  emptyText: s = "没有匹配的命令",
+  footer: o,
+  onClose: u
 }) {
-  const o = re(), h = T(null), [u, d] = A(""), [b, v] = A(0), D = oe(() => {
+  const l = ee(), m = T(null), [d, f] = z(""), [b, w] = z(0), x = de(() => {
     if (!e) return [];
-    if (i) return i(u, n);
-    const m = u.trim().toLowerCase();
-    return m ? n.filter(
-      (w) => [w.label, w.group, w.hint, ...w.keywords ?? []].join(" ").toLowerCase().includes(m)
+    if (a) return a(d, n);
+    const v = d.trim().toLowerCase();
+    return v ? n.filter(
+      (p) => [p.label, p.group, p.hint, ...p.keywords ?? []].join(" ").toLowerCase().includes(v)
     ) : n;
-  }, [e, n, u, i]), N = D[b] && !D[b].disabled ? b : D.findIndex((m) => !m.disabled);
-  V(() => {
-    e || (d(""), v(0));
-  }, [e]), V(() => {
-    var m, w;
-    (w = (m = h.current) == null ? void 0 : m.querySelector('[data-active="true"]')) == null || w.scrollIntoView({ block: "nearest" });
-  }, [N, D.length]);
-  const g = (m) => {
-    !m || m.disabled || (f(), m.action());
+  }, [e, n, d, a]), D = x[b] && !x[b].disabled ? b : x.findIndex((v) => !v.disabled);
+  q(() => {
+    e || (f(""), w(0));
+  }, [e]), q(() => {
+    var v, p;
+    (p = (v = m.current) == null ? void 0 : v.querySelector('[data-active="true"]')) == null || p.scrollIntoView({ block: "nearest" });
+  }, [D, x.length]);
+  const h = (v) => {
+    !v || v.disabled || (u(), v.action());
   };
-  return /* @__PURE__ */ y(
-    ge,
+  return /* @__PURE__ */ k(
+    ye,
     {
       open: e,
       ariaLabel: "快速命令面板",
       initialFocus: "input",
-      onClose: f,
+      onClose: u,
       hideCloseButton: !0,
-      className: E("air-cmd-dialog", s),
-      footer: a,
+      className: E("air-cmd-dialog", i),
+      footer: o,
       children: [
-        /* @__PURE__ */ y("div", { className: "air-cmd__bar", children: [
-          /* @__PURE__ */ t(Le, { size: 16, style: { color: "var(--air-subtle)", flex: "none" } }),
+        /* @__PURE__ */ k("div", { className: "air-cmd__bar", children: [
+          /* @__PURE__ */ t(M, { name: "Search", size: 16, style: { color: "var(--air-subtle)", flex: "none" } }),
           /* @__PURE__ */ t(
             "input",
             {
               type: "search",
               "aria-label": c,
-              "aria-controls": o,
-              "aria-activedescendant": N < 0 ? void 0 : o + "-" + N,
+              "aria-controls": l,
+              "aria-activedescendant": D < 0 ? void 0 : l + "-" + D,
               className: "air-cmd__input",
               placeholder: r,
-              value: u,
-              onChange: (m) => {
-                d(m.target.value), v(0);
+              value: d,
+              onChange: (v) => {
+                f(v.target.value), w(0);
               },
-              onKeyDown: (m) => {
-                if (!(m.nativeEvent.isComposing || N < 0)) {
-                  if (m.key === "Enter")
-                    m.preventDefault(), g(D[N]);
-                  else if (m.key === "ArrowDown" || m.key === "ArrowUp") {
-                    m.preventDefault();
-                    const w = m.key === "ArrowDown" ? 1 : -1;
-                    let _ = N;
+              onKeyDown: (v) => {
+                if (!(v.nativeEvent.isComposing || D < 0)) {
+                  if (v.key === "Enter")
+                    v.preventDefault(), h(x[D]);
+                  else if (v.key === "ArrowDown" || v.key === "ArrowUp") {
+                    v.preventDefault();
+                    const p = v.key === "ArrowDown" ? 1 : -1;
+                    let N = D;
                     do
-                      _ = (_ + w + D.length) % D.length;
-                    while (D[_].disabled);
-                    v(_);
+                      N = (N + p + x.length) % x.length;
+                    while (x[N].disabled);
+                    w(N);
                   }
                 }
               }
@@ -1335,45 +1510,45 @@ function Ht({
           ),
           /* @__PURE__ */ t("kbd", { className: "air-kbd", children: "Esc" })
         ] }),
-        /* @__PURE__ */ y(
+        /* @__PURE__ */ k(
           "div",
           {
             className: "air-cmd__list",
-            id: o,
-            ref: h,
+            id: l,
+            ref: m,
             role: "listbox",
             "aria-label": "快捷指令列表",
             children: [
-              !D.length && /* @__PURE__ */ t("div", { className: "air-dropdown__empty", children: l }),
-              D.map((m, w) => {
-                var _;
-                return /* @__PURE__ */ y(Ge, { children: [
-                  m.group && m.group !== ((_ = D[w - 1]) == null ? void 0 : _.group) && /* @__PURE__ */ t("div", { className: "air-cmd__group", children: m.group }),
-                  /* @__PURE__ */ y(
+              !x.length && /* @__PURE__ */ t("div", { className: "air-dropdown__empty", children: s }),
+              x.map((v, p) => {
+                var N;
+                return /* @__PURE__ */ k(sr, { children: [
+                  v.group && v.group !== ((N = x[p - 1]) == null ? void 0 : N.group) && /* @__PURE__ */ t("div", { className: "air-cmd__group", children: v.group }),
+                  /* @__PURE__ */ k(
                     "button",
                     {
                       type: "button",
-                      id: o + "-" + w,
+                      id: l + "-" + p,
                       role: "option",
                       tabIndex: -1,
-                      disabled: m.disabled,
-                      "aria-selected": w === N,
-                      "data-active": w === N,
+                      disabled: v.disabled,
+                      "aria-selected": p === D,
+                      "data-active": p === D,
                       className: "air-cmd__item",
                       onMouseEnter: () => {
-                        m.disabled || v(w);
+                        v.disabled || w(p);
                       },
-                      onClick: () => g(m),
+                      onClick: () => h(v),
                       children: [
-                        /* @__PURE__ */ y("span", { className: "air-cmd__item-left", children: [
-                          m.icon,
-                          /* @__PURE__ */ t("span", { children: m.label })
+                        /* @__PURE__ */ k("span", { className: "air-cmd__item-left", children: [
+                          v.icon,
+                          /* @__PURE__ */ t("span", { children: v.label })
                         ] }),
-                        m.hint && /* @__PURE__ */ t("span", { className: "air-cmd__hint", children: m.hint })
+                        v.hint && /* @__PURE__ */ t("span", { className: "air-cmd__hint", children: v.hint })
                       ]
                     }
                   )
-                ] }, m.id);
+                ] }, v.id);
               })
             ]
           }
@@ -1382,100 +1557,100 @@ function Ht({
     }
   );
 }
-const je = Ie(null), dt = {
-  info: { icon: /* @__PURE__ */ t(Fe, { size: 16 }), color: "var(--air-accent)" },
-  success: { icon: /* @__PURE__ */ t(Ke, { size: 16 }), color: "var(--air-success)" },
-  warning: { icon: /* @__PURE__ */ t($e, { size: 16 }), color: "var(--air-warning)" },
-  danger: { icon: /* @__PURE__ */ t(Pe, { size: 16 }), color: "var(--air-danger)" }
+const Oe = Te(null), vr = {
+  info: { icon: /* @__PURE__ */ t(M, { name: "Info", size: 16 }), color: "var(--air-accent)" },
+  success: { icon: /* @__PURE__ */ t(M, { name: "CheckCircle2", size: 16 }), color: "var(--air-success)" },
+  warning: { icon: /* @__PURE__ */ t(M, { name: "AlertTriangle", size: 16 }), color: "var(--air-warning)" },
+  danger: { icon: /* @__PURE__ */ t(M, { name: "AlertCircle", size: 16 }), color: "var(--air-danger)" }
 };
-let ut = 1;
-function qt({
+let br = 1;
+function Xr({
   children: e,
   position: n = "top-center"
 }) {
-  const i = Ue(n === "bottom-right"), [r, s] = A([]), [c, l] = A(null), a = r.length > 0;
-  F(() => {
-    if (!a) return;
-    const d = () => {
-      var v;
-      return l(
-        ((v = document.activeElement) == null ? void 0 : v.closest("dialog[open]")) ?? Array.from(document.querySelectorAll("dialog[open]")).at(-1) ?? document.body
+  const a = Fe(n === "bottom-right"), [r, i] = z([]), [c, s] = z(null), o = r.length > 0;
+  $(() => {
+    if (!o) return;
+    const f = () => {
+      var w;
+      return s(
+        ((w = document.activeElement) == null ? void 0 : w.closest("dialog[open]")) ?? Array.from(document.querySelectorAll("dialog[open]")).at(-1) ?? document.body
       );
     };
-    d();
-    const b = new MutationObserver(d);
+    f();
+    const b = new MutationObserver(f);
     return b.observe(document.body, {
       subtree: !0,
       childList: !0,
       attributes: !0,
       attributeFilter: ["open"]
     }), () => b.disconnect();
-  }, [a]);
-  const f = T(/* @__PURE__ */ new Map()), o = ie((d) => {
-    window.clearTimeout(f.current.get(d)), f.current.delete(d), s((b) => b.filter((v) => v.id !== d));
+  }, [o]);
+  const u = T(/* @__PURE__ */ new Map()), l = ne((f) => {
+    window.clearTimeout(u.current.get(f)), u.current.delete(f), i((b) => b.filter((w) => w.id !== f));
   }, []);
-  F(() => {
-    const d = f.current;
+  $(() => {
+    const f = u.current;
     return () => {
-      d.forEach((b) => window.clearTimeout(b)), d.clear();
+      f.forEach((b) => window.clearTimeout(b)), f.clear();
     };
-  }, []), F(() => {
-    for (const [d, b] of f.current)
-      r.some((v) => v.id === d) || (window.clearTimeout(b), f.current.delete(d));
-    for (const d of r) {
-      if (f.current.has(d.id)) continue;
-      const b = d.durationMs ?? (d.loading ? 0 : 3200);
-      b > 0 && f.current.set(
-        d.id,
-        window.setTimeout(() => o(d.id), b)
+  }, []), $(() => {
+    for (const [f, b] of u.current)
+      r.some((w) => w.id === f) || (window.clearTimeout(b), u.current.delete(f));
+    for (const f of r) {
+      if (u.current.has(f.id)) continue;
+      const b = f.durationMs ?? (f.loading ? 0 : 3200);
+      b > 0 && u.current.set(
+        f.id,
+        window.setTimeout(() => l(f.id), b)
       );
     }
-  }, [r, o]);
-  const h = ie((d) => {
-    const b = ut++, v = d.tone ?? "info";
-    return s((D) => [...D.slice(-4), { ...d, id: b, tone: v }]), b;
-  }, []), u = ie((d, b) => {
-    (b.durationMs !== void 0 || b.loading !== void 0) && (window.clearTimeout(f.current.get(d)), f.current.delete(d)), s(
-      (v) => v.map(
-        (D) => D.id === d ? {
-          ...D,
+  }, [r, l]);
+  const m = ne((f) => {
+    const b = br++, w = f.tone ?? "info";
+    return i((x) => [...x.slice(-4), { ...f, id: b, tone: w }]), b;
+  }, []), d = ne((f, b) => {
+    (b.durationMs !== void 0 || b.loading !== void 0) && (window.clearTimeout(u.current.get(f)), u.current.delete(f)), i(
+      (w) => w.map(
+        (x) => x.id === f ? {
+          ...x,
           ...b,
-          id: d,
-          title: b.title ?? D.title,
-          tone: b.tone ?? D.tone
-        } : D
+          id: f,
+          title: b.title ?? x.title,
+          tone: b.tone ?? x.tone
+        } : x
       )
     );
   }, []);
-  return /* @__PURE__ */ y(je.Provider, { value: { push: h, update: u, dismiss: o }, children: [
+  return /* @__PURE__ */ k(Oe.Provider, { value: { push: m, update: d, dismiss: l }, children: [
     e,
-    a && c && Be(
+    o && c && Pe(
       /* @__PURE__ */ t(
         "div",
         {
-          ref: i,
+          ref: a,
           className: `air-toast-viewport air-toast-viewport--${n}`,
           "aria-live": "polite",
           "aria-atomic": "true",
-          children: r.map((d) => {
-            const b = dt[d.tone];
-            return /* @__PURE__ */ y("div", { ref: ve, className: "air-toast", role: "status", children: [
-              /* @__PURE__ */ t("span", { style: { color: b.color, marginTop: 2, flex: "none" }, children: d.loading ? /* @__PURE__ */ t(ce, { size: 14, label: "" }) : b.icon }),
-              /* @__PURE__ */ y("div", { style: { flex: 1, minWidth: 0 }, children: [
-                /* @__PURE__ */ t("div", { className: "air-toast__title", children: d.title }),
-                d.description && /* @__PURE__ */ t("div", { className: "air-toast__desc", children: d.description })
+          children: r.map((f) => {
+            const b = vr[f.tone];
+            return /* @__PURE__ */ k("div", { ref: pe, className: "air-toast", role: "status", children: [
+              /* @__PURE__ */ t("span", { style: { color: b.color, marginTop: 2, flex: "none" }, children: f.loading ? /* @__PURE__ */ t(ue, { size: 14, label: "" }) : b.icon }),
+              /* @__PURE__ */ k("div", { style: { flex: 1, minWidth: 0 }, children: [
+                /* @__PURE__ */ t("div", { className: "air-toast__title", children: f.title }),
+                f.description && /* @__PURE__ */ t("div", { className: "air-toast__desc", children: f.description })
               ] }),
               /* @__PURE__ */ t(
-                ae,
+                ie,
                 {
                   label: "关闭通知",
                   size: "sm",
                   variant: "ghost",
-                  onClick: () => o(d.id),
-                  children: /* @__PURE__ */ t(te, { size: 14 })
+                  onClick: () => l(f.id),
+                  children: /* @__PURE__ */ t(M, { name: "X", size: 14 })
                 }
               )
-            ] }, d.id);
+            ] }, f.id);
           })
         }
       ),
@@ -1483,379 +1658,381 @@ function qt({
     )
   ] });
 }
-function Bt() {
-  const e = Te(je);
+function Vr() {
+  const e = Le(Oe);
   if (!e)
     throw new Error("useToast must be used inside <ToastProvider>");
   return e;
 }
-const ft = {
-  info: /* @__PURE__ */ t(Fe, { size: 16 }),
-  success: /* @__PURE__ */ t(Ke, { size: 16 }),
-  warning: /* @__PURE__ */ t($e, { size: 16 }),
-  danger: /* @__PURE__ */ t(Pe, { size: 16 })
+const gr = {
+  info: /* @__PURE__ */ t(M, { name: "Info", size: 16 }),
+  success: /* @__PURE__ */ t(M, { name: "CheckCircle2", size: 16 }),
+  warning: /* @__PURE__ */ t(M, { name: "AlertTriangle", size: 16 }),
+  danger: /* @__PURE__ */ t(M, { name: "AlertCircle", size: 16 })
 };
-function Ot({
+function Wr({
   tone: e = "info",
   title: n,
-  children: i,
+  children: a,
   action: r,
-  onDismiss: s,
+  onDismiss: i,
   className: c
 }) {
-  return /* @__PURE__ */ y("div", { className: E("air-banner", `air-banner--${e}`, c), role: "status", children: [
-    /* @__PURE__ */ y("div", { className: "air-banner__main", children: [
-      /* @__PURE__ */ t("span", { className: "air-banner__icon", "aria-hidden": "true", children: ft[e] }),
-      /* @__PURE__ */ y("div", { children: [
+  return /* @__PURE__ */ k("div", { className: E("air-banner", `air-banner--${e}`, c), role: "status", children: [
+    /* @__PURE__ */ k("div", { className: "air-banner__main", children: [
+      /* @__PURE__ */ t("span", { className: "air-banner__icon", "aria-hidden": "true", children: gr[e] }),
+      /* @__PURE__ */ k("div", { children: [
         n !== void 0 && /* @__PURE__ */ t("div", { className: "air-banner__title", children: n }),
-        /* @__PURE__ */ t("div", { children: i })
+        /* @__PURE__ */ t("div", { children: a })
       ] })
     ] }),
-    /* @__PURE__ */ y("div", { style: { display: "flex", alignItems: "center", gap: 6, flex: "none" }, children: [
+    /* @__PURE__ */ k("div", { style: { display: "flex", alignItems: "center", gap: 6, flex: "none" }, children: [
       r,
-      s && /* @__PURE__ */ t(ae, { label: "关闭提示", size: "sm", variant: "ghost", onClick: s, children: /* @__PURE__ */ t(te, { size: 14 }) })
+      i && /* @__PURE__ */ t(ie, { label: "关闭提示", size: "sm", variant: "ghost", onClick: i, children: /* @__PURE__ */ t(M, { name: "X", size: 14 }) })
     ] })
   ] });
 }
-function ht({
+function pr({
   open: e,
   keepMounted: n,
-  children: i
+  children: a
 }) {
-  const r = T(null), { present: s, content: c } = ke(e, r, i);
-  return !n && !s ? null : /* @__PURE__ */ t("div", { ref: r, className: "air-fold", "data-open": e, hidden: !s, inert: !e, children: /* @__PURE__ */ t("div", { children: /* @__PURE__ */ t("div", { className: "air-accordion__content", children: c }) }) });
+  const r = T(null), { present: i, content: c } = _e(e, r, a);
+  return !n && !i ? null : /* @__PURE__ */ t("div", { ref: r, className: "air-fold", "data-open": e, hidden: !i, inert: !e, children: /* @__PURE__ */ t("div", { children: /* @__PURE__ */ t("div", { className: "air-accordion__content", children: c }) }) });
 }
-function mt({
+function yr({
   items: e,
   openIds: n,
-  onOpenChange: i,
+  onOpenChange: a,
   keepMounted: r,
-  defaultOpenIds: s = [],
+  defaultOpenIds: i = [],
   multiple: c = !0,
-  className: l
+  className: s
 }) {
-  const [a, f] = A(s), o = n ?? a, h = (u) => {
-    const d = o.includes(u) ? o.filter((b) => b !== u) : c ? [...o, u] : [u];
-    n === void 0 && f(d), i == null || i(d);
+  const [o, u] = z(i), l = n ?? o, m = (d) => {
+    const f = l.includes(d) ? l.filter((b) => b !== d) : c ? [...l, d] : [d];
+    n === void 0 && u(f), a == null || a(f);
   };
-  return /* @__PURE__ */ t("div", { className: E("air-accordion", l), children: e.map((u) => {
-    const d = o.includes(u.id);
-    return /* @__PURE__ */ y(
+  return /* @__PURE__ */ t("div", { className: E("air-accordion", s), children: e.map((d) => {
+    const f = l.includes(d.id);
+    return /* @__PURE__ */ k(
       "div",
       {
-        className: E("air-accordion__item", d && "air-accordion__item--open"),
+        className: E("air-accordion__item", f && "air-accordion__item--open"),
         children: [
-          /* @__PURE__ */ y(
+          /* @__PURE__ */ k(
             "button",
             {
               type: "button",
               className: "air-accordion__trigger",
-              "aria-expanded": d,
-              onClick: () => h(u.id),
+              "aria-expanded": f,
+              onClick: () => m(d.id),
               children: [
-                /* @__PURE__ */ t("span", { children: u.title }),
-                /* @__PURE__ */ t(Ne, { size: 16, className: "air-accordion__chevron" })
+                /* @__PURE__ */ t("span", { children: d.title }),
+                /* @__PURE__ */ t(M, { name: "ChevronDown", size: 16, className: "air-accordion__chevron" })
               ]
             }
           ),
-          /* @__PURE__ */ t(ht, { open: d, keepMounted: r, children: u.content })
+          /* @__PURE__ */ t(pr, { open: f, keepMounted: r, children: d.content })
         ]
       },
-      u.id
+      d.id
     );
   }) });
 }
-function Ut({ icon: e, title: n, description: i, action: r, className: s }) {
-  return /* @__PURE__ */ y("div", { className: E("air-empty", s), children: [
+function jr({ icon: e, title: n, description: a, action: r, className: i }) {
+  return /* @__PURE__ */ k("div", { className: E("air-empty", i), children: [
     e && /* @__PURE__ */ t("div", { className: "air-empty__icon", children: e }),
     /* @__PURE__ */ t("h4", { className: "air-empty__title", children: n }),
-    i && /* @__PURE__ */ t("p", { className: "air-empty__desc", children: i }),
+    a && /* @__PURE__ */ t("p", { className: "air-empty__desc", children: a }),
     r && /* @__PURE__ */ t("div", { style: { marginTop: 8 }, children: r })
   ] });
 }
-function Wt({ mode: e, onChange: n, size: i = "sm" }) {
+function Qr({ mode: e, onChange: n, size: a = "sm" }) {
   return /* @__PURE__ */ t(
-    lt,
+    fr,
     {
       ariaLabel: "外观模式",
-      size: i,
+      size: a,
       value: e,
       onChange: n,
       options: [
-        { value: "light", label: "浅色", icon: /* @__PURE__ */ t(Ye, { size: 13 }) },
-        { value: "dark", label: "深色", icon: /* @__PURE__ */ t(Je, { size: 13 }) },
-        { value: "system", label: "系统", icon: /* @__PURE__ */ t(Ze, { size: 13 }) }
+        { value: "light", label: "浅色", icon: /* @__PURE__ */ t(M, { name: "Sun", size: 13 }) },
+        { value: "dark", label: "深色", icon: /* @__PURE__ */ t(M, { name: "Moon", size: 13 }) },
+        { value: "system", label: "系统", icon: /* @__PURE__ */ t(M, { name: "Monitor", size: 13 }) }
       ]
     }
   );
 }
-const Rt = ({ shortcut: e, ...n }) => {
-  const i = T(null);
-  V(() => {
+const Yr = ({ shortcut: e, ...n }) => {
+  const a = T(null);
+  q(() => {
     if (!e) return;
-    function s(c) {
-      var a;
+    function i(c) {
+      var o;
       if (c.key !== e || c.isComposing || c.defaultPrevented || c.metaKey || c.ctrlKey || c.altKey || c.target instanceof Element && c.target.closest("input,textarea,select,[contenteditable=true]"))
         return;
-      const l = (a = i.current) == null ? void 0 : a.querySelector("input");
-      !l || l.disabled || !l.getClientRects().length || document.querySelector("dialog[open]") && !l.closest("dialog[open]") || (c.preventDefault(), l.focus());
+      const s = (o = a.current) == null ? void 0 : o.querySelector("input");
+      !s || s.disabled || !s.getClientRects().length || document.querySelector("dialog[open]") && !s.closest("dialog[open]") || (c.preventDefault(), s.focus());
     }
-    return document.addEventListener("keydown", s), () => document.removeEventListener("keydown", s);
+    return document.addEventListener("keydown", i), () => document.removeEventListener("keydown", i);
   }, [e]);
   const r = /* @__PURE__ */ t(
-    _e,
+    Ne,
     {
       type: "search",
-      leftSlot: /* @__PURE__ */ t(Le, { size: 15 }),
+      leftSlot: /* @__PURE__ */ t(M, { name: "Search", size: 15 }),
       rightSlot: e && /* @__PURE__ */ t("kbd", { className: "air-kbd", children: e }),
       ...n
     }
   );
-  return e ? /* @__PURE__ */ t("div", { ref: i, children: r }) : r;
-}, Vt = ({
+  return e ? /* @__PURE__ */ t("div", { ref: a, children: r }) : r;
+}, Zr = ({
   value: e,
   options: n,
-  onChange: i,
+  onChange: a,
   selectionOnly: r,
-  maxVisible: s = 80,
+  maxVisible: i = 80,
   emptyText: c = "没有匹配的选项",
-  filterOption: l,
-  disabled: a,
-  readOnly: f,
-  ...o
+  filterOption: s,
+  disabled: o,
+  readOnly: u,
+  ...l
 }) => {
-  const h = re(), u = T(null), [d, b] = A(null), v = d !== null && !a && !f;
-  V(() => {
-    (a || f) && S();
-  }, [a, f]);
-  const D = n.find((p) => p.value === e), N = v ? Ee(n, d, l).slice(0, s) : [], { active: g, setActive: m, move: w } = Ce(N, (p) => !!p.disabled), _ = N[g] ? h + "-" + g : void 0;
-  function x() {
-    v || a || f || (b(r && D ? "" : e), m(-1));
+  const m = ee(), d = T(null), [f, b] = z(null), w = f !== null && !o && !u;
+  q(() => {
+    (o || u) && _();
+  }, [o, u]);
+  const x = n.find((y) => y.value === e), D = w ? Se(n, f, s).slice(0, i) : [], { active: h, setActive: v, move: p } = xe(D, (y) => !!y.disabled), N = D[h] ? m + "-" + h : void 0;
+  function g() {
+    w || o || u || (b(r && x ? "" : e), v(-1));
   }
-  function S() {
-    b(null), m(-1);
+  function _() {
+    b(null), v(-1);
   }
-  function L(p) {
-    !p || p.disabled || (i(p.value), S());
+  function I(y) {
+    !y || y.disabled || (a(y.value), _());
   }
-  return /* @__PURE__ */ y(ne, { children: [
+  return /* @__PURE__ */ k(Y, { children: [
     /* @__PURE__ */ t(
-      _e,
+      Ne,
       {
-        ...o,
-        ref: u,
+        ...l,
+        ref: d,
         role: "combobox",
         autoComplete: "off",
         "aria-autocomplete": "list",
-        disabled: a,
-        readOnly: f,
-        "aria-expanded": v,
-        "aria-controls": v ? h : void 0,
-        "aria-activedescendant": _,
-        value: v ? d : (D == null ? void 0 : D.label) ?? e,
-        placeholder: v && D ? D.label : o.placeholder,
-        onFocus: (p) => {
-          var z;
-          (z = o.onFocus) == null || z.call(o, p), x();
+        disabled: o,
+        readOnly: u,
+        "aria-expanded": w,
+        "aria-controls": w ? m : void 0,
+        "aria-activedescendant": N,
+        value: w ? f : (x == null ? void 0 : x.label) ?? e,
+        placeholder: w && x ? x.label : l.placeholder,
+        onFocus: (y) => {
+          var A;
+          (A = l.onFocus) == null || A.call(l, y), g();
         },
-        onClick: (p) => {
-          var z;
-          (z = o.onClick) == null || z.call(o, p), x();
+        onClick: (y) => {
+          var A;
+          (A = l.onClick) == null || A.call(l, y), g();
         },
         onClear: () => {
-          var p, z;
-          (p = o.onClear) == null || p.call(o), i(""), b(""), m(-1), (z = u.current) == null || z.focus();
+          var y, A;
+          (y = l.onClear) == null || y.call(l), a(""), b(""), v(-1), (A = d.current) == null || A.focus();
         },
-        onChange: (p) => {
-          const z = p.target.value;
-          b(z), m(0), r || i(z);
+        onChange: (y) => {
+          const A = y.target.value;
+          b(A), v(0), r || a(A);
         },
-        onKeyDown: (p) => {
-          var z;
-          (z = o.onKeyDown) == null || z.call(o, p), !(p.defaultPrevented || p.nativeEvent.isComposing) && (p.key === "Escape" && v && (p.preventDefault(), p.stopPropagation(), S()), p.key === "Enter" && v && (p.preventDefault(), L(g < 0 ? N.find((P) => !P.disabled) : N[g])), (p.key === "ArrowDown" || p.key === "ArrowUp") && (p.preventDefault(), x(), v ? w(p.key) : m(0)));
+        onKeyDown: (y) => {
+          var A;
+          (A = l.onKeyDown) == null || A.call(l, y), !(y.defaultPrevented || y.nativeEvent.isComposing) && (y.key === "Escape" && w && (y.preventDefault(), y.stopPropagation(), _()), y.key === "Enter" && w && (y.preventDefault(), I(h < 0 ? D.find((F) => !F.disabled) : D[h])), (y.key === "ArrowDown" || y.key === "ArrowUp") && (y.preventDefault(), g(), w ? p(y.key) : v(0)));
         }
       }
     ),
     /* @__PURE__ */ t(
-      de,
+      fe,
       {
-        open: v,
-        anchor: u,
-        id: h,
-        activeId: _,
-        label: o["aria-label"] ?? o.placeholder ?? "建议",
-        onDismiss: S,
-        children: /* @__PURE__ */ y("div", { className: "air-dropdown__list", children: [
-          N.map((p, z) => /* @__PURE__ */ y(
+        open: w,
+        anchor: d,
+        id: m,
+        activeId: N,
+        label: l["aria-label"] ?? l.placeholder ?? "建议",
+        onDismiss: _,
+        children: /* @__PURE__ */ k("div", { className: "air-dropdown__list", children: [
+          D.map((y, A) => /* @__PURE__ */ k(
             "button",
             {
               type: "button",
               className: "air-dropdown__option",
               role: "option",
-              "aria-selected": e === p.value,
-              id: h + "-" + z,
-              disabled: p.disabled,
+              "aria-selected": e === y.value,
+              id: m + "-" + A,
+              disabled: y.disabled,
               tabIndex: -1,
-              "data-active": z === g,
-              onMouseEnter: () => !p.disabled && m(z),
-              onClick: () => L(p),
+              "data-active": A === h,
+              onMouseEnter: () => !y.disabled && v(A),
+              onClick: () => I(y),
               children: [
-                p.label,
-                p.hint && /* @__PURE__ */ t("small", { children: p.hint })
+                y.label,
+                y.hint && /* @__PURE__ */ t("small", { children: y.hint })
               ]
             },
-            p.value
+            y.value
           )),
-          !N.length && /* @__PURE__ */ t("div", { className: "air-dropdown__empty", children: c })
+          !D.length && /* @__PURE__ */ t("div", { className: "air-dropdown__empty", children: c })
         ] })
       }
     )
   ] });
-}, jt = ({
+}, Jr = ({
   value: e,
   onChange: n,
-  min: i,
+  min: a,
   max: r,
-  step: s = 1,
+  step: i = 1,
   precision: c,
-  allowEmpty: l = !1,
-  controls: a = !0,
-  onClear: f,
-  disabled: o,
-  readOnly: h,
-  ...u
+  allowEmpty: s = !1,
+  controls: o = !0,
+  onClear: u,
+  disabled: l,
+  readOnly: m,
+  ...d
 }) => {
-  const [d, b] = A(null), v = (g) => {
-    const m = Math.max(0, Math.min(100, c ?? 12));
-    return Math.max(i ?? -1 / 0, Math.min(r ?? 1 / 0, Number(g.toFixed(m))));
+  const [f, b] = z(null), w = (h) => {
+    const v = Math.max(0, Math.min(100, c ?? 12));
+    return Math.max(a ?? -1 / 0, Math.min(r ?? 1 / 0, Number(h.toFixed(v))));
   };
-  function D(g) {
-    if (o || h) return;
-    const m = d && Number.isFinite(Number(d)) ? Number(d) : e ?? 0;
-    b(null), n(v(m + g * s));
+  function x(h) {
+    if (l || m) return;
+    const v = f && Number.isFinite(Number(f)) ? Number(f) : e ?? 0;
+    b(null), n(w(v + h * i));
   }
-  const N = (g, m) => /* @__PURE__ */ t(
+  const D = (h, v) => /* @__PURE__ */ t(
     "button",
     {
       className: "air-inline-action",
       type: "button",
-      disabled: o || h || m !== void 0 && e === m && d === null,
-      "aria-label": g > 0 ? "增加" : "减少",
-      onMouseDown: (w) => w.preventDefault(),
-      onClick: () => D(g),
-      children: g > 0 ? "+" : "−"
+      disabled: l || m || v !== void 0 && e === v && f === null,
+      "aria-label": h > 0 ? "增加" : "减少",
+      onMouseDown: (p) => p.preventDefault(),
+      onClick: () => x(h),
+      children: h > 0 ? "+" : "−"
     }
   );
   return /* @__PURE__ */ t(
-    _e,
+    Ne,
     {
-      ...u,
+      ...d,
       type: "number",
-      value: d ?? e ?? "",
-      onClear: f && (() => {
-        b(null), f();
+      value: f ?? e ?? "",
+      onClear: u && (() => {
+        b(null), u();
       }),
-      min: i,
+      min: a,
       max: r,
-      step: s,
-      disabled: o,
-      readOnly: h,
-      leftSlot: a ? N(-1, i) : u.leftSlot,
-      rightSlot: a ? N(1, r) : u.rightSlot,
-      onChange: (g) => {
-        const m = g.target.valueAsNumber;
-        b(g.target.value), Number.isFinite(m) && v(m) === m && n(m);
+      step: i,
+      disabled: l,
+      readOnly: m,
+      leftSlot: o ? D(-1, a) : d.leftSlot,
+      rightSlot: o ? D(1, r) : d.rightSlot,
+      onChange: (h) => {
+        const v = h.target.valueAsNumber;
+        b(h.target.value), Number.isFinite(v) && w(v) === v && n(v);
       },
-      onBlur: (g) => {
-        var m;
-        if (d !== null && !o && !h) {
-          const w = d === "" ? l ? null : e : v(Number(d));
-          w !== e && (w === null || Number.isFinite(w)) && n(w);
+      onBlur: (h) => {
+        var v;
+        if (f !== null && !l && !m) {
+          const p = f === "" ? s ? null : e : w(Number(f));
+          p !== e && (p === null || Number.isFinite(p)) && n(p);
         }
-        b(null), (m = u.onBlur) == null || m.call(u, g);
+        b(null), (v = d.onBlur) == null || v.call(d, h);
       },
-      onKeyDown: (g) => {
-        var m;
-        (m = u.onKeyDown) == null || m.call(u, g), !(g.defaultPrevented || g.nativeEvent.isComposing) && (g.key === "Enter" && (g.preventDefault(), g.currentTarget.blur()), (g.key === "ArrowUp" || g.key === "ArrowDown") && (g.preventDefault(), D(g.key === "ArrowUp" ? 1 : -1)));
+      onKeyDown: (h) => {
+        var v;
+        (v = d.onKeyDown) == null || v.call(d, h), !(h.defaultPrevented || h.nativeEvent.isComposing) && (h.key === "Enter" && (h.preventDefault(), h.currentTarget.blur()), (h.key === "ArrowUp" || h.key === "ArrowDown") && (h.preventDefault(), x(h.key === "ArrowUp" ? 1 : -1)));
       }
     }
   );
-}, Gt = ({
+}, ea = ({
   className: e,
   ...n
-}) => /* @__PURE__ */ t("input", { ...n, className: E("air-slider", e), type: "range" }), vt = ({ label: e, card: n, className: i, ...r }) => /* @__PURE__ */ y("label", { className: E("air-radio", n && "air-radio--card", i), children: [
-  /* @__PURE__ */ t("input", { ...r, type: "radio" }),
+}) => /* @__PURE__ */ t("input", { ...n, className: E("air-slider", e), type: "range" }), wr = ({ label: e, card: n, size: a, className: r, ...i }) => /* @__PURE__ */ k("label", { className: E("air-radio", a === "sm" && "air-radio--sm", n && "air-radio--card", r), children: [
+  /* @__PURE__ */ t("input", { ...i, type: "radio", size: typeof a == "number" ? a : void 0 }),
   e
 ] });
-function Qt({
+function ta({
   label: e,
   name: n,
-  value: i,
+  value: a,
   options: r,
-  onChange: s,
+  onChange: i,
   disabled: c,
-  card: l
+  card: s,
+  size: o
 }) {
-  const a = re();
-  return /* @__PURE__ */ t("div", { className: "air-space", role: "radiogroup", "aria-label": e, children: r.map((f) => /* @__PURE__ */ t(
-    vt,
+  const u = ee();
+  return /* @__PURE__ */ t("div", { className: "air-space", role: "radiogroup", "aria-label": e, children: r.map((l) => /* @__PURE__ */ t(
+    wr,
     {
-      name: n ?? a,
-      card: l,
-      label: f.label,
-      value: f.value,
-      checked: f.value === i,
-      disabled: c || f.disabled,
-      onChange: () => s(f.value)
+      name: n ?? u,
+      card: s,
+      size: o,
+      label: l.label,
+      value: l.value,
+      checked: l.value === a,
+      disabled: c || l.disabled,
+      onChange: () => i(l.value)
     },
-    f.value
+    l.value
   )) });
 }
-const Xt = ({ id: e, className: n, width: i = 320, ...r }) => {
-  const s = re();
+const na = ({ id: e, className: n, width: a = 320, ...r }) => {
+  const i = ee();
   return /* @__PURE__ */ t(
-    de,
+    fe,
     {
       role: "dialog",
-      width: i,
-      id: e ?? s,
+      width: a,
+      id: e ?? i,
       className: E("air-popover", n),
       ...r
     }
   );
-}, Yt = ({ content: e, children: n }) => {
-  const i = re(), r = T(null), [s, c] = A(!1), [l, a] = A(null), f = s || !!l;
-  return F(() => {
-    if (!l) return;
-    const o = l.getAttribute("aria-describedby");
-    return l.setAttribute("aria-describedby", [o, i].filter(Boolean).join(" ")), () => {
-      var u;
-      const h = (u = l.getAttribute("aria-describedby")) == null ? void 0 : u.split(/\s+/).filter((d) => d !== i).join(" ");
-      h ? l.setAttribute("aria-describedby", h) : l.removeAttribute("aria-describedby");
+}, ra = ({ content: e, children: n }) => {
+  const a = ee(), r = T(null), [i, c] = z(!1), [s, o] = z(null), u = i || !!s;
+  return $(() => {
+    if (!s) return;
+    const l = s.getAttribute("aria-describedby");
+    return s.setAttribute("aria-describedby", [l, a].filter(Boolean).join(" ")), () => {
+      var d;
+      const m = (d = s.getAttribute("aria-describedby")) == null ? void 0 : d.split(/\s+/).filter((f) => f !== a).join(" ");
+      m ? s.setAttribute("aria-describedby", m) : s.removeAttribute("aria-describedby");
     };
-  }, [i, l]), /* @__PURE__ */ y(
+  }, [a, s]), /* @__PURE__ */ k(
     "span",
     {
       ref: r,
       className: "air-tooltip-trigger",
       onMouseEnter: () => c(!0),
       onMouseLeave: () => c(!1),
-      onFocus: (o) => a(o.target),
-      onBlur: () => a(null),
+      onFocus: (l) => o(l.target),
+      onBlur: () => o(null),
       children: [
         n,
         /* @__PURE__ */ t(
-          de,
+          fe,
           {
-            open: f,
+            open: u,
             anchor: r,
-            id: i,
+            id: a,
             role: "tooltip",
             width: 200,
             className: "air-tooltip",
             label: typeof e == "string" ? e : "说明",
             onDismiss: () => {
-              c(!1), a(null);
+              c(!1), o(null);
             },
             children: e
           }
@@ -1863,138 +2040,138 @@ const Xt = ({ id: e, className: n, width: i = 320, ...r }) => {
       ]
     }
   );
-}, Jt = ({
+}, aa = ({
   items: e,
   children: n,
-  label: i,
+  label: a,
   ...r
 }) => {
-  const s = re(), c = T(null), [l, a] = A(!1), f = r.disabled || r.loading, o = l && !f;
-  return we(r.ref, () => c.current, []), V(() => {
-    f && a(!1);
-  }, [f]), /* @__PURE__ */ y(ne, { children: [
+  const i = ee(), c = T(null), [s, o] = z(!1), u = r.disabled || r.loading, l = s && !u;
+  return ke(r.ref, () => c.current, []), q(() => {
+    u && o(!1);
+  }, [u]), /* @__PURE__ */ k(Y, { children: [
     /* @__PURE__ */ t(
-      se,
+      oe,
       {
         ...r,
         ref: c,
         "aria-haspopup": "menu",
-        "aria-expanded": o,
-        "aria-controls": o ? s : void 0,
-        onClick: (h) => {
-          var u;
-          (u = r.onClick) == null || u.call(r, h), h.defaultPrevented || a(!l);
+        "aria-expanded": l,
+        "aria-controls": l ? i : void 0,
+        onClick: (m) => {
+          var d;
+          (d = r.onClick) == null || d.call(r, m), m.defaultPrevented || o(!s);
         },
-        onKeyDown: (h) => {
-          var u;
-          (u = r.onKeyDown) == null || u.call(r, h), !h.defaultPrevented && h.key === "ArrowDown" && (h.preventDefault(), a(!0));
+        onKeyDown: (m) => {
+          var d;
+          (d = r.onKeyDown) == null || d.call(r, m), !m.defaultPrevented && m.key === "ArrowDown" && (m.preventDefault(), o(!0));
         },
         children: n
       }
     ),
     /* @__PURE__ */ t(
-      de,
+      fe,
       {
-        open: o,
+        open: l,
         anchor: c,
-        id: s,
+        id: i,
         role: "menu",
-        label: i,
+        label: a,
         className: "air-menu",
-        onDismiss: () => a(!1),
+        onDismiss: () => o(!1),
         children: /* @__PURE__ */ t(
           "div",
           {
-            onKeyDown: (h) => {
-              var v;
-              const u = [
-                ...h.currentTarget.querySelectorAll("button:enabled")
-              ], d = u.indexOf(h.target);
-              if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(h.key)) return;
-              h.preventDefault();
-              const b = h.key === "Home" ? 0 : h.key === "End" ? u.length - 1 : (d + (h.key === "ArrowDown" ? 1 : -1) + u.length) % u.length;
-              (v = u[b]) == null || v.focus();
+            onKeyDown: (m) => {
+              var w;
+              const d = [
+                ...m.currentTarget.querySelectorAll("button:enabled")
+              ], f = d.indexOf(m.target);
+              if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(m.key)) return;
+              m.preventDefault();
+              const b = m.key === "Home" ? 0 : m.key === "End" ? d.length - 1 : (f + (m.key === "ArrowDown" ? 1 : -1) + d.length) % d.length;
+              (w = d[b]) == null || w.focus();
             },
-            children: e.map((h, u) => {
-              var d;
-              return /* @__PURE__ */ y("div", { children: [
-                h.group && h.group !== ((d = e[u - 1]) == null ? void 0 : d.group) && /* @__PURE__ */ t("small", { children: h.group }),
+            children: e.map((m, d) => {
+              var f;
+              return /* @__PURE__ */ k("div", { children: [
+                m.group && m.group !== ((f = e[d - 1]) == null ? void 0 : f.group) && /* @__PURE__ */ t("small", { children: m.group }),
                 /* @__PURE__ */ t(
                   "button",
                   {
                     role: "menuitem",
                     tabIndex: -1,
                     type: "button",
-                    disabled: h.disabled,
-                    "data-danger": h.danger,
+                    disabled: m.disabled,
+                    "data-danger": m.danger,
                     className: "air-dropdown__option",
                     onClick: () => {
                       var b;
-                      a(!1), (b = c.current) == null || b.focus(), h.onSelect();
+                      o(!1), (b = c.current) == null || b.focus(), m.onSelect();
                     },
-                    children: h.label
+                    children: m.label
                   }
                 )
-              ] }, h.id);
+              ] }, m.id);
             })
           }
         )
       }
     )
   ] });
-}, Zt = ({
+}, ia = ({
   className: e,
   side: n = "right",
-  ...i
-}) => /* @__PURE__ */ t(ge, { ...i, className: E("air-drawer", "air-drawer--" + n, e) }), en = ({
+  ...a
+}) => /* @__PURE__ */ t(ye, { ...a, className: E("air-drawer", "air-drawer--" + n, e) }), oa = ({
   className: e,
   label: n,
-  ...i
+  ...a
 }) => {
-  const r = Number(i.max) > 0 ? Number(i.max) : 1, s = Math.min(1, Math.max(0, Number(i.value) / r || 0)), c = /* @__PURE__ */ t(
+  const r = Number(a.max) > 0 ? Number(a.max) : 1, i = Math.min(1, Math.max(0, Number(a.value) / r || 0)), c = /* @__PURE__ */ t(
     "progress",
     {
-      ...i,
+      ...a,
       className: E("air-progress", e),
-      style: { "--air-progress-value": s * 100 + "%", ...i.style }
+      style: { "--air-progress-value": i * 100 + "%", ...a.style }
     }
   );
-  return n ? /* @__PURE__ */ y("label", { className: "air-progress-label", children: [
+  return n ? /* @__PURE__ */ k("label", { className: "air-progress-label", children: [
     n,
     c
   ] }) : c;
-}, tn = ({
+}, sa = ({
   children: e,
   selected: n,
-  onSelect: i,
+  onSelect: a,
   onRemove: r,
-  disabled: s,
+  disabled: i,
   removeLabel: c
-}) => /* @__PURE__ */ y(
+}) => /* @__PURE__ */ k(
   "span",
   {
-    ref: r ? ve : void 0,
+    ref: r ? pe : void 0,
     className: E(
       "air-tag",
       n && "air-tag--selected",
-      i && "air-tag--selectable",
-      s && "air-tag--disabled"
+      a && "air-tag--selectable",
+      i && "air-tag--disabled"
     ),
     children: [
-      i ? /* @__PURE__ */ t("button", { type: "button", disabled: s, "aria-pressed": !!n, onClick: i, children: e }) : e,
+      a ? /* @__PURE__ */ t("button", { type: "button", disabled: i, "aria-pressed": !!n, onClick: a, children: e }) : e,
       r && /* @__PURE__ */ t(
         "button",
         {
           type: "button",
           "aria-label": c ?? (typeof e == "string" ? "移除 " + e : "移除"),
-          disabled: s,
+          disabled: i,
           onClick: r,
-          children: /* @__PURE__ */ t(te, { size: 12 })
+          children: /* @__PURE__ */ t(M, { name: "X", size: 12 })
         }
       )
     ]
   }
-), nn = ({
+), la = ({
   items: e,
   columns: n = 1
 }) => /* @__PURE__ */ t(
@@ -2002,295 +2179,295 @@ const Xt = ({ id: e, className: n, width: i = 320, ...r }) => {
   {
     className: "air-descriptions",
     style: { gridTemplateColumns: "repeat(" + n + ", minmax(0,1fr))" },
-    children: e.map((i, r) => /* @__PURE__ */ y("div", { children: [
-      /* @__PURE__ */ t("dt", { children: i.label }),
-      /* @__PURE__ */ t("dd", { children: i.value })
+    children: e.map((a, r) => /* @__PURE__ */ k("div", { children: [
+      /* @__PURE__ */ t("dt", { children: a.label }),
+      /* @__PURE__ */ t("dd", { children: a.value })
     ] }, r))
   }
-), rn = ({
+), ca = ({
   title: e,
   children: n,
-  open: i,
+  open: a,
   defaultOpen: r = !1,
-  onOpenChange: s,
+  onOpenChange: i,
   keepMounted: c = !0
 }) => {
-  const [l, a] = A(r);
+  const [s, o] = z(r);
   return /* @__PURE__ */ t(
-    mt,
+    yr,
     {
       keepMounted: c,
       items: [{ id: "panel", title: e, content: n }],
-      openIds: i ?? l ? ["panel"] : [],
-      onOpenChange: (f) => {
-        a(!!f.length), s == null || s(!!f.length);
+      openIds: a ?? s ? ["panel"] : [],
+      onOpenChange: (u) => {
+        o(!!u.length), i == null || i(!!u.length);
       }
     }
   );
-}, an = ({ children: e, className: n, ...i }) => /* @__PURE__ */ t("kbd", { ...i, className: E("air-kbd", n), children: e }), sn = ({
+}, da = ({ children: e, className: n, ...a }) => /* @__PURE__ */ t("kbd", { ...a, className: E("air-kbd", n), children: e }), ua = ({
   className: e,
   loading: n = !0,
-  children: i,
+  children: a,
   ...r
-}) => n ? /* @__PURE__ */ t("div", { "aria-hidden": "true", ...r, className: E("air-skeleton", e) }) : /* @__PURE__ */ t("div", { className: "air-reveal", children: i }), ln = ({ items: e, current: n }) => /* @__PURE__ */ t("ol", { className: "air-steps", children: e.map((i, r) => /* @__PURE__ */ t("li", { "aria-current": r === n ? "step" : void 0, "data-done": r < n, children: i }, r)) });
-function on({
+}) => n ? /* @__PURE__ */ t("div", { "aria-hidden": "true", ...r, className: E("air-skeleton", e) }) : /* @__PURE__ */ t("div", { className: "air-reveal", children: a }), fa = ({ items: e, current: n }) => /* @__PURE__ */ t("ol", { className: "air-steps", children: e.map((a, r) => /* @__PURE__ */ t("li", { "aria-current": r === n ? "step" : void 0, "data-done": r < n, children: a }, r)) });
+function ha({
   compact: e,
   sticky: n,
-  loading: i,
+  loading: a,
   className: r,
-  children: s,
+  children: i,
   ...c
 }) {
-  const l = E(
+  const s = E(
     "air-table",
     e && "air-table--compact",
     n && "air-table--sticky",
     r
   );
-  return c.rows === void 0 ? /* @__PURE__ */ y("div", { className: "air-table-wrap", "aria-busy": i, children: [
-    i && /* @__PURE__ */ t("div", { className: "air-table-state", children: /* @__PURE__ */ t(ce, { size: 20 }) }),
-    /* @__PURE__ */ t("table", { ...c, className: l, children: s })
-  ] }) : /* @__PURE__ */ t(bt, { ...c, loading: i, className: l });
+  return c.rows === void 0 ? /* @__PURE__ */ k("div", { className: "air-table-wrap", "aria-busy": a, children: [
+    a && /* @__PURE__ */ t("div", { className: "air-table-state", children: /* @__PURE__ */ t(ue, { size: 20 }) }),
+    /* @__PURE__ */ t("table", { ...c, className: s, children: i })
+  ] }) : /* @__PURE__ */ t(kr, { ...c, loading: a, className: s });
 }
-function bt({
+function kr({
   rows: e,
   columns: n,
-  rowKey: i,
+  rowKey: a,
   sort: r,
-  onSortChange: s,
+  onSortChange: i,
   selectedKeys: c,
-  onSelectionChange: l,
-  loading: a,
-  emptyText: f = "暂无数据",
-  ...o
+  onSelectionChange: s,
+  loading: o,
+  emptyText: u = "暂无数据",
+  ...l
 }) {
-  var L;
-  const [h, u] = A(null), [d, b] = A([]), v = r === void 0 ? h : r, D = (L = n.find((p) => p.key === (v == null ? void 0 : v.key))) == null ? void 0 : L.compare, N = v && D ? [...e].sort((p, z) => D(p, z) * (v.direction === "asc" ? 1 : -1)) : e, g = new Set(c ?? d), m = N.map(i), w = m.filter((p) => g.has(p)), _ = m.length > 0 && m.length === w.length;
-  function x(p) {
-    const z = (v == null ? void 0 : v.key) !== p ? { key: p, direction: "asc" } : v.direction === "asc" ? { key: p, direction: "desc" } : null;
-    r === void 0 && u(z), s == null || s(z);
+  var I;
+  const [m, d] = z(null), [f, b] = z([]), w = r === void 0 ? m : r, x = (I = n.find((y) => y.key === (w == null ? void 0 : w.key))) == null ? void 0 : I.compare, D = w && x ? [...e].sort((y, A) => x(y, A) * (w.direction === "asc" ? 1 : -1)) : e, h = new Set(c ?? f), v = D.map(a), p = v.filter((y) => h.has(y)), N = v.length > 0 && v.length === p.length;
+  function g(y) {
+    const A = (w == null ? void 0 : w.key) !== y ? { key: y, direction: "asc" } : w.direction === "asc" ? { key: y, direction: "desc" } : null;
+    r === void 0 && d(A), i == null || i(A);
   }
-  function S(p) {
-    c === void 0 && b(p), l == null || l(p);
+  function _(y) {
+    c === void 0 && b(y), s == null || s(y);
   }
-  return /* @__PURE__ */ t("div", { className: "air-table-wrap", children: /* @__PURE__ */ y("table", { ...o, "aria-busy": a, children: [
-    /* @__PURE__ */ t("thead", { children: /* @__PURE__ */ y("tr", { children: [
-      l && /* @__PURE__ */ t("th", { scope: "col", children: /* @__PURE__ */ t(
-        Ae,
+  return /* @__PURE__ */ t("div", { className: "air-table-wrap", children: /* @__PURE__ */ k("table", { ...l, "aria-busy": o, children: [
+    /* @__PURE__ */ t("thead", { children: /* @__PURE__ */ k("tr", { children: [
+      s && /* @__PURE__ */ t("th", { scope: "col", children: /* @__PURE__ */ t(
+        Me,
         {
           "aria-label": "全选当前行",
-          checked: _,
-          indeterminate: !_ && w.length > 0,
-          disabled: a || !m.length,
-          onChange: (p) => S(p ? m : [])
+          checked: N,
+          indeterminate: !N && p.length > 0,
+          disabled: o || !v.length,
+          onChange: (y) => _(y ? v : [])
         }
       ) }),
-      n.map((p) => {
-        const z = (v == null ? void 0 : v.key) === p.key ? v.direction : void 0, P = z === "asc" ? He : z === "desc" ? qe : et;
+      n.map((y) => {
+        const A = (w == null ? void 0 : w.key) === y.key ? w.direction : void 0, F = A === "asc" ? "ArrowUp" : A === "desc" ? "ArrowDown" : "ArrowUpDown";
         return /* @__PURE__ */ t(
           "th",
           {
             scope: "col",
-            "aria-sort": z === "asc" ? "ascending" : z === "desc" ? "descending" : void 0,
-            children: p.compare ? /* @__PURE__ */ y(
+            "aria-sort": A === "asc" ? "ascending" : A === "desc" ? "descending" : void 0,
+            children: y.compare ? /* @__PURE__ */ k(
               "button",
               {
                 type: "button",
                 className: "air-table-sort",
-                disabled: a,
-                onClick: () => x(p.key),
+                disabled: o,
+                onClick: () => g(y.key),
                 children: [
-                  p.title,
-                  /* @__PURE__ */ t(P, { size: 14, "aria-hidden": "true" })
+                  y.title,
+                  /* @__PURE__ */ t(M, { name: F, size: 14 })
                 ]
               }
-            ) : p.title
+            ) : y.title
           },
-          p.key
+          y.key
         );
       })
     ] }) }),
-    /* @__PURE__ */ t("tbody", { children: a || !N.length ? /* @__PURE__ */ t("tr", { children: /* @__PURE__ */ t(
+    /* @__PURE__ */ t("tbody", { children: o || !D.length ? /* @__PURE__ */ t("tr", { children: /* @__PURE__ */ t(
       "td",
       {
         className: "air-table-state",
-        colSpan: n.length + +!!l,
-        children: a ? /* @__PURE__ */ t(ce, { size: 20 }) : /* @__PURE__ */ t("span", { role: "status", children: f })
+        colSpan: n.length + +!!s,
+        children: o ? /* @__PURE__ */ t(ue, { size: 20 }) : /* @__PURE__ */ t("span", { role: "status", children: u })
       }
-    ) }) : N.map((p, z) => /* @__PURE__ */ y("tr", { "data-selected": g.has(m[z]) || void 0, children: [
-      l && /* @__PURE__ */ t("td", { children: /* @__PURE__ */ t(
-        Ae,
+    ) }) : D.map((y, A) => /* @__PURE__ */ k("tr", { "data-selected": h.has(v[A]) || void 0, children: [
+      s && /* @__PURE__ */ t("td", { children: /* @__PURE__ */ t(
+        Me,
         {
-          "aria-label": "选择第" + (z + 1) + "行",
-          checked: g.has(m[z]),
-          onChange: (P) => S(P ? [...w, m[z]] : w.filter(($) => $ !== m[z]))
+          "aria-label": "选择第" + (A + 1) + "行",
+          checked: h.has(v[A]),
+          onChange: (F) => _(F ? [...p, v[A]] : p.filter((O) => O !== v[A]))
         }
       ) }),
-      n.map((P) => /* @__PURE__ */ t("td", { children: P.render(p) }, P.key))
-    ] }, m[z])) })
+      n.map((F) => /* @__PURE__ */ t("td", { children: F.render(y) }, F.key))
+    ] }, v[A])) })
   ] }) });
 }
-const gt = () => {
-  const [e, n] = A(!1), i = T(void 0);
-  return V(() => () => window.clearTimeout(i.current), []), { copied: e, copy: async (s) => {
+const Nr = () => {
+  const [e, n] = z(!1), a = T(void 0);
+  return q(() => () => window.clearTimeout(a.current), []), { copied: e, copy: async (i) => {
     try {
-      return await navigator.clipboard.writeText(s), n(!0), window.clearTimeout(i.current), i.current = window.setTimeout(() => n(!1), 2e3), !0;
+      return await navigator.clipboard.writeText(i), n(!0), window.clearTimeout(a.current), a.current = window.setTimeout(() => n(!1), 2e3), !0;
     } catch {
       return n(!1), !1;
     }
   } };
-}, cn = ({
+}, ma = ({
   text: e,
   onResult: n,
-  children: i = "复制",
+  children: a = "复制",
   onClick: r,
-  leftIcon: s = /* @__PURE__ */ t(tt, { size: 14 }),
+  leftIcon: i = /* @__PURE__ */ t(M, { name: "Copy", size: 14 }),
   ...c
 }) => {
-  const { copied: l, copy: a } = gt(), [f, o] = A(!1);
+  const { copied: s, copy: o } = Nr(), [u, l] = z(!1);
   return /* @__PURE__ */ t(
-    se,
+    oe,
     {
       ...c,
-      leftIcon: l ? /* @__PURE__ */ t(be, { size: 14 }) : s,
-      onClick: async (h) => {
-        if (r == null || r(h), h.defaultPrevented) return;
-        const u = await a(e);
-        o(!u), n == null || n(u);
+      leftIcon: s ? /* @__PURE__ */ t(M, { name: "Check", size: 14 }) : i,
+      onClick: async (m) => {
+        if (r == null || r(m), m.defaultPrevented) return;
+        const d = await o(e);
+        l(!d), n == null || n(d);
       },
-      children: l ? "已复制" : f ? "复制失败，请重试" : i
+      children: s ? "已复制" : u ? "复制失败，请重试" : a
     }
   );
-}, dn = ({
+}, va = ({
   accept: e,
   maxFiles: n,
-  maxSize: i,
+  maxSize: a,
   multiple: r,
-  disabled: s,
+  disabled: i,
   children: c,
-  onFiles: l,
-  onReject: a,
-  drop: f
+  onFiles: s,
+  onReject: o,
+  drop: u
 }) => {
-  const o = T(null), [h, u] = A(!1), [d, b] = A(""), v = {
+  const l = T(null), [m, d] = z(!1), [f, b] = z(""), w = {
     type: "文件类型不符合要求",
     size: "文件超过大小限制",
     count: "文件数量超过限制"
   };
-  function D(N) {
-    if (!(N != null && N.length) || s) return;
-    const g = Array.from(N), m = e == null ? void 0 : e.toLowerCase().split(",").map((x) => x.trim()).filter(Boolean), w = r ? n : 1, _ = [];
-    for (const x of g)
-      w !== void 0 && g.length > w ? _.push({ file: x, reason: "count" }) : i !== void 0 && x.size > i ? _.push({ file: x, reason: "size" }) : m != null && m.length && !m.some(
-        (S) => S.startsWith(".") ? x.name.toLowerCase().endsWith(S) : S.endsWith("/*") ? x.type.toLowerCase().startsWith(S.slice(0, -1)) : x.type.toLowerCase() === S
-      ) && _.push({ file: x, reason: "type" });
-    if (_.length) {
-      b(v[_[0].reason]), a == null || a(
-        _.map(({ file: x }) => x),
-        _
+  function x(D) {
+    if (!(D != null && D.length) || i) return;
+    const h = Array.from(D), v = e == null ? void 0 : e.toLowerCase().split(",").map((g) => g.trim()).filter(Boolean), p = r ? n : 1, N = [];
+    for (const g of h)
+      p !== void 0 && h.length > p ? N.push({ file: g, reason: "count" }) : a !== void 0 && g.size > a ? N.push({ file: g, reason: "size" }) : v != null && v.length && !v.some(
+        (_) => _.startsWith(".") ? g.name.toLowerCase().endsWith(_) : _.endsWith("/*") ? g.type.toLowerCase().startsWith(_.slice(0, -1)) : g.type.toLowerCase() === _
+      ) && N.push({ file: g, reason: "type" });
+    if (N.length) {
+      b(w[N[0].reason]), o == null || o(
+        N.map(({ file: g }) => g),
+        N
       );
       return;
     }
-    b(""), l(g);
+    b(""), s(h);
   }
-  return /* @__PURE__ */ y(
+  return /* @__PURE__ */ k(
     "span",
     {
-      className: E("air-file", f && "air-file--drop", h && "air-file--over"),
-      onDragOver: (N) => {
-        f && (N.preventDefault(), u(!s));
+      className: E("air-file", u && "air-file--drop", m && "air-file--over"),
+      onDragOver: (D) => {
+        u && (D.preventDefault(), d(!i));
       },
-      onDragLeave: () => u(!1),
-      onDrop: (N) => {
-        f && (N.preventDefault(), u(!1), D(N.dataTransfer.files));
+      onDragLeave: () => d(!1),
+      onDrop: (D) => {
+        u && (D.preventDefault(), d(!1), x(D.dataTransfer.files));
       },
       children: [
         /* @__PURE__ */ t(
           "input",
           {
-            ref: o,
+            ref: l,
             type: "file",
             hidden: !0,
             accept: e,
-            disabled: s,
+            disabled: i,
             multiple: r,
-            onChange: (N) => {
-              const g = N.target.files;
-              D(g), N.target.value = "";
+            onChange: (D) => {
+              const h = D.target.files;
+              x(h), D.target.value = "";
             }
           }
         ),
-        /* @__PURE__ */ t(se, { size: "sm", disabled: s, onClick: () => {
-          var N;
-          return (N = o.current) == null ? void 0 : N.click();
+        /* @__PURE__ */ t(oe, { size: "sm", disabled: i, onClick: () => {
+          var D;
+          return (D = l.current) == null ? void 0 : D.click();
         }, children: c }),
-        d && !a && /* @__PURE__ */ t("small", { role: "alert", children: d })
+        f && !o && /* @__PURE__ */ t("small", { role: "alert", children: f })
       ]
     }
   );
-}, pt = ({
+}, _r = ({
   fallback: e = "图片加载失败",
   placeholder: n,
-  className: i,
+  className: a,
   src: r,
-  onLoad: s,
+  onLoad: i,
   onError: c,
-  ...l
+  ...s
 }) => {
-  const [a, f] = A();
-  return a && a.src === r && a.failed ? /* @__PURE__ */ t("span", { role: "status", children: e }) : /* @__PURE__ */ y(ne, { children: [
-    (!a || a.src !== r) && n,
+  const [o, u] = z();
+  return o && o.src === r && o.failed ? /* @__PURE__ */ t("span", { role: "status", children: e }) : /* @__PURE__ */ k(Y, { children: [
+    (!o || o.src !== r) && n,
     /* @__PURE__ */ t(
       "img",
       {
-        ...l,
+        ...s,
         src: r,
-        className: E(a && a.src === r && "air-image-ready", i),
-        onLoad: (o) => {
-          f({ src: r, failed: !1 }), s == null || s(o);
+        className: E(o && o.src === r && "air-image-ready", a),
+        onLoad: (l) => {
+          u({ src: r, failed: !1 }), i == null || i(l);
         },
-        onError: (o) => {
-          f({ src: r, failed: !0 }), c == null || c(o);
+        onError: (l) => {
+          u({ src: r, failed: !0 }), c == null || c(l);
         }
       }
     )
   ] });
 };
-function yt({ src: e, alt: n, direction: i }) {
-  const [r, s] = A({}), c = r.current !== e, l = c ? r.current : r.previous;
-  return /* @__PURE__ */ y(
+function Cr({ src: e, alt: n, direction: a }) {
+  const [r, i] = z({}), c = r.current !== e, s = c ? r.current : r.previous;
+  return /* @__PURE__ */ k(
     "div",
     {
       className: "air-preview-frame",
-      style: { "--air-shift": i * 16 + "px" },
+      style: { "--air-shift": a * 16 + "px" },
       children: [
-        l && /* @__PURE__ */ t(
+        s && /* @__PURE__ */ t(
           "img",
           {
-            src: l,
+            src: s,
             alt: "",
             "aria-hidden": "true",
             className: c ? void 0 : "air-image-old",
-            onAnimationEnd: () => s(
-              (a) => a.previous === l ? { current: a.current } : a
+            onAnimationEnd: () => i(
+              (o) => o.previous === s ? { current: o.current } : o
             )
           },
-          "previous-" + l
+          "previous-" + s
         ),
         /* @__PURE__ */ t(
-          pt,
+          _r,
           {
             src: e,
             alt: n,
-            placeholder: /* @__PURE__ */ t("span", { className: "air-preview-loading", children: /* @__PURE__ */ t(ce, { label: "图片加载中", size: 20 }) }),
-            onLoad: (a) => {
-              const f = xe(a.currentTarget) > 0;
-              s((o) => ({
+            placeholder: /* @__PURE__ */ t("span", { className: "air-preview-loading", children: /* @__PURE__ */ t(ue, { label: "图片加载中", size: 20 }) }),
+            onLoad: (o) => {
+              const u = Ce(o.currentTarget) > 0;
+              i((l) => ({
                 current: e,
-                previous: f && o.current !== e ? o.current : void 0
+                previous: u && l.current !== e ? l.current : void 0
               }));
             },
-            onError: () => s({})
+            onError: () => i({})
           },
           e
         )
@@ -2298,63 +2475,63 @@ function yt({ src: e, alt: n, direction: i }) {
     }
   );
 }
-const un = ({
+const ba = ({
   images: e,
   index: n,
-  onChange: i,
+  onChange: a,
   onClose: r,
-  alt: s = "图片预览"
+  alt: i = "图片预览"
 }) => {
-  const [c, l] = A(1);
-  function a(f) {
-    l(f), i((n + f + e.length) % e.length);
+  const [c, s] = z(1);
+  function o(u) {
+    s(u), a((n + u + e.length) % e.length);
   }
   return /* @__PURE__ */ t(
-    ge,
+    ye,
     {
       open: !!e[n],
       keepMounted: !1,
       onClose: r,
-      title: s,
+      title: i,
       width: "min(92vw, 1100px)",
       className: "air-preview",
       initialFocus: ".air-preview-content",
-      children: /* @__PURE__ */ y(
+      children: /* @__PURE__ */ k(
         "div",
         {
           tabIndex: 0,
           className: "air-preview-content",
-          onKeyDown: (f) => {
-            f.key === "ArrowLeft" && a(-1), f.key === "ArrowRight" && a(1);
+          onKeyDown: (u) => {
+            u.key === "ArrowLeft" && o(-1), u.key === "ArrowRight" && o(1);
           },
           children: [
-            e.length > 1 && /* @__PURE__ */ t(ae, { label: "上一张", onClick: () => a(-1), children: /* @__PURE__ */ t(nt, {}) }),
-            /* @__PURE__ */ t(yt, { src: e[n], direction: c, alt: s + " " + (n + 1) }),
-            e.length > 1 && /* @__PURE__ */ t(ae, { label: "下一张", onClick: () => a(1), children: /* @__PURE__ */ t(rt, {}) })
+            e.length > 1 && /* @__PURE__ */ t(ie, { label: "上一张", onClick: () => o(-1), children: /* @__PURE__ */ t(M, { name: "ChevronLeft" }) }),
+            /* @__PURE__ */ t(Cr, { src: e[n], direction: c, alt: i + " " + (n + 1) }),
+            e.length > 1 && /* @__PURE__ */ t(ie, { label: "下一张", onClick: () => o(1), children: /* @__PURE__ */ t(M, { name: "ChevronRight" }) })
           ]
         }
       )
     }
   );
-}, wt = ({ className: e, ...n }) => /* @__PURE__ */ t("div", { role: "group", ...n, className: E("air-button-group", e) });
-function fn({
+}, Dr = ({ className: e, ...n }) => /* @__PURE__ */ t("div", { role: "group", ...n, className: E("air-button-group", e) });
+function ga({
   label: e,
   options: n,
-  values: i,
+  values: a,
   multiple: r,
-  onChange: s
+  onChange: i
 }) {
-  return /* @__PURE__ */ t(wt, { "aria-label": e, children: n.map((c) => {
-    const l = i.includes(c.value);
+  return /* @__PURE__ */ t(Dr, { "aria-label": e, children: n.map((c) => {
+    const s = a.includes(c.value);
     return /* @__PURE__ */ t(
       "button",
       {
         type: "button",
         disabled: c.disabled,
-        "aria-pressed": l,
+        "aria-pressed": s,
         className: "air-btn air-btn--sm air-btn--secondary",
-        onClick: () => s(
-          r ? l ? i.filter((a) => a !== c.value) : [...i, c.value] : [c.value]
+        onClick: () => i(
+          r ? s ? a.filter((o) => o !== c.value) : [...a, c.value] : [c.value]
         ),
         children: c.label
       },
@@ -2362,306 +2539,327 @@ function fn({
     );
   }) });
 }
-const hn = ({ className: e, ...n }) => /* @__PURE__ */ t("div", { ...n, className: E("air-shell", e) }), mn = ({ className: e, ...n }) => /* @__PURE__ */ t("aside", { ...n, className: E("air-sidebar", e) }), vn = ({ className: e, ...n }) => /* @__PURE__ */ t("header", { ...n, className: E("air-sidebar-header", e) }), bn = ({ className: e, ...n }) => /* @__PURE__ */ t("footer", { ...n, className: E("air-sidebar-footer", e) }), gn = ({
+const pa = ({ className: e, ...n }) => /* @__PURE__ */ t("div", { ...n, className: E("air-shell", e) }), ya = ({ className: e, size: n, ...a }) => /* @__PURE__ */ t("aside", { ...a, className: E("air-sidebar", n === "sm" && "air-sidebar--sm", e) }), wa = ({ className: e, ...n }) => /* @__PURE__ */ t("header", { ...n, className: E("air-sidebar-header", e) }), ka = ({ className: e, ...n }) => /* @__PURE__ */ t("footer", { ...n, className: E("air-sidebar-footer", e) }), Na = ({
   className: e,
   label: n,
-  children: i,
+  children: a,
   ...r
 }) => {
-  const s = De(".air-nav-item[aria-current]");
-  return /* @__PURE__ */ y("nav", { ...r, className: E("air-nav", e), "aria-label": n, children: [
-    /* @__PURE__ */ t("span", { className: "air-indicator", ref: s, "aria-hidden": "true" }),
+  const i = De(".air-nav-item[aria-current]");
+  return /* @__PURE__ */ k("nav", { ...r, className: E("air-nav", e), "aria-label": n, children: [
+    /* @__PURE__ */ t("span", { className: "air-indicator", ref: i, "aria-hidden": "true" }),
     /* @__PURE__ */ t("small", { children: n }),
-    i
+    a
   ] });
-}, pn = ({
+}, _a = ({
   active: e,
   icon: n,
-  badge: i,
+  badge: a,
   children: r,
-  className: s,
+  className: i,
   ...c
-}) => /* @__PURE__ */ y(
+}) => /* @__PURE__ */ k(
   "button",
   {
     type: "button",
     ...c,
-    className: E("air-nav-item", s),
+    className: E("air-nav-item", i),
     "aria-current": e ? "page" : void 0,
     children: [
       n,
       r,
-      i != null && /* @__PURE__ */ t("span", { children: i })
+      a != null && /* @__PURE__ */ t("span", { className: "air-nav-item__badge", children: a })
     ]
   }
-), yn = ({ className: e, ...n }) => /* @__PURE__ */ t("main", { ...n, className: E("air-main", e) }), Nt = ({ className: e, ...n }) => /* @__PURE__ */ t("header", { ...n, className: E("air-page-header", e) }), wn = ({ className: e, ...n }) => /* @__PURE__ */ t("div", { ...n, className: E("air-page-content", e) }), Nn = ({ className: e, ...n }) => /* @__PURE__ */ t("div", { ...n, className: E("air-space", e) }), _n = ({ className: e, ...n }) => /* @__PURE__ */ t("div", { ...n, className: E("air-stack", e) }), kn = ({ className: e, ...n }) => /* @__PURE__ */ t("div", { role: "group", ...n, className: E("air-toolbar", e) }), xn = ({
+), Ca = ({ className: e, ...n }) => /* @__PURE__ */ t("main", { ...n, className: E("air-main", e) }), xr = ({ className: e, ...n }) => /* @__PURE__ */ t("header", { ...n, className: E("air-page-header", e) }), Da = ({ className: e, ...n }) => /* @__PURE__ */ t("div", { ...n, className: E("air-page-content", e) }), xa = ({ className: e, ...n }) => /* @__PURE__ */ t("div", { ...n, className: E("air-space", e) }), Sa = ({ className: e, ...n }) => /* @__PURE__ */ t("div", { ...n, className: E("air-stack", e) }), Aa = ({ className: e, ...n }) => /* @__PURE__ */ t("div", { role: "group", ...n, className: E("air-toolbar", e) }), Ea = ({
   className: e,
   heading: n,
-  actions: i,
+  actions: a,
   children: r,
-  ...s
-}) => /* @__PURE__ */ y("section", { ...s, className: E("air-section", e), children: [
-  (n || i) && /* @__PURE__ */ y(Nt, { children: [
+  ...i
+}) => /* @__PURE__ */ k("section", { ...i, className: E("air-section", e), children: [
+  (n || a) && /* @__PURE__ */ k(xr, { children: [
     /* @__PURE__ */ t("strong", { children: n }),
-    i
+    a
   ] }),
   r
-] }), Dn = ({ children: e }) => /* @__PURE__ */ t("div", { role: "separator", className: "air-divider", children: e });
-function Cn({
+] }), Ma = ({ children: e }) => /* @__PURE__ */ t("div", { role: "separator", className: "air-divider", children: e });
+function za({
   items: e,
   itemKey: n,
-  renderItem: i,
+  renderItem: a,
   onChange: r,
-  label: s,
+  label: i,
   disabled: c,
-  removable: l
+  removable: s,
+  showMoveButtons: o = !0,
+  size: u
 }) {
-  const a = Ue(), [f, o] = A();
-  function h(u, d) {
-    if (c || u === d || d < 0 || d >= e.length) return;
-    const b = [...e];
-    b.splice(d, 0, ...b.splice(u, 1)), r(b);
+  const l = Fe(), [m, d] = z(), [f, b] = z(), w = !c && e.length > 1, x = !o && w, D = u === "sm", h = D ? "xs" : "sm";
+  function v() {
+    b(void 0), d(void 0);
   }
-  return /* @__PURE__ */ t("ol", { ref: a, className: "air-reorder", "aria-label": s, children: e.map((u, d) => /* @__PURE__ */ y(
+  function p(N, g) {
+    if (c || N === g || g < 0 || g >= e.length) return;
+    const _ = [...e];
+    _.splice(g, 0, ..._.splice(N, 1)), r(_);
+  }
+  return /* @__PURE__ */ t("ol", { ref: l, className: D ? "air-reorder air-reorder--sm" : "air-reorder", "aria-label": i, children: e.map((N, g) => /* @__PURE__ */ k(
     "li",
     {
-      "data-drag": f === d,
-      onDragOver: (b) => {
-        f !== void 0 && b.preventDefault();
+      "data-drag": m === g,
+      "data-drop": m !== void 0 && f === g && m !== g ? m < g ? "after" : "before" : void 0,
+      onDragOver: (_) => {
+        m === void 0 || c || (_.preventDefault(), b(g));
       },
-      onDrop: (b) => {
-        f !== void 0 && (b.preventDefault(), h(f, d), o(void 0));
+      onDragLeave: (_) => {
+        !_.currentTarget.contains(_.relatedTarget) && f === g && b(void 0);
+      },
+      onDrop: (_) => {
+        m !== void 0 && (_.preventDefault(), p(m, g), v());
       },
       children: [
         /* @__PURE__ */ t(
           "span",
           {
-            draggable: !c && e.length > 1,
+            draggable: w,
             className: "air-grip",
-            "aria-hidden": "true",
-            onDragStart: (b) => {
-              b.dataTransfer.setData("text/plain", String(d)), o(d);
+            "aria-hidden": !x,
+            role: x ? "group" : void 0,
+            tabIndex: x ? 0 : void 0,
+            "aria-label": x ? `第${g + 1}项，按上下方向键排序` : void 0,
+            onKeyDown: (_) => {
+              !x || _.key !== "ArrowUp" && _.key !== "ArrowDown" || (_.preventDefault(), p(g, g + (_.key === "ArrowUp" ? -1 : 1)));
             },
-            onDragEnd: () => o(void 0),
-            children: /* @__PURE__ */ t(it, { size: 15 })
+            onDragStart: (_) => {
+              _.dataTransfer.setData("text/plain", String(g)), d(g);
+            },
+            onDragEnd: v,
+            children: /* @__PURE__ */ t(M, { name: "GripVertical", size: 15 })
           }
         ),
-        /* @__PURE__ */ t("div", { children: i(u, d) }),
-        /* @__PURE__ */ t(
-          ae,
+        /* @__PURE__ */ t("div", { children: a(N, g) }),
+        o && /* @__PURE__ */ k(Y, { children: [
+          /* @__PURE__ */ t(
+            ie,
+            {
+              size: h,
+              label: "上移第" + (g + 1) + "项",
+              disabled: c || !g,
+              onClick: () => p(g, g - 1),
+              children: /* @__PURE__ */ t(M, { name: "ArrowUp", size: 14 })
+            }
+          ),
+          /* @__PURE__ */ t(
+            ie,
+            {
+              size: h,
+              label: "下移第" + (g + 1) + "项",
+              disabled: c || g === e.length - 1,
+              onClick: () => p(g, g + 1),
+              children: /* @__PURE__ */ t(M, { name: "ArrowDown", size: 14 })
+            }
+          )
+        ] }),
+        s && /* @__PURE__ */ t(
+          ie,
           {
-            size: "sm",
-            label: "上移第" + (d + 1) + "项",
-            disabled: c || !d,
-            onClick: () => h(d, d - 1),
-            children: /* @__PURE__ */ t(He, { size: 14 })
-          }
-        ),
-        /* @__PURE__ */ t(
-          ae,
-          {
-            size: "sm",
-            label: "下移第" + (d + 1) + "项",
-            disabled: c || d === e.length - 1,
-            onClick: () => h(d, d + 1),
-            children: /* @__PURE__ */ t(qe, { size: 14 })
-          }
-        ),
-        l && /* @__PURE__ */ t(
-          ae,
-          {
-            size: "sm",
-            label: "移除第" + (d + 1) + "项",
+            size: h,
+            variant: D ? "danger-ghost" : "ghost",
+            label: "移除第" + (g + 1) + "项",
             disabled: c,
-            onClick: () => r(e.filter((b, v) => v !== d)),
-            children: /* @__PURE__ */ t(te, { size: 14 })
+            onClick: () => r(e.filter((_, I) => I !== g)),
+            children: /* @__PURE__ */ t(M, { name: "X", size: 14 })
           }
         )
       ]
     },
-    n(u)
+    n(N)
   )) });
 }
-const En = ({
+const La = ({
   root: e,
   hasMore: n,
-  loading: i,
+  loading: a,
   onLoadMore: r,
-  count: s,
+  count: i,
   children: c,
-  label: l = "显示更多",
-  rootMargin: a = "160px"
+  label: s = "显示更多",
+  rootMargin: o = "160px"
 }) => {
-  const f = T(null), o = T(r);
-  return F(() => {
-    o.current = r;
-  }), V(() => {
-    if (!n || i || !f.current || typeof IntersectionObserver > "u")
+  const u = T(null), l = T(r);
+  return $(() => {
+    l.current = r;
+  }), q(() => {
+    if (!n || a || !u.current || typeof IntersectionObserver > "u")
       return;
-    const h = new IntersectionObserver(
-      (u) => {
-        u.some((d) => d.isIntersecting) && (h.disconnect(), o.current());
+    const m = new IntersectionObserver(
+      (d) => {
+        d.some((f) => f.isIntersecting) && (m.disconnect(), l.current());
       },
-      { root: e == null ? void 0 : e.current, rootMargin: a }
+      { root: e == null ? void 0 : e.current, rootMargin: o }
     );
-    return h.observe(f.current), () => h.disconnect();
-  }, [e, a, n, i, s]), /* @__PURE__ */ y(ne, { children: [
+    return m.observe(u.current), () => m.disconnect();
+  }, [e, o, n, a, i]), /* @__PURE__ */ k(Y, { children: [
     c,
-    n && /* @__PURE__ */ t("div", { ref: f, className: "air-more", children: /* @__PURE__ */ t(se, { size: "sm", loading: i, onClick: r, children: l }) })
+    n && /* @__PURE__ */ t("div", { ref: u, className: "air-more", children: /* @__PURE__ */ t(oe, { size: "sm", loading: a, onClick: r, children: s }) })
   ] });
 };
-function ye(e, n) {
-  let i = 0, r = e.length - 1;
-  for (; i < r; ) {
-    const s = i + r + 1 >>> 1;
-    e[s] <= n ? i = s : r = s - 1;
+function we(e, n) {
+  let a = 0, r = e.length - 1;
+  for (; a < r; ) {
+    const i = a + r + 1 >>> 1;
+    e[i] <= n ? a = i : r = i - 1;
   }
-  return i;
+  return a;
 }
-function Sn({
+function Ta({
   items: e,
   itemKey: n,
-  renderItem: i,
+  renderItem: a,
   height: r,
-  estimate: s = 44,
+  estimate: i = 44,
   overscan: c = 3,
-  scrollToIndex: l,
-  label: a
+  scrollToIndex: s,
+  label: o
 }) {
-  const f = T(null), [o, h] = A(0), [u, d] = A(/* @__PURE__ */ new Map()), b = oe(() => e.map(n), [e, n]), v = oe(() => {
-    const m = [0];
-    for (const w of b)
-      m.push(m[m.length - 1] + (u.get(w) ?? s));
-    return m;
-  }, [b, u, s]), D = Math.max(0, ye(v, o) - c), N = Math.min(e.length, ye(v, o + r) + 1 + c), g = T({ offsets: v, keys: b, index: void 0 });
-  return F(() => {
-    const m = f.current;
-    if (!m) return;
-    const w = g.current, _ = l !== void 0 && b[l] !== void 0 ? l : void 0;
-    if (_ !== void 0 && _ !== w.index)
-      m.scrollTop = v[_];
-    else if (w.offsets !== v) {
-      const x = ye(w.offsets, m.scrollTop);
-      b[x] !== void 0 && b[x] === w.keys[x] && (m.scrollTop += v[x] - w.offsets[x]);
+  const u = T(null), [l, m] = z(0), [d, f] = z(/* @__PURE__ */ new Map()), b = de(() => e.map(n), [e, n]), w = de(() => {
+    const v = [0];
+    for (const p of b)
+      v.push(v[v.length - 1] + (d.get(p) ?? i));
+    return v;
+  }, [b, d, i]), x = Math.max(0, we(w, l) - c), D = Math.min(e.length, we(w, l + r) + 1 + c), h = T({ offsets: w, keys: b, index: void 0 });
+  return $(() => {
+    const v = u.current;
+    if (!v) return;
+    const p = h.current, N = s !== void 0 && b[s] !== void 0 ? s : void 0;
+    if (N !== void 0 && N !== p.index)
+      v.scrollTop = w[N];
+    else if (p.offsets !== w) {
+      const g = we(p.offsets, v.scrollTop);
+      b[g] !== void 0 && b[g] === p.keys[g] && (v.scrollTop += w[g] - p.offsets[g]);
     }
-    g.current = { offsets: v, keys: b, index: _ }, h(m.scrollTop);
-  }, [l, v, b]), F(() => {
-    const m = f.current;
-    if (!m) return;
-    const w = new ResizeObserver((_) => {
-      d((x) => {
-        let S = x;
-        for (const L of _) {
-          const p = b[Number(L.target.dataset.index)], z = L.target.getBoundingClientRect().height;
-          z > 0 && z !== x.get(p) && (S === x && (S = new Map(x)), S.set(p, z));
+    h.current = { offsets: w, keys: b, index: N }, m(v.scrollTop);
+  }, [s, w, b]), $(() => {
+    const v = u.current;
+    if (!v) return;
+    const p = new ResizeObserver((N) => {
+      f((g) => {
+        let _ = g;
+        for (const I of N) {
+          const y = b[Number(I.target.dataset.index)], A = I.target.getBoundingClientRect().height;
+          A > 0 && A !== g.get(y) && (_ === g && (_ = new Map(g)), _.set(y, A));
         }
-        return S;
+        return _;
       });
     });
-    return m.querySelectorAll(":scope > div > [data-index]").forEach((_) => w.observe(_)), () => w.disconnect();
-  }, [b, D, N]), /* @__PURE__ */ t(
+    return v.querySelectorAll(":scope > div > [data-index]").forEach((N) => p.observe(N)), () => p.disconnect();
+  }, [b, x, D]), /* @__PURE__ */ t(
     "div",
     {
       role: "list",
       className: "air-virtual-list",
-      "aria-label": a,
-      ref: f,
+      "aria-label": o,
+      ref: u,
       style: { height: r, overflow: "auto", overflowAnchor: "none" },
-      onScroll: (m) => h(m.currentTarget.scrollTop),
-      children: /* @__PURE__ */ t("div", { style: { height: v[e.length], position: "relative" }, children: e.slice(D, N).map((m, w) => {
-        const _ = D + w;
+      onScroll: (v) => m(v.currentTarget.scrollTop),
+      children: /* @__PURE__ */ t("div", { style: { height: w[e.length], position: "relative" }, children: e.slice(x, D).map((v, p) => {
+        const N = x + p;
         return /* @__PURE__ */ t(
           "div",
           {
             role: "listitem",
-            "aria-posinset": _ + 1,
+            "aria-posinset": N + 1,
             "aria-setsize": e.length,
-            "data-index": _,
+            "data-index": N,
             style: {
               position: "absolute",
-              top: v[_],
+              top: w[N],
               width: "100%",
               display: "flow-root"
             },
-            children: i(m, _)
+            children: a(v, N)
           },
-          b[_]
+          b[N]
         );
       }) })
     }
   );
 }
 export {
-  mt as Accordion,
-  hn as AppShell,
-  Vt as AutoComplete,
-  St as Badge,
-  se as Button,
-  wt as ButtonGroup,
-  zt as Card,
-  Ae as Checkbox,
-  rn as Collapse,
-  Ht as CommandPalette,
-  ct as ConfirmDialog,
-  Kt as ConfirmProvider,
-  cn as CopyButton,
-  nn as Descriptions,
-  ge as Dialog,
-  Dn as Divider,
-  Zt as Drawer,
-  Jt as DropdownMenu,
-  de as DropdownPopup,
-  Ut as EmptyState,
-  Mt as Field,
-  dn as FilePicker,
-  ae as IconButton,
-  pt as Image,
-  un as ImagePreview,
-  En as InfiniteScroll,
-  _e as Input,
-  jt as InputNumber,
-  an as Kbd,
-  Et as LinkButton,
-  yn as Main,
-  $t as MultiSelect,
-  gn as NavGroup,
-  pn as NavItem,
-  Ot as NoticeBanner,
-  wn as PageContent,
-  Nt as PageHeader,
-  Xt as Popover,
-  en as Progress,
-  vt as Radio,
-  Qt as RadioGroup,
-  Cn as ReorderList,
-  Rt as SearchInput,
-  xn as Section,
-  lt as SegmentedControl,
-  Pt as Select,
-  mn as Sidebar,
-  bn as SidebarFooter,
-  vn as SidebarHeader,
-  sn as Skeleton,
-  Gt as Slider,
-  Nn as Space,
-  ce as Spinner,
-  _n as Stack,
-  At as StatCard,
-  ln as Steps,
-  It as Switch,
-  on as Table,
-  Lt as Tabs,
-  tn as Tag,
-  Tt as Textarea,
-  Wt as ThemeToggle,
-  qt as ToastProvider,
-  fn as ToggleGroup,
-  kn as Toolbar,
-  Yt as Tooltip,
-  Sn as VirtualList,
+  yr as Accordion,
+  pa as AppShell,
+  Zr as AutoComplete,
+  Pr as Badge,
+  oe as Button,
+  Dr as ButtonGroup,
+  Ir as Card,
+  Me as Checkbox,
+  ca as Collapse,
+  Gr as CommandPalette,
+  mr as ConfirmDialog,
+  Rr as ConfirmProvider,
+  ma as CopyButton,
+  la as Descriptions,
+  ye as Dialog,
+  Ma as Divider,
+  ia as Drawer,
+  aa as DropdownMenu,
+  fe as DropdownPopup,
+  jr as EmptyState,
+  Hr as Field,
+  va as FilePicker,
+  M as Icon,
+  ie as IconButton,
+  _r as Image,
+  ba as ImagePreview,
+  La as InfiniteScroll,
+  Ne as Input,
+  Jr as InputNumber,
+  da as Kbd,
+  Tr as LinkButton,
+  Ca as Main,
+  Br as MultiSelect,
+  Na as NavGroup,
+  _a as NavItem,
+  Wr as NoticeBanner,
+  Da as PageContent,
+  xr as PageHeader,
+  na as Popover,
+  oa as Progress,
+  wr as Radio,
+  ta as RadioGroup,
+  za as ReorderList,
+  Yr as SearchInput,
+  Ea as Section,
+  fr as SegmentedControl,
+  $r as Select,
+  ya as Sidebar,
+  ka as SidebarFooter,
+  wa as SidebarHeader,
+  ua as Skeleton,
+  ea as Slider,
+  xa as Space,
+  ue as Spinner,
+  Sa as Stack,
+  Fr as StatCard,
+  fa as Steps,
+  Kr as Switch,
+  ha as Table,
+  Or as Tabs,
+  sa as Tag,
+  Ur as Textarea,
+  Qr as ThemeToggle,
+  Xr as ToastProvider,
+  ga as ToggleGroup,
+  Aa as Toolbar,
+  ra as Tooltip,
+  Ta as VirtualList,
   E as cn,
-  gt as useClipboard,
-  Ft as useConfirm,
-  Ct as useTheme,
-  Bt as useToast
+  Lr as iconList,
+  ur as isIconName,
+  Nr as useClipboard,
+  qr as useConfirm,
+  zr as useTheme,
+  Vr as useToast
 };
