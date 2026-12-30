@@ -187,3 +187,34 @@ test('文件拒收返回具体原因并允许重新选择', async ({ page }) => 
   await input.setInputFiles(image);
   await expect(output).toHaveText('已选 1 张图片');
 });
+
+test('紧凑模式按区域继承，默认尺寸和纯图标按钮比例保持稳定', async ({ page }) => {
+  await page.goto('/#/components/button/compact');
+  const group = page.getByRole('group', { name: '紧凑按钮' });
+  const buttons = group.locator('.air-btn');
+  await expect(buttons).toHaveCount(4);
+  const sizes = () => buttons.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().height));
+  await expect(group.getByRole('link', { name: '使用指南' })).toHaveCSS('font-size', '11.5px');
+  await expect(group.getByRole('button', { name: '新增' })).toHaveCSS('width', '24px');
+  expect(await sizes()).toEqual([24, 26, 32, 36]);
+
+  await group.evaluate(node => node.removeAttribute('data-air-density'));
+  expect(await sizes()).toEqual([24, 30, 36, 42]);
+  await page.locator('html').evaluate(node => node.dataset.airDensity = 'compact');
+  expect(await sizes()).toEqual([24, 26, 32, 36]);
+  await group.evaluate(node => node.dataset.airDensity = 'default');
+  expect(await sizes()).toEqual([24, 30, 36, 42]);
+});
+
+test('全局紧凑模式覆盖弹窗，关闭按钮保持正方形', async ({ page }) => {
+  await page.goto('/#/components/dialog/basic');
+  await page.locator('html').evaluate(node => node.dataset.airDensity = 'compact');
+  await page.getByRole('button', { name: '打开', exact: true }).first().click();
+  const preview = page.getByRole('dialog', { name: '预览' });
+  await expect(preview.getByRole('button', { name: '完成' })).toHaveCSS('height', '32px');
+  const close = preview.getByRole('button', { name: '关闭' });
+  await expect(close).toHaveCSS('height', '26px');
+  await expect(close).toHaveCSS('width', '26px');
+  await close.click();
+  await expect(preview).toBeHidden();
+});

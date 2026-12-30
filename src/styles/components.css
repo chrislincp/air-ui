@@ -9,6 +9,7 @@
 /* ---------- Button & IconButton ---------- */
 .air-btn {
   display: inline-flex;
+  height: var(--air-btn-height);
   align-items: center;
   justify-content: center;
   gap: 6px;
@@ -43,29 +44,60 @@
   cursor: not-allowed;
 }
 
+/* Density follows the nearest scope. Keep the default font tokens local to each button. */
+[data-air-density='compact'] {
+  --air-btn-sm-height: 26px;
+  --air-btn-sm-padding: 8px;
+  --air-btn-sm-font: 11.5px;
+  --air-btn-md-height: 32px;
+  --air-btn-md-padding: 12px;
+  --air-btn-md-font: 12.5px;
+  --air-btn-lg-height: 36px;
+  --air-btn-lg-padding: 14px;
+  --air-btn-lg-font: 14px;
+}
+
+[data-air-density='default'] {
+  --air-btn-sm-height: initial;
+  --air-btn-sm-padding: initial;
+  --air-btn-sm-font: initial;
+  --air-btn-md-height: initial;
+  --air-btn-md-padding: initial;
+  --air-btn-md-font: initial;
+  --air-btn-lg-height: initial;
+  --air-btn-lg-padding: initial;
+  --air-btn-lg-font: initial;
+}
+
+.air-btn--xs {
+  --air-btn-height: 24px;
+  padding: 0 6px;
+  font-size: var(--air-text-xs);
+  border-radius: var(--air-radius-xs);
+  gap: 4px;
+}
+
 .air-btn--sm {
-  height: 30px;
-  padding: 0 10px;
-  font-size: var(--air-text-sm);
+  --air-btn-height: var(--air-btn-sm-height, 30px);
+  padding: 0 var(--air-btn-sm-padding, 10px);
+  font-size: var(--air-btn-sm-font, var(--air-text-sm));
   border-radius: var(--air-radius-xs);
 }
 
 .air-btn--md {
-  height: 36px;
-  padding: 0 14px;
-  font-size: var(--air-text-base);
+  --air-btn-height: var(--air-btn-md-height, 36px);
+  padding: 0 var(--air-btn-md-padding, 14px);
+  font-size: var(--air-btn-md-font, var(--air-text-base));
 }
 
 .air-btn--lg {
-  height: 42px;
-  padding: 0 18px;
-  font-size: var(--air-text-md);
+  --air-btn-height: var(--air-btn-lg-height, 42px);
+  padding: 0 var(--air-btn-lg-padding, 18px);
+  font-size: var(--air-btn-lg-font, var(--air-text-md));
   border-radius: var(--air-radius-md);
 }
 
-.air-btn--icon.air-btn--sm { width: 30px; padding: 0; }
-.air-btn--icon.air-btn--md { width: 36px; padding: 0; }
-.air-btn--icon.air-btn--lg { width: 42px; padding: 0; }
+.air-btn.air-btn--icon { width: var(--air-btn-height); padding: 0; }
 
 .air-btn--primary {
   background: var(--air-accent);

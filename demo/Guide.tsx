@@ -88,7 +88,12 @@ export const Guide = ({ slug }: { slug: string }) => {
     return (
       <>
         <h1>更新日志</h1>
-        <h2 id="current">1.0.0</h2>
+        <h2 id="current">1.0.1</h2>
+        <p>
+          按钮新增 xs 尺寸和<a href="#/components/button/compact">紧凑模式</a>。
+          在页面或工具栏上设置 <code>data-air-density="compact"</code> 即可启用，原有按钮默认尺寸保持不变。
+        </p>
+        <h2>1.0.0</h2>
         <p>
           组件库支持通过 npm 安装。文档按需加载示例和源码，表格、选择器和通知统一使用 Spinner
           提示加载状态。
@@ -152,7 +157,7 @@ export const Guide = ({ slug }: { slug: string }) => {
               id: 'install',
               title: '如何锁定版本？',
               content:
-                '使用 npm install --save-exact @chrislincp/air-ui@1.0.0 并提交项目的锁文件。',
+                '使用 npm install --save-exact @chrislincp/air-ui@1.0.1 并提交项目的锁文件。',
             },
           ]}
         />

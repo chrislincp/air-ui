@@ -12,7 +12,18 @@ React 19 + TypeScript 组件库。运行时由应用提供 React、React DOM 与
 npm install @chrislincp/air-ui lucide-react
 ```
 
-要固定版本，使用 `npm install --save-exact @chrislincp/air-ui@1.0.0` 并提交项目的锁文件。也可以使用 `github:chrislincp/air-ui#提交SHA` 安装指定提交。
+要固定版本，使用 `npm install --save-exact @chrislincp/air-ui@1.0.1` 并提交项目的锁文件。也可以使用 `github:chrislincp/air-ui#提交SHA` 安装指定提交。
+
+## 按钮紧凑模式
+
+给 `<html>` 加上 `data-air-density="compact"` 即可全局启用，挂到 body 的弹层也会生效。只想调整工具栏时，可以把属性加在工具栏容器上。子区域使用 `data-air-density="default"` 恢复常规尺寸。局部设置只影响该容器的 DOM 后代。
+
+| 按钮尺寸 | xs | sm | md（默认） | lg |
+| --- | --- | --- | --- | --- |
+| 常规高度 | 24px | 30px | 36px | 42px |
+| 紧凑高度 | 24px | 26px | 32px | 36px |
+
+`Button`、`LinkButton` 和 `IconButton` 共享这套尺寸。纯图标按钮保持正方形。输入框、分类切换和表格保留各自的尺寸设置。[查看示例](https://chrislincp.github.io/air-ui/#/components/button/compact)
 
 ## 开发和验证
 
@@ -116,3 +127,11 @@ npm run preview -- --base=/air-ui/
 ## 许可证
 
 [MIT](LICENSE) © chrislincp · [文档站第三方声明](public/THIRD_PARTY_NOTICES.txt)
+
+## 发布到 npm
+
+1. 更新 `package.json` 和锁文件的版本，运行 `npm run build`、`npm test`，把源码和 dist 一起提交到 main。
+2. 在 [Publish Air UI](https://github.com/chrislincp/air-ui/actions/workflows/publish.yml) 选择 main，填写完整版本号。默认仅验证和打包。正式发布需勾选发布选项。
+3. 工作流只接受与包内一致的稳定版号，类型检查、构建和浏览器测试通过后，将同一份压缩包发布为 latest。普通推送和 PR 不会发布 npm 包。
+
+发布任务使用 GitHub 的 `npm` 环境，仅允许 main 分支部署。npm Trusted Publisher 绑定 `chrislincp/air-ui`、`publish.yml` 和环境 `npm`，允许直接执行 `npm publish`。构建任务没有 OIDC 写权限。无需在仓库或个人电脑保存发布令牌。
