@@ -247,6 +247,16 @@ test('图标目录支持中英文搜索和按名称复制', async ({ page, conte
   expect(air.isIconName('Download')).toBe(true);
   await expect(page.getByRole('img', { name: '已保存' })).toBeVisible();
   await expect(grid.locator('button[title] > span svg.lucide')).toHaveCount(air.iconList.length);
+  for (const [alias, canonical] of Object.entries({
+    Home: 'House', Loader2: 'LoaderCircle', TriangleAlert: 'AlertTriangle', Unlock: 'LockOpen',
+  })) {
+    expect(air.isIconName(alias)).toBe(true);
+    await search.fill(alias);
+    await expect(grid.getByText(canonical, { exact: true })).toBeVisible();
+    await expect(grid.getByText(alias, { exact: true })).toHaveCount(0);
+  }
+  await search.fill('互换');
+  await expect(grid.getByText('ArrowRightLeft', { exact: true })).toBeVisible();
   await search.fill('拖拽');
   await expect(grid.getByText('GripVertical')).toBeVisible();
   await search.fill('github');

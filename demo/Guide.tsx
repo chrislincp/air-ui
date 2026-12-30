@@ -87,7 +87,13 @@ export const Guide = ({ slug }: { slug: string }) => {
     return (
       <>
         <h1>更新日志</h1>
-        <h2 id="current">1.0.2</h2>
+        <h2 id="current">1.0.3</h2>
+        <p>
+          <a href="#/components/icon">图标目录</a>新增 11 个图标，包含双向切换、列表筛选、取消置顶和盾牌。
+          <code>Home</code>、<code>Loader2</code>、<code>TriangleAlert</code> 和 <code>Unlock</code>
+          支持直接使用和搜索。目录中同一图标只展示一次。
+        </p>
+        <h2>1.0.2</h2>
         <p>
           新增 <a href="#/components/icon">Icon 图标</a> 和可搜索的图标目录。通过 <code>iconList</code>
           读取全部图标，用 <code>isIconName</code> 校验名称。单选和多选的选项支持 <code>icon</code>。
@@ -173,7 +179,7 @@ export const Guide = ({ slug }: { slug: string }) => {
               id: 'install',
               title: '如何锁定版本？',
               content:
-                '使用 npm install --save-exact @chrislincp/air-ui@1.0.2 并提交项目的锁文件。',
+                '使用 npm install --save-exact @chrislincp/air-ui@1.0.3 并提交项目的锁文件。',
             },
           ]}
         />
