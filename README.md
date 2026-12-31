@@ -12,7 +12,7 @@ React 19 + TypeScript 组件库。运行时由应用提供 React、React DOM 与
 npm install @chrislincp/air-ui lucide-react
 ```
 
-要固定版本，使用 `npm install --save-exact @chrislincp/air-ui@1.0.3` 并提交项目的锁文件。也可以使用 `github:chrislincp/air-ui#提交SHA` 安装指定提交。
+要固定版本，使用 `npm install --save-exact @chrislincp/air-ui@1.0.4` 并提交项目的锁文件。也可以使用 `github:chrislincp/air-ui#提交SHA` 安装指定提交。
 
 ## 按钮紧凑模式
 
@@ -109,6 +109,7 @@ export function Example({ onDelete }: { onDelete: () => void }) {
 - `Button` 默认触发操作，纯图标按钮使用 `iconOnly` 并提供 `aria-label`，链接使用 `href`。原有的 `IconButton` 和 `LinkButton` 仍可用。复制反馈和操作分组分别使用 `CopyButton` 和 `ButtonGroup`。
 - `Tag` 默认只展示内容。传入 `onSelect` 可配合 `selected` 控制选中状态，传入 `onRemove` 才显示移除按钮。
 - `InputNumber` 允许临时空值和未输入完整的数字，离焦或回车时处理上下限及精度。用 `allowEmpty` 允许提交 null。搜索框可设 `shortcut="/"`，输入其他字段时不会抢焦点。
+- `Dialog`、`ConfirmDialog` 和 `Drawer` 打开时自动锁定页面滚动。按 Esc 只处理最上层弹窗，最后一层关闭后恢复页面滚动。
 - `ConfirmDialog` 在 loading 期间禁止取消。需要等待应用异步操作时使用受控弹窗。`useConfirm` 返回一个询问函数，浏览器后退、被下一次询问替换或卸载时返回 false。
 - `FilePicker` 仅返回选中的 File，应用负责读取或上传。`ImagePreview` 的 index 从 0 开始。可用 `maxFiles` 和 `maxSize`（字节）限制数量与大小，拒收整批时 `onReject(files, reasons)` 返回不合格文件及原因。
 - `ReorderList` 默认显示上移和下移按钮。传入 `showMoveButtons={false}` 后可拖动手柄，或聚焦手柄后按上下方向键排序。移除按钮仍由 `removable` 控制。

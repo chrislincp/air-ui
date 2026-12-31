@@ -87,7 +87,11 @@ export const Guide = ({ slug }: { slug: string }) => {
     return (
       <>
         <h1>更新日志</h1>
-        <h2 id="current">1.0.3</h2>
+        <h2 id="current">1.0.4</h2>
+        <p>
+          打开弹窗或抽屉后，滚动到列表边缘时背景页面保持原位。嵌套弹窗按 Esc 只关闭最上层，最后一层关闭后页面恢复滚动。
+        </p>
+        <h2>1.0.3</h2>
         <p>
           <a href="#/components/icon">图标目录</a>新增 11 个图标，包含双向切换、列表筛选、取消置顶和盾牌。
           <code>Home</code>、<code>Loader2</code>、<code>TriangleAlert</code> 和 <code>Unlock</code>
@@ -179,7 +183,7 @@ export const Guide = ({ slug }: { slug: string }) => {
               id: 'install',
               title: '如何锁定版本？',
               content:
-                '使用 npm install --save-exact @chrislincp/air-ui@1.0.3 并提交项目的锁文件。',
+                '使用 npm install --save-exact @chrislincp/air-ui@1.0.4 并提交项目的锁文件。',
             },
           ]}
         />

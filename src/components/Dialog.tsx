@@ -15,6 +15,34 @@ import {
 import { Button, IconButton } from './Button';
 import { cn } from '../utils/cn';
 
+// Custom scrollbars can take up space even on systems with overlay scrollbars.
+// Compensate only for the width that scrollbar-gutter did not preserve.
+const pagePadding = new WeakMap<HTMLElement, string>();
+
+function showDialog(dialog: HTMLDialogElement) {
+  const { documentElement: root, defaultView } = dialog.ownerDocument;
+  const width = root.clientWidth;
+  const hasScrollbar = !!defaultView && defaultView.innerWidth > width;
+  dialog.toggleAttribute('data-air-gutter', hasScrollbar);
+  dialog.showModal();
+  if (!hasScrollbar || pagePadding.has(root)) return;
+
+  const gap = root.clientWidth - width;
+  if (gap > 0) {
+    pagePadding.set(root, root.style.paddingInlineEnd);
+    const padding = parseFloat(defaultView.getComputedStyle(root).paddingInlineEnd);
+    root.style.paddingInlineEnd = `${padding + gap}px`;
+  }
+}
+
+function restorePagePadding(dialog: HTMLDialogElement) {
+  const root = dialog.ownerDocument.documentElement;
+  const previous = pagePadding.get(root);
+  if (previous === undefined || root.querySelector('.air-dialog:modal')) return;
+  root.style.paddingInlineEnd = previous;
+  pagePadding.delete(root);
+}
+
 function isBackdropClick(event: MouseEvent<HTMLDialogElement>): boolean {
   if (event.target !== event.currentTarget) return false;
   const { left, top, right, bottom } = event.currentTarget.getBoundingClientRect();
@@ -100,7 +128,9 @@ export function Dialog({
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
     return () => {
-      if (dialog?.open) dialog.close();
+      if (!dialog) return;
+      if (dialog.open) dialog.close();
+      restorePagePadding(dialog);
     };
   }, []);
   useLayoutEffect(() => {
@@ -108,11 +138,12 @@ export function Dialog({
     if (!el) return;
     if (open) {
       if (!el.open) {
-        el.showModal();
+        showDialog(el);
         if (initialFocus) el.querySelector<HTMLElement>(initialFocus)?.focus();
       }
     } else if (el.open) {
       el.close();
+      restorePagePadding(el);
     }
   }, [open, initialFocus]);
 
@@ -131,7 +162,9 @@ export function Dialog({
         size === 'lg' && 'air-dialog--lg',
         className,
       )}
+      onClose={(e) => restorePagePadding(e.currentTarget)}
       onCancel={(e) => {
+        if (e.target !== e.currentTarget) return;
         e.preventDefault();
         if (open && dismissible) onClose();
       }}
