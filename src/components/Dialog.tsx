@@ -20,14 +20,15 @@ import { cn } from '../utils/cn';
 const pagePadding = new WeakMap<HTMLElement, string>();
 
 function showDialog(dialog: HTMLDialogElement) {
-  const { documentElement: root, defaultView } = dialog.ownerDocument;
-  const width = root.clientWidth;
-  const hasScrollbar = !!defaultView && defaultView.innerWidth > width;
+  const { documentElement: root, body, defaultView } = dialog.ownerDocument;
+  const hasScrollbar = !!defaultView && defaultView.innerWidth > root.clientWidth;
+  // The viewport can expand while a stable gutter still keeps the body the same width.
+  const width = body.clientWidth;
   dialog.toggleAttribute('data-air-gutter', hasScrollbar);
   dialog.showModal();
   if (!hasScrollbar || pagePadding.has(root)) return;
 
-  const gap = root.clientWidth - width;
+  const gap = body.clientWidth - width;
   if (gap > 0) {
     pagePadding.set(root, root.style.paddingInlineEnd);
     const padding = parseFloat(defaultView.getComputedStyle(root).paddingInlineEnd);

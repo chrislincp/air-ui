@@ -1304,13 +1304,13 @@ function ra({
 }
 const ye = /* @__PURE__ */ new WeakMap();
 function Ar(e) {
-  const { documentElement: t, defaultView: a } = e.ownerDocument, r = t.clientWidth, i = !!a && a.innerWidth > r;
+  const { documentElement: t, body: a, defaultView: r } = e.ownerDocument, i = !!r && r.innerWidth > t.clientWidth, l = a.clientWidth;
   if (e.toggleAttribute("data-air-gutter", i), e.showModal(), !i || ye.has(t)) return;
-  const l = t.clientWidth - r;
-  if (l > 0) {
+  const s = a.clientWidth - l;
+  if (s > 0) {
     ye.set(t, t.style.paddingInlineEnd);
-    const s = parseFloat(a.getComputedStyle(t).paddingInlineEnd);
-    t.style.paddingInlineEnd = `${s + l}px`;
+    const o = parseFloat(r.getComputedStyle(t).paddingInlineEnd);
+    t.style.paddingInlineEnd = `${o + s}px`;
   }
 }
 function ke(e) {
