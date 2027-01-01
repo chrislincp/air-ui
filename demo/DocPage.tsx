@@ -4,6 +4,7 @@ import { Api } from './Api';
 import { components, type Doc } from './catalog';
 
 const keyboard: Record<string, string> = {
+  DateRangePicker: '方向键移动一天或一周，Home 和 End 移到周首或周末。PageUp 和 PageDown 翻月，按住 Shift 翻年。Enter 或空格选中日期，选择同一天两次可查看单日。Tab 前往应用，Esc 放弃本次选择。',
   Tabs: '左右方向键切换可用标签，Home / End 跳到首尾，Delete 关闭允许关闭的标签。',
   Select:
     '触发器聚焦后用 Home / End 定位首尾项。↑ ↓ 移动候选，Enter 选择，Esc 关闭。搜索框中的 Home / End 用于移动光标。',

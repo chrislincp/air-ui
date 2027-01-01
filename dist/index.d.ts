@@ -15,6 +15,8 @@ export { Checkbox, Switch } from './components/Switch';
 export type { CheckboxProps, SwitchProps } from './components/Switch';
 export { SegmentedControl, Tabs } from './components/SegmentedControl';
 export type { SegmentOption, SegmentedControlProps, TabItem, TabsProps, } from './components/SegmentedControl';
+export { DateRangePicker } from './components/DateRangePicker';
+export type { DateRange, DateRangePickerProps } from './components/DateRangePicker';
 export { DropdownPopup } from './components/DropdownPopup';
 export type { DropdownPopupProps } from './components/DropdownPopup';
 export { MultiSelect, Select } from './components/Select';

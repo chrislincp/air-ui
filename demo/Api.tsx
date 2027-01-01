@@ -180,10 +180,22 @@ const types: Record<string, string> = {
   useConfirm: 'ConfirmOptions',
   useToast: 'ToastInput',
   Table: 'TableColumn',
+  DateRangePicker: 'DateRange',
   Timeline: 'TimelineItem',
   FilePicker: 'FileRejection',
 };
 const specificNotes: Record<string, Record<string, string>> = {
+  ThemeToggle: { systemLabel: '跟随系统选项的显示文字，默认为“系统”' },
+  DateRangePicker: {
+    value: '已应用的日期范围。传 null 显示空状态',
+    onChange: '用户点应用时返回完整范围，起止日期已经排好顺序',
+    min: '最早可选日期，含当天，格式为 YYYY-MM-DD',
+    max: '最晚可选日期，含当天。需要限制未来日期时传入业务当天',
+    today: '标记今天，默认使用本机日历日期，不限制选择范围',
+    presets: '由应用提供快捷名称和起止日期，超出范围的选项自动禁用',
+    label: '触发按钮和日历的无障碍名称，默认是日期范围',
+  },
+  DateRange: { start: '开始日，YYYY-MM-DD', end: '结束日，YYYY-MM-DD，包含当天' },
   Timeline: {
     items: '按显示顺序排列的事件，不进行自动分组或排序',
     style: '支持 --air-timeline-label-width 和 --air-timeline-gap 调整标签宽度与间距',

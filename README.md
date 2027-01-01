@@ -12,7 +12,11 @@ React 19 + TypeScript 组件库。运行时由应用提供 React、React DOM 与
 npm install @chrislincp/air-ui lucide-react
 ```
 
-要固定版本，使用 `npm install --save-exact @chrislincp/air-ui@1.1.0` 并提交项目的锁文件。也可以使用 `github:chrislincp/air-ui#提交SHA` 安装指定提交。
+要固定版本，使用 `npm install --save-exact @chrislincp/air-ui@1.2.0` 并提交项目的锁文件。也可以使用 `github:chrislincp/air-ui#提交SHA` 安装指定提交。
+
+## 日期范围选择
+
+`DateRangePicker` 使用 `{ start, end }` 表示含首尾的自然日范围，日期为 `YYYY-MM-DD`，由调用方定义时区、快捷项和业务限制。可传 `null` 表示未选择。点两次同一天选中单日，倒序选择自动调整顺序。点击「应用」才触发 `onChange`，取消、Esc 和点外关闭均保留之前的值。[查看示例](demo/examples/date-range-picker/basic.tsx)
 
 ## 按钮紧凑模式
 
@@ -91,7 +95,7 @@ export function Example({ onDelete }: { onDelete: () => void }) {
 | --- | --- |
 | 操作 | Icon、Button、IconButton、LinkButton、ButtonGroup、ToggleGroup、CopyButton、Kbd |
 | 表单 | Field、Input、Textarea、SearchInput、InputNumber、Slider、Switch、Checkbox、Radio、RadioGroup |
-| 选择 | Select、MultiSelect、AutoComplete、DropdownPopup |
+| 选择 | DateRangePicker、Select、MultiSelect、AutoComplete、DropdownPopup |
 | 展示 | Card、StatCard、Badge、Tag、Timeline、HighlightText、Descriptions、Table、Image、ImagePreview、FilePicker |
 | 导航与布局 | Tabs、SegmentedControl、AppShell、Sidebar、SidebarHeader、SidebarFooter、NavGroup、NavItem、Main、PageHeader、PageContent、Space、Stack、Toolbar、Section、Divider |
 | 弹层 | Dialog、ConfirmDialog、ConfirmProvider、CommandPalette、Popover、Tooltip、DropdownMenu、Drawer |

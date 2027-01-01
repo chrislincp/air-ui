@@ -36,6 +36,7 @@ export declare function EmptyState({ icon, title, description, action, className
 export interface ThemeToggleProps {
     mode: ThemeMode;
     onChange: (mode: ThemeMode) => void;
+    systemLabel?: string;
     size?: 'sm' | 'md';
 }
-export declare function ThemeToggle({ mode, onChange, size }: ThemeToggleProps): import("react").JSX.Element;
+export declare function ThemeToggle({ mode, onChange, systemLabel, size }: ThemeToggleProps): import("react").JSX.Element;

@@ -87,7 +87,15 @@ export const Guide = ({ slug }: { slug: string }) => {
     return (
       <>
         <h1>更新日志</h1>
-        <h2 id="current">1.1.0</h2>
+        <h2 id="current">1.2.0</h2>
+        <p>
+          新增 <a href="#/components/date-range-picker">DateRangePicker 日期范围选择器</a>，支持跨月选择、快捷区间、键盘操作和单日查询。
+          ThemeToggle 可自定义跟随系统的选项文字。
+        </p>
+        <p>
+          修复打开日历或说明浮层时，搜索快捷键会将焦点移到页面搜索框的问题。
+        </p>
+        <h2>1.1.0</h2>
         <p>
           新增 <a href="#/components/timeline">Timeline 时间线</a>，按传入顺序展示事件，可自定义时间标签、节点和内容。
         </p>
@@ -195,7 +203,7 @@ export const Guide = ({ slug }: { slug: string }) => {
               id: 'install',
               title: '如何锁定版本？',
               content:
-                '使用 npm install --save-exact @chrislincp/air-ui@1.1.0 并提交项目的锁文件。',
+                '使用 npm install --save-exact @chrislincp/air-ui@1.2.0 并提交项目的锁文件。',
             },
           ]}
         />

@@ -163,10 +163,11 @@ export function EmptyState({ icon, title, description, action, className }: Empt
 export interface ThemeToggleProps {
   mode: ThemeMode;
   onChange: (mode: ThemeMode) => void;
+  systemLabel?: string;
   size?: 'sm' | 'md';
 }
 
-export function ThemeToggle({ mode, onChange, size = 'sm' }: ThemeToggleProps) {
+export function ThemeToggle({ mode, onChange, systemLabel = '系统', size = 'sm' }: ThemeToggleProps) {
   return (
     <SegmentedControl<ThemeMode>
       ariaLabel="外观模式"
@@ -176,7 +177,7 @@ export function ThemeToggle({ mode, onChange, size = 'sm' }: ThemeToggleProps) {
       options={[
         { value: 'light', label: '浅色', icon: <Icon name="Sun" size={13} /> },
         { value: 'dark', label: '深色', icon: <Icon name="Moon" size={13} /> },
-        { value: 'system', label: '系统', icon: <Icon name="Monitor" size={13} /> },
+        { value: 'system', label: systemLabel, icon: <Icon name="Monitor" size={13} /> },
       ]}
     />
   );

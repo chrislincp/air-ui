@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import '../src/styles/tokens.css';
 import '../src/styles/components.css';
 import '../src/styles/extended.css';
+import '../src/styles/calendar.css';
 import '../src/styles/motion.css';
 import { ConfirmProvider, ToastProvider } from '../src';
 import './demo.css';

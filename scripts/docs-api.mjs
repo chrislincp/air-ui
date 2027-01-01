@@ -63,6 +63,7 @@ export function readApi() {
           'ToastInput',
           'TabItem',
           'TimelineItem',
+          'DateRange',
           'TableColumn',
           'TableSort',
           'FileRejection',

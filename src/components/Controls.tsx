@@ -33,7 +33,8 @@ export const SearchInput = ({ shortcut, ...props }: InputProps & { shortcut?: st
         return;
       const field = host.current?.querySelector('input');
       if (!field || field.disabled || !field.getClientRects().length) return;
-      if (document.querySelector('dialog[open]') && !field.closest('dialog[open]')) return;
+      const dialog = 'dialog[open], [role="dialog"]:not([aria-hidden="true"])';
+      if (document.querySelector(dialog) && !field.closest(dialog)) return;
       event.preventDefault();
       field.focus();
     }
