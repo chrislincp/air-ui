@@ -12,7 +12,7 @@ React 19 + TypeScript 组件库。运行时由应用提供 React、React DOM 与
 npm install @chrislincp/air-ui lucide-react
 ```
 
-要固定版本，使用 `npm install --save-exact @chrislincp/air-ui@1.0.4` 并提交项目的锁文件。也可以使用 `github:chrislincp/air-ui#提交SHA` 安装指定提交。
+要固定版本，使用 `npm install --save-exact @chrislincp/air-ui@1.0.5` 并提交项目的锁文件。也可以使用 `github:chrislincp/air-ui#提交SHA` 安装指定提交。
 
 ## 按钮紧凑模式
 

@@ -537,7 +537,6 @@ a.air-btn {
 .air-table-sort:hover,
 .air-table th[aria-sort] { color: var(--air-accent-ink); }
 .air-table tr[data-selected] { background: var(--air-accent-soft); }
-.air-table-state > .air-spinner { color: var(--air-accent); }
 .air-table .air-table-state,
 .air-table-state {
   color: var(--air-muted);

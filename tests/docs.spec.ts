@@ -146,6 +146,21 @@ test('输入框只有外层焦点环，键盘清空后可继续输入，错误�
   }
 });
 
+test('独立加载指示器跟随主题色，按钮内跟随按钮文字', async ({ page }) => {
+  await page.goto('/#/components/spinner');
+  const spinner = page.locator('.sample .air-spinner').first();
+  for (const color of ['rgb(190, 50, 95)', 'rgb(30, 160, 120)']) {
+    await page.locator('html').evaluate((el, value) => el.style.setProperty('--air-accent', value), color);
+    await expect(spinner).toHaveCSS('border-right-color', color);
+    await expect(spinner).toHaveCSS('border-top-color', 'rgba(0, 0, 0, 0)');
+  }
+  await page.goto('/#/components/button');
+  const button = page.getByRole('button', { name: '提交中' });
+  await expect(button.locator('.air-spinner')).toHaveCSS('border-right-color', await button.evaluate(
+    (el) => getComputedStyle(el).color,
+  ));
+});
+
 test('Button 的图标、链接、加载与旧文档入口', async ({ page }) => {
   await page.goto('/#/components/icon-button');
   const main = page.getByRole('main');
