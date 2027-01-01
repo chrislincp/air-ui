@@ -543,3 +543,67 @@ a.air-btn {
   text-align: center;
   padding: 24px;
 }
+
+/* Event order, grouping and actions belong to the caller. */
+.air-timeline {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  color: var(--air-text);
+}
+.air-timeline__item {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  min-width: 0;
+}
+.air-timeline__label {
+  flex: 0 0 var(--air-timeline-label-width, 4em);
+  min-width: 0;
+  color: var(--air-muted);
+  font-size: var(--air-text-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+.air-timeline__rail {
+  flex: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.air-timeline__item:not(:last-child) > .air-timeline__rail::after {
+  content: '';
+  flex: 1;
+  margin-block: 3px;
+  width: 1px;
+  background: var(--air-line-strong);
+}
+.air-timeline__marker {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: var(--air-accent-ink);
+}
+.air-timeline__dot {
+  background: var(--air-accent);
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+}
+.air-timeline__content {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.air-timeline__item:not(:last-child) > :is(.air-timeline__label, .air-timeline__content) {
+  padding-block-end: var(--air-timeline-gap, 18px);
+}
+
+.air-highlight-text {
+  background: color-mix(in srgb, var(--air-gold) 22%, transparent);
+  color: var(--air-text-strong);
+  border-radius: 3px;
+}

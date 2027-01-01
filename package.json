@@ -1,6 +1,6 @@
 {
   "name": "@chrislincp/air-ui",
-  "version": "1.0.5",
+  "version": "1.1.0",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"

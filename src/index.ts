@@ -68,3 +68,6 @@ export * from './components/Table';
 export * from './components/Files';
 export * from './components/Layout';
 export * from './components/Lists';
+
+export { Timeline, type TimelineItem, type TimelineProps } from './components/Timeline';
+export { HighlightText, type HighlightTextProps } from './components/HighlightText';

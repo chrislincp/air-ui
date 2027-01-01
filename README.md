@@ -12,7 +12,7 @@ React 19 + TypeScript 组件库。运行时由应用提供 React、React DOM 与
 npm install @chrislincp/air-ui lucide-react
 ```
 
-要固定版本，使用 `npm install --save-exact @chrislincp/air-ui@1.0.5` 并提交项目的锁文件。也可以使用 `github:chrislincp/air-ui#提交SHA` 安装指定提交。
+要固定版本，使用 `npm install --save-exact @chrislincp/air-ui@1.1.0` 并提交项目的锁文件。也可以使用 `github:chrislincp/air-ui#提交SHA` 安装指定提交。
 
 ## 按钮紧凑模式
 
@@ -92,7 +92,7 @@ export function Example({ onDelete }: { onDelete: () => void }) {
 | 操作 | Icon、Button、IconButton、LinkButton、ButtonGroup、ToggleGroup、CopyButton、Kbd |
 | 表单 | Field、Input、Textarea、SearchInput、InputNumber、Slider、Switch、Checkbox、Radio、RadioGroup |
 | 选择 | Select、MultiSelect、AutoComplete、DropdownPopup |
-| 展示 | Card、StatCard、Badge、Tag、Descriptions、Table、Image、ImagePreview、FilePicker |
+| 展示 | Card、StatCard、Badge、Tag、Timeline、HighlightText、Descriptions、Table、Image、ImagePreview、FilePicker |
 | 导航与布局 | Tabs、SegmentedControl、AppShell、Sidebar、SidebarHeader、SidebarFooter、NavGroup、NavItem、Main、PageHeader、PageContent、Space、Stack、Toolbar、Section、Divider |
 | 弹层 | Dialog、ConfirmDialog、ConfirmProvider、CommandPalette、Popover、Tooltip、DropdownMenu、Drawer |
 | 反馈 | ToastProvider、NoticeBanner、EmptyState、Accordion、Collapse、Progress、Spinner、Skeleton、Steps、ThemeToggle |

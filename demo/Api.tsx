@@ -180,9 +180,25 @@ const types: Record<string, string> = {
   useConfirm: 'ConfirmOptions',
   useToast: 'ToastInput',
   Table: 'TableColumn',
+  Timeline: 'TimelineItem',
   FilePicker: 'FileRejection',
 };
 const specificNotes: Record<string, Record<string, string>> = {
+  Timeline: {
+    items: '按显示顺序排列的事件，不进行自动分组或排序',
+    style: '支持 --air-timeline-label-width 和 --air-timeline-gap 调整标签宽度与间距',
+  },
+  TimelineItem: {
+    id: '稳定且唯一的事件标识',
+    label: '可选的时间或版本号',
+    marker: '装饰性节点，默认圆点。实际含义请写入内容',
+    content: '本条内容，可放链接和操作',
+  },
+  HighlightText: {
+    text: '原始文本',
+    query: '单个字面关键词或词组列表，同一位置优先匹配长词，不解析正则表达式',
+    className: '添加到每个匹配的 mark 元素',
+  },
   IconInfo: { name: '图标名称', label: '中文名称', category: '分类', keywords: '搜索别名' },
   Icon: {
     name: '图标名称，见 iconList',

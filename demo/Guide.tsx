@@ -87,7 +87,15 @@ export const Guide = ({ slug }: { slug: string }) => {
     return (
       <>
         <h1>更新日志</h1>
-        <h2 id="current">1.0.5</h2>
+        <h2 id="current">1.1.0</h2>
+        <p>
+          新增 <a href="#/components/timeline">Timeline 时间线</a>，按传入顺序展示事件，可自定义时间标签、节点和内容。
+        </p>
+        <p>
+          新增 <a href="#/components/highlight-text">HighlightText 关键词高亮</a>，支持单个或多个关键词。
+          匹配时忽略大小写，同一位置优先展示较长的匹配结果。
+        </p>
+        <h2>1.0.5</h2>
         <p>
           独立使用的 <a href="#/components/spinner">Spinner</a> 跟随主题强调色，按钮内的加载指示器跟随按钮文字颜色。
         </p>
@@ -187,7 +195,7 @@ export const Guide = ({ slug }: { slug: string }) => {
               id: 'install',
               title: '如何锁定版本？',
               content:
-                '使用 npm install --save-exact @chrislincp/air-ui@1.0.5 并提交项目的锁文件。',
+                '使用 npm install --save-exact @chrislincp/air-ui@1.1.0 并提交项目的锁文件。',
             },
           ]}
         />
